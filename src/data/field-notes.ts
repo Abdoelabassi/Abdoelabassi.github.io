@@ -65,6 +65,128 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    slug: 'aussois',
+    title: 'From the cavern to the stars',
+    kicker: 'Field Notes · No. 02',
+    dates: '27 Nov – 9 Dec 2026',
+    place: 'CERN & Aussois',
+    country: 'Switzerland · France',
+    dek: 'One more day underground at CERN, then a school in Aussois, high in the French Alps: frozen waterfalls, snow on every peak, and the Milky Way rising over the ski slopes.',
+    cover: '17',
+    coverFocus: '50% 70%',
+    captions: {
+      '01': 'The ATLAS cavern, about a hundred metres underground',
+      '02': 'GBAR: will antihydrogen fall like ordinary matter?',
+      '03': 'AEgIS and BASE in the Antimatter Factory',
+      '04': 'Beamline magnets under the concrete',
+      '05': 'First morning in the Haute-Maurienne',
+      '06': 'Aussois, with the peaks across the valley',
+      '07': 'The ski area above the village, waiting for more snow',
+      '08': 'Fresh snow on the slopes above Aussois',
+      '09': 'The peaks above the dams',
+      '10': 'Looking across to the dam wall',
+      '11': 'The frozen reservoir, through a film filter',
+      '12': 'A waterfall turned to ice',
+      '13': 'An icicle held up to the sun',
+      '14': 'Chasing the light by the stone huts',
+      '15': 'Snowfields and the valley below',
+      '16': 'The sun slipping behind the ridge',
+      '17': 'The Milky Way over the Aussois ski slopes',
+      '18': 'Stargazing by a snow cannon',
+      '19': 'Clouds rolling in, stars still out',
+      '20': 'Under the Alpine night sky',
+      '21': 'On the terrace in the winter sun',
+    },
+    chapters: [
+      {
+        id: 'underground',
+        label: 'Underground',
+        title: 'A hundred metres down',
+        date: 'Thu 27 Nov',
+        place: 'CERN, Meyrin',
+        intro:
+          'Before the mountains, one more day at CERN: down into the ATLAS cavern, then across to the Antimatter Factory, where antiprotons are slowed almost to a standstill so that they can be studied.',
+        beats: [
+          { kind: 'plate', photo: '01', tall: true, focus: '50% 45%', caption: 'The ATLAS cavern: the detector fills it wall to wall' },
+          { kind: 'plate', photo: '02', caption: 'GBAR: will antihydrogen fall like ordinary matter?' },
+          { kind: 'quote', text: 'Does antimatter fall down?', by: 'the question GBAR and AEgIS are built to answer' },
+          { kind: 'pair', photos: ['03', '04'], caption: 'AEgIS and BASE, and the magnets that bring them their beam' },
+          { kind: 'video', name: 'antimatter-1', caption: 'Inside the Antimatter Factory' },
+          { kind: 'video', name: 'antimatter-2' },
+          { kind: 'video', name: 'antimatter-3' },
+        ],
+      },
+      {
+        id: 'aussois',
+        label: 'Aussois',
+        title: 'A village above the valley',
+        date: 'Mon 1 Dec',
+        place: 'Aussois, Haute-Maurienne',
+        intro:
+          'The school was held in Aussois, a village on a sunny plateau in the Haute-Maurienne, in Savoie. Winter was only just arriving: brown meadows below, fresh snow on every peak.',
+        beats: [
+          {
+            kind: 'split',
+            photo: '05',
+            text: [
+              'The first morning: frost on the meadows, and a wall of snowy peaks closing off the end of the valley.',
+              'Lectures filled the days. Between them, there was always this view.',
+            ],
+          },
+          { kind: 'pair', photos: ['06', '07'], caption: 'The village, and the ski area above it' },
+        ],
+      },
+      {
+        id: 'dams',
+        label: 'The dams',
+        title: 'Ice and blue sky',
+        date: 'Tue 2 Dec',
+        place: 'Above Aussois',
+        intro:
+          'One afternoon we walked up toward the dams above the village. The reservoirs were starting to freeze, and the waterfalls had already turned to ice.',
+        beats: [
+          { kind: 'plate', photo: '08', caption: 'Fresh snow on the slopes above Aussois' },
+          { kind: 'strip', photos: ['09', '10', '11', '15', '16'], caption: 'Up toward the dams' },
+          { kind: 'pair', photos: ['12', '13'], caption: 'A waterfall turned to ice, and an icicle held up to the sun' },
+          { kind: 'video', name: 'slide-loop', ambient: true, caption: 'The fast way down' },
+          { kind: 'plate', photo: '14', tall: true, focus: '50% 40%', caption: 'Chasing the last light by the stone huts' },
+        ],
+      },
+      {
+        id: 'stars',
+        label: 'The stars',
+        title: 'The Milky Way over the slopes',
+        date: 'Thu 4 Dec',
+        place: 'Aussois',
+        intro:
+          'Far from city lights, the night sky opened up. We walked out onto the empty ski slopes, set our phones to long exposures, and watched the Milky Way rise over the mountains.',
+        beats: [
+          { kind: 'plate', photo: '17', tall: true, focus: '50% 55%', caption: 'The Milky Way over the Aussois ski slopes' },
+          { kind: 'pair', photos: ['18', '19'], caption: 'Snow cannons, silhouettes, and clouds rolling in' },
+          {
+            kind: 'split',
+            photo: '20',
+            side: 'right',
+            text: [
+              'Working on neutrinos, you spend a lot of time thinking about particles that arrive from the sky.',
+              'It is something else to stand under it on a cold night in the Alps and simply look up.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'winter-sun',
+        label: 'Winter sun',
+        title: 'Winter sun',
+        date: 'Early December',
+        place: 'Aussois',
+        beats: [
+          { kind: 'plate', photo: '21', tall: true, focus: '50% 30%', caption: 'On the terrace in the winter sun' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'cern',
     title: 'August at CERN',
     kicker: 'Field Notes · No. 01',
@@ -233,4 +355,4 @@ export const journeys: Journey[] = [
 ];
 
 /** Journeys still to be written up, shown as a teaser at the end. */
-export const upcoming = [{ title: 'France', note: 'Photos and notes on their way' }];
+export const upcoming: { title: string; note: string }[] = [];

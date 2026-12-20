@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Compress raw phone videos into web-ready clips for /field-notes.
 #
-#   scripts/field-notes-videos.sh <folder with the original videos> [journey slug]
+#   scripts/field-notes-videos.sh <folder with the original videos>
 #
-# For each original listed in the map below that is found in the folder, writes
+# For each original listed in the map below that is found in the folder (the map
+# says which journey each clip belongs to), writes
 #   public/field-notes/<slug>/<slot>.mp4   H.264, ≤1280 px, ~2.5 Mb/s, AAC audio, fast start
 #   public/field-notes/<slug>/<slot>.jpg   poster frame
 #   public/field-notes/<slug>/<slot>.json  { width, height } for the page layout
@@ -13,31 +14,35 @@
 # Options (env): MAX_SECONDS=90 trims long clips; START=0 skips the first seconds.
 set -euo pipefail
 
-src=${1:?usage: $0 <folder with original videos> [slug]}
-slug=${2:-cern}
-out="$(cd "$(dirname "$0")/.." && pwd)/public/field-notes/$slug"
-mkdir -p "$out"
+src=${1:?usage: $0 <folder with original videos>}
+root="$(cd "$(dirname "$0")/.." && pwd)/public/field-notes"
 max=${MAX_SECONDS:-90}
 start=${START:-0}
 
-# original file name → slot name (journey "cern", HCP2025 folder)
+# original file name → <journey slug>/<slot name>
 declare -A map=(
-  [VID_20250818_160015.mp4]=arrival-1
-  [VID_20250818_161714.mp4]=arrival-2
-  [VID_20250822_173752.mp4]=synchrocyclotron-1
-  [VID_20250822_173948.mp4]=synchrocyclotron-2
-  [VID_20250824_141405.mp4]=montreux-1
-  [VID_20250824_144621.mp4]=montreux-2
-  [VID_20250824_161948.mp4]=montreux-3
-  [VID_20250825_145001_712.mp4]=school
+  # No. 01, August at CERN (HCP2025 folder)
+  [VID_20250818_160015.mp4]=cern/arrival-1
+  [VID_20250818_161714.mp4]=cern/arrival-2
+  [VID_20250822_173752.mp4]=cern/synchrocyclotron-1
+  [VID_20250822_173948.mp4]=cern/synchrocyclotron-2
+  [VID_20250824_141405.mp4]=cern/montreux-1
+  [VID_20250824_144621.mp4]=cern/montreux-2
+  [VID_20250824_161948.mp4]=cern/montreux-3
+  [VID_20250825_145001_712.mp4]=cern/school
+  # No. 02, CERN tour & Aussois
+  [VID_20261127_162112.mp4]=aussois/antimatter-1
+  [VID_20261127_162211.mp4]=aussois/antimatter-2
+  [VID_20261127_163342.mp4]=aussois/antimatter-3
 )
 
 found=0
 for name in "${!map[@]}"; do
   in="$src/$name"
   [[ -f "$in" ]] || { echo "skip  $name (not in $src)"; continue; }
-  slot=${map[$name]}
-  echo "→ $name  ⇒  $slot.mp4"
+  slug=${map[$name]%%/*}; slot=${map[$name]#*/}
+  out="$root/$slug"; mkdir -p "$out"
+  echo "→ $name  ⇒  $slug/$slot.mp4"
   ffmpeg -loglevel error -stats -y -ss "$start" -i "$in" -t "$max" \
     -vf "scale='if(gt(iw,ih),min(1280,iw),-2)':'if(gt(iw,ih),-2,min(1280,ih))',format=yuv420p" \
     -c:v libx264 -preset slow -crf 26 -maxrate 2.5M -bufsize 5M \
@@ -49,4 +54,4 @@ for name in "${!map[@]}"; do
   ls -lh "$out/$slot.mp4" | awk '{print "   " $5}'
   found=$((found + 1))
 done
-echo "done: $found video(s) in $out"
+echo "done: $found video(s) in $root"

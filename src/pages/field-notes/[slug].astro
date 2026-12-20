@@ -1,99 +1,31 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
-import MainLayout from '../layouts/Layout.astro';
+import MainLayout from '../../layouts/Layout.astro';
 import { Icon } from 'astro-icon/components';
 import { Image, getImage } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
-import { journeys, upcoming, type Beat } from '../data/field-notes';
+import { journeys } from '../../data/field-notes';
+import { loadStory } from '../../lib/field-notes';
 
-// Every image under src/assets/field-notes/<slug>/ belongs to that journey.
-const files = import.meta.glob<{ default: ImageMetadata }>(
-  '../assets/field-notes/*/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}',
-  { eager: true },
-);
+export function getStaticPaths() {
+  return journeys.map((j) => ({ params: { slug: j.slug } }));
+}
 
-type Photo = { key: string; img: ImageMetadata; full: string; caption: string; index: number };
-type Video = { src: string; poster?: string; ratio: string; portrait: boolean; caption?: string; ambient?: boolean; wide?: boolean };
-
-const publicDir = path.join(process.cwd(), 'public');
-
-const stories = await Promise.all(
-  journeys.map(async (j) => {
-    const own = Object.entries(files)
-      .filter(([p]) => p.split('/').at(-2) === j.slug)
-      .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }));
-
-    const byKey = new Map<string, Omit<Photo, 'index'>>();
-    for (const [p, mod] of own) {
-      const key = p.split('/').at(-1)!.split('-')[0];
-      const full = await getImage({ src: mod.default, width: Math.min(mod.default.width, 2000), format: 'webp', quality: 82 });
-      byKey.set(key, { key, img: mod.default, full: full.src, caption: j.captions[key] ?? '' });
-    }
-
-    // Photos are numbered in the order they appear in the story (for the viewer).
-    let n = 0;
-    const seen = new Map<string, Photo>();
-    const photo = (key: string): Photo => {
-      const base = byKey.get(key);
-      if (!base) throw new Error(`field-notes: no photo "${key}" in src/assets/field-notes/${j.slug}/`);
-      if (!seen.has(key)) seen.set(key, { ...base, index: n++ });
-      return seen.get(key)!;
-    };
-
-    const video = (name: string): Omit<Video, 'caption' | 'ambient' | 'wide'> | null => {
-      const rel = `/field-notes/${j.slug}/${name}`;
-      if (!fs.existsSync(path.join(publicDir, `${rel}.mp4`))) return null;
-      const meta = path.join(publicDir, `${rel}.json`);
-      const { width = 16, height = 9 } = fs.existsSync(meta) ? JSON.parse(fs.readFileSync(meta, 'utf8')) : {};
-      return {
-        src: `${rel}.mp4`,
-        poster: fs.existsSync(path.join(publicDir, `${rel}.jpg`)) ? `${rel}.jpg` : undefined,
-        ratio: `${width} / ${height}`,
-        portrait: height > width,
-      };
-    };
-
-    type RBeat =
-      | { kind: 'plate'; photo: Photo; caption?: string; focus?: string; tall?: boolean; landscape?: boolean }
-      | { kind: 'pair' | 'trio' | 'strip'; photos: Photo[]; caption?: string }
-      | { kind: 'split'; photo: Photo; text: string[]; side: 'left' | 'right' }
-      | { kind: 'quote'; text: string; by?: string }
-      | { kind: 'prose'; text: string[] }
-      | { kind: 'route'; stops: { code: string; city: string }[] }
-      | ({ kind: 'video' } & Video);
-
-    const render = (b: Beat): RBeat | null => {
-      switch (b.kind) {
-        case 'plate': {
-          const p = photo(b.photo);
-          return { ...b, photo: p, landscape: p.img.width > p.img.height * 1.15 };
-        }
-        case 'pair': case 'trio': case 'strip': return { ...b, photos: b.photos.map(photo) };
-        case 'split': return { ...b, photo: photo(b.photo), side: b.side ?? 'left' };
-        case 'video': {
-          const v = video(b.name);
-          return v ? { kind: 'video', ...v, caption: b.caption, ambient: b.ambient, wide: b.wide } : null;
-        }
-        default: return b;
-      }
-    };
-
-    const chapters = j.chapters.map((c) => ({ ...c, beats: c.beats.map(render).filter((b): b is RBeat => b !== null) }));
-    const cover = j.cover ? photo(j.cover) : undefined;
-    const videoCount = chapters.reduce((s, c) => s + c.beats.filter((b) => b.kind === 'video').length, 0);
-    return { ...j, chapters, cover, photoCount: byKey.size, videoCount };
-  }),
-);
-
-const story = stories[0];
-const og = story?.cover ? (await getImage({ src: story.cover.img, width: 1200, format: 'jpg' })).src : undefined;
+const journey = journeys.find((j) => j.slug === Astro.params.slug)!;
+const story = await loadStory(journey);
+const stories = [story];
+const og = story.cover ? (await getImage({ src: story.cover.img, width: 1200, format: 'jpg' })).src : undefined;
 const pad = (i: number) => String(i + 1).padStart(2, '0');
+
+// The other journeys, offered at the end of this one.
+const others = await Promise.all(
+  journeys
+    .filter((j) => j.slug !== journey.slug)
+    .map(async (j) => ({ ...j, thumb: j.cover ? (await loadStory(j)).cover : undefined })),
+);
 ---
 
 <MainLayout
-  title="Field Notes - Abderrazaq EL Abassi"
-  description="Field Notes: a travel journal in photographs and film. August 2025 at CERN, Geneva and Lake Geneva."
+  title={`${story.title} · Field Notes - Abderrazaq EL Abassi`}
+  description={`Field Notes: ${story.dek}`}
   ogImage={og}
   backdrop={false}
 >
@@ -238,7 +170,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
                 <div class:list={['fn-split', b.side === 'right' && 'is-right']}>
                   <div class="fn-split-media">
                     <button type="button" class="fn-frame" data-reveal="curtain" data-photo={b.photo.index} data-full={b.photo.full} data-caption={b.photo.caption} aria-label={`Open photo: ${b.photo.caption}`}>
-                      <Image src={b.photo.img} alt={b.photo.caption} widths={[600, 1000, 1400]} sizes="(min-width: 768px) 45vw, 100vw" />
+                      <Image src={b.photo.img} alt={b.photo.caption} widths={[600, 1000, 1400]} sizes="(min-width: 768px) 45vw, 100vw" style={`--r:${b.photo.img.width / b.photo.img.height}`} />
                     </button>
                     <span class="fn-frame-cap"><span class="fn-fig">Fig. {pad(b.photo.index)}</span>{b.photo.caption}</span>
                   </div>
@@ -326,19 +258,32 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
           <p class="fn-coda-text" data-reveal style="--d:.1s">
             {s.dates} · {s.place}. {s.photoCount} photographs{s.videoCount > 0 && `, ${s.videoCount} ${s.videoCount === 1 ? 'film' : 'films'}`}.
           </p>
-          {upcoming.length > 0 && (
+          {others.length > 0 && (
             <div class="fn-next" data-reveal style="--d:.2s">
-              <p class="fn-kicker">Next in Field Notes</p>
-              <ul>
-                {upcoming.map((u, i) => (
-                  <li><span class="fn-next-num">No. {String(stories.length + i + 1).padStart(2, '0')}</span><span class="fn-next-title">{u.title}</span><span class="fn-next-note">{u.note}</span></li>
+              <p class="fn-kicker">More Field Notes</p>
+              <ul class="fn-next-list">
+                {others.map((o) => (
+                  <li>
+                    <a href={`/field-notes/${o.slug}/`} class="fn-next-card">
+                      {o.thumb && <Image src={o.thumb.img} alt="" widths={[480, 900]} sizes="(min-width: 768px) 28rem, 90vw" class="fn-next-img" />}
+                      <span class="fn-next-shade"></span>
+                      <span class="fn-next-text">
+                        <span class="fn-next-num">{o.kicker}</span>
+                        <span class="fn-next-title">{o.title}</span>
+                        <span class="fn-next-note">{o.dates} · {o.place}</span>
+                      </span>
+                    </a>
+                  </li>
                 ))}
               </ul>
             </div>
           )}
-          <a href="#top" class="fn-totop" data-reveal style="--d:.3s" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+          <p class="fn-coda-links" data-reveal style="--d:.3s">
+            <a href="/field-notes/" class="fn-totop"><Icon name="tabler:layout-grid" class="h-4 w-4" /> All Field Notes</a>
+          <a href="#top" class="fn-totop" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
             <Icon name="tabler:arrow-up" class="h-4 w-4" /> Back to the beginning
           </a>
+          </p>
         </footer>
       </article>
     ))}
@@ -874,7 +819,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     .fn-split { grid-template-columns: 1fr 1fr; gap: 5rem; padding: 0 3rem; }
     .fn-split.is-right .fn-split-media { order: 2; }
     .fn-split-media { position: sticky; top: 7rem; align-self: start; }
-    .fn-split-media :global(img) { max-height: calc(100svh - 11rem); width: auto; margin: 0 auto; }
+    .fn-split-media :global(img) { width: min(100%, calc((100svh - 11rem) * var(--r, 1))); height: auto; margin: 0 auto; }
     .fn-split-text { padding: 12vh 0; }
     .fn-split-text p { min-height: 42vh; display: flex; align-items: center; }
   }
@@ -1036,11 +981,26 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   }
   .fn-coda-text { margin-top: 1rem; color: var(--muted); }
   .fn-next { margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
-  .fn-next ul { margin-top: 1.25rem; }
-  .fn-next li { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.5rem 1rem; }
-  .fn-next-num { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; color: var(--faint); }
-  .fn-next-title { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; letter-spacing: -0.03em; color: #fff; }
-  .fn-next-note { font-size: 0.9rem; font-style: italic; color: var(--muted); }
+  .fn-next-list { margin-top: 1.5rem; display: grid; gap: 1.25rem; justify-items: center; }
+  .fn-next-card {
+    position: relative;
+    display: block;
+    width: min(90vw, 28rem);
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    text-align: left;
+    box-shadow: 0 0 0 1px var(--line), 0 30px 80px -30px rgb(79 147 255 / 0.35);
+  }
+  .fn-next-card :global(.fn-next-img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .fn-next-card:hover :global(.fn-next-img) { transform: scale(1.06); }
+  .fn-next-shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgb(6 8 13 / 0.9)); }
+  .fn-next-text { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 1.1rem; display: flex; flex-direction: column; gap: 0.25rem; }
+  .fn-next-num { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--amber); }
+  .fn-next-title { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; color: #fff; }
+  .fn-next-note { font-size: 0.8rem; color: var(--muted); }
+  .fn-coda-links { margin-top: 3.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+  .fn-coda-links .fn-totop { margin-top: 0; }
   .fn-totop {
     margin-top: 3.5rem;
     display: inline-flex;
