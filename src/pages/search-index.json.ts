@@ -16,7 +16,7 @@ export type SearchEntry = {
 };
 
 const sources = import.meta.glob(
-  ['./*.astro', './*.md', '../components/Skills.tsx', '../data/travels.ts'],
+  ['./*.astro', './*.md', '../components/Skills.tsx', '../data/field-notes.ts'],
   { query: '?raw', import: 'default', eager: true },
 ) as Record<string, string>;
 
@@ -86,7 +86,7 @@ const pages: { file: string; title: string; url: string; subtitle: string; extra
   { file: './talks.astro', title: 'Talks', url: '/talks', subtitle: 'Talks and poster sessions' },
   { file: './publications.astro', title: 'Publications', url: '/publications', subtitle: 'Journal articles and conference posters' },
   { file: './books.astro', title: 'Books & Reads', url: '/books', subtitle: 'Physics, philosophy, fiction and comics' },
-  { file: './travels.astro', title: 'Gallery & Travels', url: '/travels', subtitle: 'Photos and videos from my travels: CERN, France', extra: '../data/travels.ts' },
+  { file: './field-notes.astro', title: 'Field Notes', url: '/field-notes', subtitle: 'A travel journal in photos and film: August 2025 at CERN, Geneva and Lake Geneva', extra: '../data/field-notes.ts' },
   { file: './vitae.astro', title: 'CV', url: '/vitae', subtitle: 'Curriculum vitae: experience and education' },
   { file: './research.astro', title: 'Research', url: '/research', subtitle: 'Upward-going muons, machine learning, detector calibration' },
   { file: './hkpaper.astro', title: 'Hyper-Kamiokande paper (PDF)', url: '/hkpaper', subtitle: 'Sensitivity of Hyper-K to oscillation parameters' },

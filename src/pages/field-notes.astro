@@ -1,0 +1,1309 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import MainLayout from '../layouts/Layout.astro';
+import { Icon } from 'astro-icon/components';
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { journeys, upcoming, type Beat } from '../data/field-notes';
+
+// Every image under src/assets/field-notes/<slug>/ belongs to that journey.
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/field-notes/*/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}',
+  { eager: true },
+);
+
+type Photo = { key: string; img: ImageMetadata; full: string; caption: string; index: number };
+type Video = { src: string; poster?: string; ratio: string; portrait: boolean; caption?: string; ambient?: boolean; wide?: boolean };
+
+const publicDir = path.join(process.cwd(), 'public');
+
+const stories = await Promise.all(
+  journeys.map(async (j) => {
+    const own = Object.entries(files)
+      .filter(([p]) => p.split('/').at(-2) === j.slug)
+      .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }));
+
+    const byKey = new Map<string, Omit<Photo, 'index'>>();
+    for (const [p, mod] of own) {
+      const key = p.split('/').at(-1)!.split('-')[0];
+      const full = await getImage({ src: mod.default, width: Math.min(mod.default.width, 2000), format: 'webp', quality: 82 });
+      byKey.set(key, { key, img: mod.default, full: full.src, caption: j.captions[key] ?? '' });
+    }
+
+    // Photos are numbered in the order they appear in the story (for the viewer).
+    let n = 0;
+    const seen = new Map<string, Photo>();
+    const photo = (key: string): Photo => {
+      const base = byKey.get(key);
+      if (!base) throw new Error(`field-notes: no photo "${key}" in src/assets/field-notes/${j.slug}/`);
+      if (!seen.has(key)) seen.set(key, { ...base, index: n++ });
+      return seen.get(key)!;
+    };
+
+    const video = (name: string): Omit<Video, 'caption' | 'ambient' | 'wide'> | null => {
+      const rel = `/field-notes/${j.slug}/${name}`;
+      if (!fs.existsSync(path.join(publicDir, `${rel}.mp4`))) return null;
+      const meta = path.join(publicDir, `${rel}.json`);
+      const { width = 16, height = 9 } = fs.existsSync(meta) ? JSON.parse(fs.readFileSync(meta, 'utf8')) : {};
+      return {
+        src: `${rel}.mp4`,
+        poster: fs.existsSync(path.join(publicDir, `${rel}.jpg`)) ? `${rel}.jpg` : undefined,
+        ratio: `${width} / ${height}`,
+        portrait: height > width,
+      };
+    };
+
+    type RBeat =
+      | { kind: 'plate'; photo: Photo; caption?: string; focus?: string; tall?: boolean; landscape?: boolean }
+      | { kind: 'pair' | 'trio' | 'strip'; photos: Photo[]; caption?: string }
+      | { kind: 'split'; photo: Photo; text: string[]; side: 'left' | 'right' }
+      | { kind: 'quote'; text: string; by?: string }
+      | { kind: 'prose'; text: string[] }
+      | { kind: 'route'; stops: { code: string; city: string }[] }
+      | ({ kind: 'video' } & Video);
+
+    const render = (b: Beat): RBeat | null => {
+      switch (b.kind) {
+        case 'plate': {
+          const p = photo(b.photo);
+          return { ...b, photo: p, landscape: p.img.width > p.img.height * 1.15 };
+        }
+        case 'pair': case 'trio': case 'strip': return { ...b, photos: b.photos.map(photo) };
+        case 'split': return { ...b, photo: photo(b.photo), side: b.side ?? 'left' };
+        case 'video': {
+          const v = video(b.name);
+          return v ? { kind: 'video', ...v, caption: b.caption, ambient: b.ambient, wide: b.wide } : null;
+        }
+        default: return b;
+      }
+    };
+
+    const chapters = j.chapters.map((c) => ({ ...c, beats: c.beats.map(render).filter((b): b is RBeat => b !== null) }));
+    const cover = j.cover ? photo(j.cover) : undefined;
+    const videoCount = chapters.reduce((s, c) => s + c.beats.filter((b) => b.kind === 'video').length, 0);
+    return { ...j, chapters, cover, photoCount: byKey.size, videoCount };
+  }),
+);
+
+const story = stories[0];
+const og = story?.cover ? (await getImage({ src: story.cover.img, width: 1200, format: 'jpg' })).src : undefined;
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<MainLayout
+  title="Field Notes - Abderrazaq EL Abassi"
+  description="Field Notes: a travel journal in photographs and film. August 2025 at CERN, Geneva and Lake Geneva."
+  ogImage={og}
+  backdrop={false}
+>
+  <script is:inline>
+    // The story is always told at night: dark site chrome on this page only.
+    document.querySelectorAll('body > header, body > footer').forEach(function (el) { el.classList.add('dark', 'fn-chrome'); });
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('body > header, body > footer').forEach(function (el) { el.classList.add('dark', 'fn-chrome'); });
+    });
+  </script>
+  <div class="fn" id="fn">
+    <div class="fn-progress" aria-hidden="true"><span id="fn-progress"></span></div>
+
+    {stories.map((s) => (
+      <article aria-labelledby={`${s.slug}-title`}>
+        <!-- ───────────── Cover ───────────── -->
+        <header class="fn-cover">
+          {s.cover && (
+            <div class="fn-cover-media" aria-hidden="true">
+              <Image
+                src={s.cover.img}
+                alt=""
+                widths={[800, 1400, 2000, 2400]}
+                sizes="100vw"
+                loading="eager"
+                fetchpriority="high"
+                class="fn-kenburns"
+                style={`object-position:${s.coverFocus ?? '50% 50%'}`}
+              />
+            </div>
+          )}
+          <div class="fn-cover-shade" aria-hidden="true"></div>
+          <div class="fn-cover-text" id="fn-cover-text">
+            <p class="fn-kicker fn-in" style="--d:.15s">{s.kicker}</p>
+            <h1 id={`${s.slug}-title`} class="fn-title fn-in" style="--d:.3s">
+              {s.title.split(' ').map((w, i, a) => <span class={i === a.length - 1 ? 'fn-title-accent' : ''}>{w}{i < a.length - 1 ? ' ' : ''}</span>)}
+            </h1>
+            <p class="fn-dek fn-in" style="--d:.5s">{s.dek}</p>
+            <dl class="fn-meta fn-in" style="--d:.7s">
+              <div><dt>When</dt><dd>{s.dates}</dd></div>
+              <div><dt>Where</dt><dd>{s.place}, {s.country}</dd></div>
+              <div><dt>In this story</dt><dd>{s.chapters.length} chapters · {s.photoCount} photos{s.videoCount > 0 && ` · ${s.videoCount} ${s.videoCount === 1 ? 'film' : 'films'}`}</dd></div>
+            </dl>
+          </div>
+          <a href={`#${s.chapters[0]?.id}`} class="fn-scrollcue" aria-label="Start reading">
+            <span>Begin</span>
+            <Icon name="tabler:arrow-down" class="h-4 w-4" />
+          </a>
+        </header>
+
+        <!-- ───────────── Chapter rail ───────────── -->
+        <nav class="fn-rail" aria-label="Chapters">
+          <ol>
+            {s.chapters.map((c, i) => (
+              <li>
+                <a href={`#${c.id}`} data-rail={c.id}>
+                  <span class="fn-rail-dot"></span>
+                  <span class="fn-rail-num">{pad(i)}</span>
+                  <span class="fn-rail-label">{c.label}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <div class="fn-pill" id="fn-pill" aria-hidden="true">
+          <span class="fn-pill-num" id="fn-pill-num">01</span>
+          <span id="fn-pill-label">{s.chapters[0]?.label}</span>
+        </div>
+
+        <!-- ───────────── Chapters ───────────── -->
+        {s.chapters.map((c, ci) => (
+          <section id={c.id} class="fn-chapter" data-chapter={c.id} data-num={pad(ci)} data-label={c.label} aria-labelledby={`${c.id}-title`}>
+            <div class="fn-opener">
+              <span class="fn-bignum" aria-hidden="true" data-reveal>{pad(ci)}</span>
+              <div class="fn-opener-text">
+                <p class="fn-stamp" data-reveal>
+                  <span>Chapter {pad(ci)}</span><span class="fn-dotsep"></span><span>{c.date}</span>
+                </p>
+                <h2 id={`${c.id}-title`} class="fn-h2" data-reveal style="--d:.08s">{c.title}</h2>
+                <p class="fn-place" data-reveal style="--d:.14s">
+                  <Icon name="tabler:map-pin" class="h-4 w-4" />{c.place}
+                </p>
+              </div>
+              {c.intro && <p class="fn-intro" data-reveal style="--d:.2s">{c.intro}</p>}
+            </div>
+
+            {c.beats.map((b) => {
+              if (b.kind === 'plate') return (
+                <figure class:list={['fn-plate', b.tall && 'is-tall', b.landscape && 'is-landscape']} data-reveal="fade">
+                  <button type="button" class="fn-plate-media" data-photo={b.photo.index} data-full={b.photo.full} data-caption={b.caption ?? b.photo.caption} aria-label={`Open photo: ${b.caption ?? b.photo.caption}`}>
+                    <span class="fn-parallax" data-parallax>
+                      <Image src={b.photo.img} alt={b.photo.caption} widths={[800, 1400, 2000, 2400]} sizes="100vw" style={`object-position:${b.focus ?? '50% 50%'}`} />
+                    </span>
+                  </button>
+                  <figcaption class="fn-plate-cap">
+                    <span class="fn-fig">Fig. {pad(b.photo.index)}</span>
+                    {b.caption ?? b.photo.caption}
+                  </figcaption>
+                </figure>
+              );
+
+              if (b.kind === 'pair' || b.kind === 'trio') return (
+                <figure class={`fn-${b.kind}`}>
+                  <div class="fn-grid">
+                    {b.photos.map((p, i) => (
+                      <div class="fn-frame" data-reveal="curtain" style={`--d:${i * 0.12}s`}>
+                        <button type="button" data-photo={p.index} data-full={p.full} data-caption={p.caption} aria-label={`Open photo: ${p.caption}`}>
+                          <Image src={p.img} alt={p.caption} widths={[480, 800, 1200]} sizes={b.kind === 'pair' ? '(min-width: 768px) 45vw, 100vw' : '(min-width: 768px) 30vw, 100vw'} />
+                        </button>
+                        <span class="fn-frame-cap"><span class="fn-fig">Fig. {pad(p.index)}</span>{p.caption}</span>
+                      </div>
+                    ))}
+                  </div>
+                  {b.caption && <figcaption class="fn-groupcap" data-reveal>{b.caption}</figcaption>}
+                </figure>
+              );
+
+              if (b.kind === 'strip') return (
+                <figure class="fn-strip" data-strip>
+                  <div class="fn-strip-head" data-reveal>
+                    {b.caption && <figcaption>{b.caption}</figcaption>}
+                    <div class="fn-strip-ctrl">
+                      <span class="fn-strip-count"><span data-strip-pos>01</span> / {String(b.photos.length).padStart(2, '0')}</span>
+                      <button type="button" data-strip-prev aria-label="Previous photos"><Icon name="tabler:arrow-left" class="h-4 w-4" /></button>
+                      <button type="button" data-strip-next aria-label="Next photos"><Icon name="tabler:arrow-right" class="h-4 w-4" /></button>
+                    </div>
+                  </div>
+                  <div class="fn-strip-track" data-strip-track tabindex="0" aria-label="Film strip, scroll sideways">
+                    {b.photos.map((p, i) => (
+                      <div class="fn-strip-item" data-reveal="curtain" style={`--d:${Math.min(i, 4) * 0.08}s`}>
+                        <button type="button" data-photo={p.index} data-full={p.full} data-caption={p.caption} aria-label={`Open photo: ${p.caption}`}>
+                          <Image src={p.img} alt={p.caption} widths={[400, 700, 1000]} sizes="(min-width: 768px) 30vw, 75vw" />
+                        </button>
+                        <span class="fn-frame-cap"><span class="fn-fig">Fig. {pad(p.index)}</span>{p.caption}</span>
+                      </div>
+                    ))}
+                  </div>
+                </figure>
+              );
+
+              if (b.kind === 'split') return (
+                <div class:list={['fn-split', b.side === 'right' && 'is-right']}>
+                  <div class="fn-split-media">
+                    <button type="button" class="fn-frame" data-reveal="curtain" data-photo={b.photo.index} data-full={b.photo.full} data-caption={b.photo.caption} aria-label={`Open photo: ${b.photo.caption}`}>
+                      <Image src={b.photo.img} alt={b.photo.caption} widths={[600, 1000, 1400]} sizes="(min-width: 768px) 45vw, 100vw" />
+                    </button>
+                    <span class="fn-frame-cap"><span class="fn-fig">Fig. {pad(b.photo.index)}</span>{b.photo.caption}</span>
+                  </div>
+                  <div class="fn-split-text">
+                    {b.text.map((t) => <p data-reveal>{t}</p>)}
+                  </div>
+                </div>
+              );
+
+              if (b.kind === 'quote') return (
+                <blockquote class="fn-quote" data-reveal>
+                  <p><span aria-hidden="true">“</span>{b.text}<span aria-hidden="true">”</span></p>
+                  {b.by && <footer>{b.by}</footer>}
+                </blockquote>
+              );
+
+              if (b.kind === 'prose') return (
+                <div class="fn-prose">{b.text.map((t) => <p data-reveal>{t}</p>)}</div>
+              );
+
+              if (b.kind === 'route') {
+                const n = b.stops.length;
+                const xs = b.stops.map((_, i) => 60 + (i * 880) / (n - 1));
+                return (
+                  <div class="fn-route" data-reveal="route" role="img" aria-label={`Route: ${b.stops.map((x) => x.city).join(' to ')}`}>
+                    <svg viewBox="0 0 1000 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                      {xs.slice(1).map((x, i) => {
+                        const x0 = xs[i];
+                        const mid = (x0 + x) / 2;
+                        return <path class="fn-route-arc" style={`--d:${0.3 + i * 0.9}s`} d={`M ${x0} 150 Q ${mid} 20 ${x} 150`} pathLength="1" />;
+                      })}
+                      {xs.map((x, i) => (
+                        <g class="fn-route-stop" style={`--d:${i * 0.9}s`}>
+                          <circle cx={x} cy="150" r="18" class="fn-route-halo" />
+                          <circle cx={x} cy="150" r="6" />
+                        </g>
+                      ))}
+                    </svg>
+                    <ol class="fn-route-labels">
+                      {b.stops.map((st, i) => (
+                        <li style={`--d:${i * 0.9}s`}><span class="code">{st.code}</span><span class="city">{st.city}</span></li>
+                      ))}
+                    </ol>
+                  </div>
+                );
+              }
+
+              if (b.kind === 'video') return (
+                <figure class:list={['fn-video', b.wide && !b.portrait && 'is-wide', b.portrait && 'is-portrait', b.ambient && 'is-ambient']} data-reveal="fade" style={`--ratio:${b.ratio}`}>
+                  <div class="fn-video-frame">
+                    <video
+                      muted
+                      loop
+                      playsinline
+                      preload="none"
+                      poster={b.poster}
+                      data-video={b.ambient ? 'ambient' : 'story'}
+                      aria-label={b.caption}
+                    >
+                      <source src={b.src} type="video/mp4" />
+                    </video>
+                    {b.ambient ? (
+                      <span class="fn-video-tag"><span class="fn-rec"></span>Living photo</span>
+                    ) : (
+                      <button type="button" class="fn-video-play" data-video-play aria-label={`Play with sound: ${b.caption ?? 'video'}`}>
+                        <span class="fn-video-play-btn"><Icon name="tabler:player-play-filled" class="h-6 w-6" /></span>
+                        <span class="fn-video-play-label">Play with sound</span>
+                      </button>
+                    )}
+                  </div>
+                  {b.caption && (
+                    <figcaption class="fn-groupcap">
+                      <Icon name={b.ambient ? 'tabler:infinity' : 'tabler:movie'} class="h-4 w-4" />{b.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              );
+            })}
+          </section>
+        ))}
+
+        <!-- ───────────── Coda ───────────── -->
+        <footer class="fn-coda">
+          <p class="fn-fin" data-reveal>fin.</p>
+          <p class="fn-coda-text" data-reveal style="--d:.1s">
+            {s.dates} · {s.place}. {s.photoCount} photographs{s.videoCount > 0 && `, ${s.videoCount} ${s.videoCount === 1 ? 'film' : 'films'}`}.
+          </p>
+          {upcoming.length > 0 && (
+            <div class="fn-next" data-reveal style="--d:.2s">
+              <p class="fn-kicker">Next in Field Notes</p>
+              <ul>
+                {upcoming.map((u, i) => (
+                  <li><span class="fn-next-num">No. {String(stories.length + i + 1).padStart(2, '0')}</span><span class="fn-next-title">{u.title}</span><span class="fn-next-note">{u.note}</span></li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <a href="#top" class="fn-totop" data-reveal style="--d:.3s" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+            <Icon name="tabler:arrow-up" class="h-4 w-4" /> Back to the beginning
+          </a>
+        </footer>
+      </article>
+    ))}
+  </div>
+
+  <!-- Viewer -->
+  <dialog id="fn-lightbox" class="fn-lightbox" aria-label="Photo viewer">
+    <figure class="fn-lb-figure">
+      <img id="fn-lb-img" alt="" />
+      <figcaption><span id="fn-lb-count" class="fn-fig"></span><span id="fn-lb-caption"></span></figcaption>
+    </figure>
+    <button type="button" class="fn-lb-btn" style="right:1rem;top:1rem" data-lb="close" aria-label="Close"><Icon name="tabler:x" class="h-5 w-5" /></button>
+    <button type="button" class="fn-lb-btn fn-lb-side" style="left:1rem" data-lb="prev" aria-label="Previous photo"><Icon name="tabler:chevron-left" class="h-5 w-5" /></button>
+    <button type="button" class="fn-lb-btn fn-lb-side" style="right:1rem" data-lb="next" aria-label="Next photo"><Icon name="tabler:chevron-right" class="h-5 w-5" /></button>
+  </dialog>
+</MainLayout>
+
+<style>
+  /* ── Canvas: the story is always told at night ─────────────────────── */
+  .fn {
+    --ink: #06080d;
+    --paper: #eef1f8;
+    --muted: #9aa2bb;
+    --faint: #5d6580;
+    --blue: #4f93ff;
+    --amber: #ffbd57;
+    --line: rgb(255 255 255 / 0.08);
+    position: relative;
+    background: var(--ink);
+    color: var(--paper);
+    overflow-x: clip;
+  }
+  .fn::after {
+    /* film grain */
+    content: '';
+    position: fixed;
+    inset: -50%;
+    pointer-events: none;
+    z-index: 30;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain 1.2s steps(6) infinite;
+  }
+  @keyframes grain {
+    0% { transform: translate(0, 0); }
+    20% { transform: translate(-3%, 2%); }
+    40% { transform: translate(2%, -3%); }
+    60% { transform: translate(-2%, -1%); }
+    80% { transform: translate(3%, 3%); }
+    100% { transform: translate(0, 0); }
+  }
+
+  .fn-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 2px;
+    z-index: 60;
+    pointer-events: none;
+  }
+  .fn-progress span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    transform-origin: 0 50%;
+    transform: scaleX(var(--progress, 0));
+    background: linear-gradient(90deg, var(--blue), var(--amber));
+    box-shadow: 0 0 12px rgb(79 147 255 / 0.7);
+  }
+
+  .fn-fig {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-right: 0.75em;
+  }
+
+  /* ── Cover ─────────────────────────────────────────────────────────── */
+  .fn-cover {
+    position: relative;
+    min-height: calc(100svh - 4rem);
+    display: flex;
+    align-items: flex-end;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .fn-cover-media,
+  .fn-cover-media :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+  .fn-kenburns { animation: kenburns 24s cubic-bezier(0.2, 0.6, 0.3, 1) both; }
+  @keyframes kenburns {
+    from { transform: scale(1.18) translateY(2%); filter: brightness(0.6) saturate(0.8); }
+    to { transform: scale(1.02) translateY(0); filter: brightness(1) saturate(1.05); }
+  }
+  .fn-cover-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(120% 80% at 70% 30%, transparent 0%, rgb(6 8 13 / 0.35) 60%, rgb(6 8 13 / 0.85) 100%),
+      linear-gradient(180deg, rgb(6 8 13 / 0.25) 0%, transparent 30%, rgb(6 8 13 / 0.55) 65%, var(--ink) 100%);
+  }
+  .fn-cover-text {
+    width: 100%;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 1.5rem 6.5rem;
+    transform: translateY(calc(var(--cover, 0) * 80px));
+    opacity: calc(1 - var(--cover, 0) * 1.4);
+  }
+  @media (min-width: 768px) { .fn-cover-text { padding: 0 3rem 7rem; } }
+  .fn-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .fn-title {
+    margin-top: 1rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(3.2rem, 11vw, 9.5rem);
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+    color: #fff;
+    text-wrap: balance;
+    text-shadow: 0 10px 60px rgb(0 0 0 / 0.45);
+  }
+  .fn-title-accent {
+    background: linear-gradient(100deg, #ffe0a8 0%, var(--amber) 35%, #ff8a3d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 30px rgb(255 165 46 / 0.35));
+  }
+  .fn-dek {
+    margin-top: 1.75rem;
+    max-width: 40rem;
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    line-height: 1.6;
+    color: rgb(238 241 248 / 0.85);
+  }
+  .fn-meta {
+    margin-top: 2.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+    max-width: 52rem;
+  }
+  .fn-meta dt {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .fn-meta dd { margin-top: 0.3rem; font-weight: 500; color: #fff; }
+  .fn-in { animation: rise-in 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0s); }
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+  .fn-scrollcue {
+    position: absolute;
+    left: 50%;
+    bottom: 1.75rem;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    animation: rise-in 1s 1.2s both;
+  }
+  .fn-scrollcue :global(svg) { animation: bob 2s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(6px); } }
+
+  /* ── Rail & pill ───────────────────────────────────────────────────── */
+  .fn-rail {
+    position: fixed;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 35;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .fn.is-reading .fn-rail { opacity: 1; }
+  @media (min-width: 1280px) { .fn-rail { display: block; } }
+  .fn-rail ol {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+  .fn-rail ol::before {
+    content: '';
+    position: absolute;
+    right: 4px;
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    background: var(--line);
+  }
+  .fn-rail a {
+    position: relative;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--faint);
+    text-shadow: 0 1px 10px rgb(0 0 0 / 0.9), 0 0 2px rgb(0 0 0 / 0.8);
+    transition: color 0.3s;
+  }
+  .fn-rail-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    border: 1px solid var(--faint);
+    background: var(--ink);
+    transition: all 0.3s;
+  }
+  .fn-rail-label {
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    transition: max-width 0.4s, opacity 0.3s;
+  }
+  .fn-rail:hover .fn-rail-label,
+  .fn-rail a.is-active .fn-rail-label { max-width: 9rem; opacity: 1; }
+  .fn-rail a:hover,
+  .fn-rail a.is-active { color: #fff; }
+  .fn-rail a.is-active .fn-rail-dot {
+    border-color: var(--amber);
+    background: var(--amber);
+    box-shadow: 0 0 0 4px rgb(255 189 87 / 0.15), 0 0 14px rgb(255 189 87 / 0.8);
+  }
+  .fn-rail a.is-past .fn-rail-dot { border-color: var(--blue); background: var(--blue); }
+
+  .fn-pill {
+    position: fixed;
+    left: 50%;
+    bottom: 1rem;
+    z-index: 35;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 1rem 0.5rem 0.6rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    background: rgb(10 13 22 / 0.72);
+    backdrop-filter: blur(14px);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #fff;
+    transform: translate(-50%, 150%);
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .fn.is-reading .fn-pill { transform: translate(-50%, 0); }
+  .fn.is-done .fn-pill { transform: translate(-50%, 150%); }
+  @media (min-width: 1280px) { .fn-pill { display: none; } }
+  .fn-pill-num {
+    display: grid;
+    place-items: center;
+    height: 1.6rem;
+    width: 1.6rem;
+    border-radius: 9999px;
+    background: var(--amber);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  /* ── Chapter opener ───────────────────────────────────────────────── */
+  .fn-chapter { position: relative; padding-top: 9rem; scroll-margin-top: 3rem; }
+  .fn-opener {
+    position: relative;
+    max-width: 72rem;
+    margin: 0 auto 5rem;
+    padding: 0 1.5rem;
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 900px) {
+    .fn-opener { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; gap: 4rem; padding: 0 3rem; }
+  }
+  .fn-bignum {
+    position: absolute;
+    top: -5.5rem;
+    left: 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(9rem, 24vw, 20rem);
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(255 255 255 / 0.09);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+  @media (min-width: 900px) { .fn-bignum { left: 1.5rem; top: -7rem; } }
+  .fn-opener-text { position: relative; z-index: 1; }
+  .fn-stamp {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .fn-dotsep { width: 1.75rem; height: 1px; background: currentColor; opacity: 0.6; }
+  .fn-h2 {
+    margin-top: 1rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.4rem, 6vw, 4.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    color: #fff;
+    text-wrap: balance;
+  }
+  .fn-place {
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .fn-intro {
+    position: relative;
+    z-index: 1;
+    font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+    line-height: 1.75;
+    color: rgb(238 241 248 / 0.82);
+  }
+  .fn-intro::first-letter {
+    float: left;
+    margin: 0.32rem 0.6rem 0 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 3.6em;
+    line-height: 0.72;
+    color: var(--amber);
+  }
+
+  /* ── Beats ────────────────────────────────────────────────────────── */
+  .fn-chapter > * + * { margin-top: 6rem; }
+  .fn-chapter > .fn-opener + * { margin-top: 0; }
+
+  .fn button[data-photo] { display: block; width: 100%; cursor: zoom-in; }
+  .fn-frame :global(img),
+  .fn-strip-item :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.375rem;
+    transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s;
+  }
+  .fn-frame,
+  .fn-strip-item { display: block; }
+  .fn-frame button,
+  .fn-strip-item button { overflow: hidden; border-radius: 0.375rem; }
+  .fn-frame:hover :global(img),
+  .fn-strip-item:hover :global(img) { transform: scale(1.035); filter: brightness(1.08); }
+  .fn-frame-cap {
+    display: block;
+    margin-top: 0.85rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .fn-groupcap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    max-width: 40rem;
+    margin: 2.5rem auto 0;
+    padding: 0 1.5rem;
+    text-align: center;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  /* plate */
+  .fn-plate { position: relative; }
+  .fn-plate-media {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 86svh;
+    overflow: hidden;
+  }
+  .fn-plate.is-tall .fn-plate-media { height: 100svh; }
+  .fn-parallax { position: absolute; inset: -12% 0; display: block; will-change: transform; transform: translate3d(0, calc(var(--p, 0) * -9%), 0); }
+  .fn-parallax :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .fn-plate-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--ink) 0%, transparent 14%, transparent 62%, rgb(6 8 13 / 0.85) 100%);
+    pointer-events: none;
+  }
+  .fn-plate-cap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 1.5rem 2.25rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2.4vw, 1.9rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: #fff;
+    text-wrap: balance;
+    pointer-events: none;
+  }
+  .fn-plate-cap .fn-fig { display: block; margin-bottom: 0.6rem; }
+  @media (min-width: 768px) { .fn-plate-cap { padding: 0 3rem 3rem; max-width: 80rem; } }
+  @media (max-width: 767px) {
+    .fn-plate-cap { padding-bottom: 4.5rem; } /* clear the chapter pill */
+    .fn-plate.is-landscape .fn-plate-media { height: auto; aspect-ratio: 4 / 3.4; }
+    .fn-plate.is-landscape .fn-parallax { inset: -6% 0; }
+    .fn-plate.is-landscape .fn-plate-media::after { background: linear-gradient(180deg, var(--ink) 0%, transparent 18%, transparent 82%, var(--ink) 100%); }
+    .fn-plate.is-landscape .fn-plate-cap { position: static; padding: 0.75rem 1.5rem 0; font-size: 1.15rem; }
+  }
+
+  /* pair / trio */
+  .fn-pair .fn-grid,
+  .fn-trio .fn-grid {
+    display: grid;
+    gap: 2.5rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    align-items: start;
+  }
+  @media (min-width: 768px) {
+    .fn-pair .fn-grid { grid-template-columns: 1fr 1fr; gap: 3.5rem; padding: 0 3rem; }
+    .fn-pair .fn-frame:nth-child(2) { margin-top: 9rem; }
+    .fn-trio .fn-grid { grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 0 3rem; max-width: 80rem; }
+    .fn-trio .fn-frame:nth-child(2) { margin-top: 6rem; }
+    .fn-trio .fn-frame:nth-child(3) { margin-top: 2.5rem; }
+  }
+
+  /* strip */
+  .fn-strip-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 80rem;
+    margin: 0 auto 1.75rem;
+    padding: 0 1.5rem;
+  }
+  @media (min-width: 768px) { .fn-strip-head { padding: 0 3rem; } }
+  .fn-strip-head figcaption {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: #fff;
+  }
+  .fn-strip-ctrl { display: flex; align-items: center; gap: 0.5rem; }
+  .fn-strip-count { margin-right: 0.75rem; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; color: var(--muted); }
+  .fn-strip-ctrl button {
+    display: grid;
+    place-items: center;
+    height: 2.5rem;
+    width: 2.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(255 255 255 / 0.15);
+    color: #fff;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .fn-strip-ctrl button:hover { background: rgb(255 255 255 / 0.08); border-color: var(--amber); }
+  .fn-strip-track {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.5rem;
+    padding: 0 1.5rem 1rem;
+    scrollbar-width: none;
+    cursor: grab;
+    mask-image: linear-gradient(90deg, transparent 0, #000 1.5rem, #000 calc(100% - 4rem), transparent 100%);
+  }
+  .fn-strip-track::-webkit-scrollbar { display: none; }
+  .fn-strip-track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+  .fn-strip-track.is-dragging button { pointer-events: none; }
+  @media (min-width: 768px) { .fn-strip-track { padding: 0 3rem 1rem; scroll-padding-inline: 3rem; } }
+  .fn-strip-item { flex: 0 0 auto; width: min(75vw, 26rem); scroll-snap-align: start; }
+  .fn-strip-item :global(img) { aspect-ratio: 3 / 4; object-fit: cover; }
+
+  /* split */
+  .fn-split {
+    display: grid;
+    gap: 2rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  @media (min-width: 900px) {
+    .fn-split { grid-template-columns: 1fr 1fr; gap: 5rem; padding: 0 3rem; }
+    .fn-split.is-right .fn-split-media { order: 2; }
+    .fn-split-media { position: sticky; top: 7rem; align-self: start; }
+    .fn-split-media :global(img) { max-height: calc(100svh - 11rem); width: auto; margin: 0 auto; }
+    .fn-split-text { padding: 12vh 0; }
+    .fn-split-text p { min-height: 42vh; display: flex; align-items: center; }
+  }
+  .fn-split-text p {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.3vw, 1.9rem);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: rgb(238 241 248 / 0.92);
+  }
+  .fn-split-text p + p { margin-top: 1.5rem; }
+
+  /* quote */
+  .fn-quote {
+    max-width: 64rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 4rem 1.5rem;
+    text-align: center;
+  }
+  .fn-quote p {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 8vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+    background: linear-gradient(180deg, #fff 30%, #9fb8e8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .fn-quote p span { color: var(--amber); -webkit-text-fill-color: var(--amber); }
+  .fn-quote footer {
+    margin-top: 1.75rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* prose */
+  .fn-prose { max-width: 40rem; margin-left: auto; margin-right: auto; padding: 0 1.5rem; }
+  .fn-prose p { font-size: 1.15rem; line-height: 1.8; color: rgb(238 241 248 / 0.82); }
+  .fn-prose p + p { margin-top: 1.25rem; }
+
+  /* route */
+  .fn-route { position: relative; max-width: 64rem; margin-left: auto; margin-right: auto; padding: 0 1.5rem; }
+  .fn-route svg { width: 100%; height: auto; overflow: visible; }
+  .fn-route-arc {
+    fill: none;
+    stroke: var(--amber);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    filter: drop-shadow(0 0 6px rgb(255 189 87 / 0.7));
+    transition: stroke-dashoffset 1.1s cubic-bezier(0.6, 0, 0.3, 1) var(--d);
+  }
+  .fn-route-stop { opacity: 0; transition: opacity 0.6s var(--d); fill: #fff; }
+  .fn-route-halo { fill: rgb(79 147 255 / 0.25); transform-box: fill-box; transform-origin: center; animation: halo 2.4s ease-out infinite; }
+  @keyframes halo { from { transform: scale(0.4); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+  .fn-route-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: -1.5rem;
+    padding: 0 0 0 0;
+  }
+  .fn-route-labels li {
+    width: 8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.6s var(--d), transform 0.6s var(--d);
+  }
+  .fn-route-labels li:first-child { margin-left: -2rem; }
+  .fn-route-labels li:last-child { margin-right: -2rem; }
+  .fn-route-labels .code { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.6rem); letter-spacing: 0.04em; color: #fff; }
+  .fn-route-labels .city { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+  .fn-route.is-in .fn-route-arc { stroke-dashoffset: 0; }
+  .fn-route.is-in .fn-route-stop,
+  .fn-route.is-in .fn-route-labels li { opacity: 1; transform: none; }
+
+  /* video */
+  .fn-video { max-width: 60rem; margin-left: auto; margin-right: auto; padding: 0 1.5rem; }
+  .fn-video.is-wide { max-width: 80rem; }
+  @media (min-width: 768px) { .fn-video { padding: 0 3rem; } }
+  .fn-video-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: #000;
+    box-shadow: 0 40px 120px -40px rgb(79 147 255 / 0.35), 0 0 0 1px var(--line);
+  }
+  .fn-video video { display: block; width: 100%; max-height: 86svh; object-fit: cover; aspect-ratio: var(--ratio, 16 / 9); }
+  .fn-video.is-portrait { max-width: calc(86svh * 9 / 16 + 6rem); }
+  .fn-video video[controls] { object-fit: contain; }
+  .fn-video-tag {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 9999px;
+    background: rgb(0 0 0 / 0.45);
+    backdrop-filter: blur(8px);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .fn-rec { width: 6px; height: 6px; border-radius: 9999px; background: #ff4d4d; box-shadow: 0 0 8px #ff4d4d; animation: blink 1.6s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: 0.25; } }
+  .fn-video-play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    background: radial-gradient(circle at center, rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.5));
+    color: #fff;
+    transition: opacity 0.4s;
+  }
+  .fn-video-play-btn {
+    display: grid;
+    place-items: center;
+    height: 5rem;
+    width: 5rem;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.14);
+    border: 1px solid rgb(255 255 255 / 0.35);
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s, background-color 0.3s;
+  }
+  .fn-video-play:hover .fn-video-play-btn { transform: scale(1.08); background: var(--amber); color: var(--ink); }
+  .fn-video-play-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; }
+  .fn-video.is-playing .fn-video-play { opacity: 0; pointer-events: none; }
+
+  /* coda */
+  .fn-coda { max-width: 56rem; margin: 10rem auto 0; padding: 0 1.5rem 4rem; text-align: center; }
+  .fn-fin {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(4rem, 14vw, 10rem);
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(255 189 87 / 0.6);
+  }
+  .fn-coda-text { margin-top: 1rem; color: var(--muted); }
+  .fn-next { margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
+  .fn-next ul { margin-top: 1.25rem; }
+  .fn-next li { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.5rem 1rem; }
+  .fn-next-num { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; color: var(--faint); }
+  .fn-next-title { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; letter-spacing: -0.03em; color: #fff; }
+  .fn-next-note { font-size: 0.9rem; font-style: italic; color: var(--muted); }
+  .fn-totop {
+    margin-top: 3.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.2rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(255 255 255 / 0.15);
+    font-size: 0.85rem;
+    color: #fff;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .fn-totop:hover { border-color: var(--amber); background: rgb(255 255 255 / 0.05); }
+
+  /* ── Scroll reveals (only once JS is running) ─────────────────────── */
+  :global(.fn-js) .fn [data-reveal] {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s), transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s);
+  }
+  :global(.fn-js) .fn [data-reveal='fade'] { transform: none; transition-duration: 1.4s; }
+  :global(.fn-js) .fn [data-reveal='route'] { opacity: 1; transform: none; }
+  :global(.fn-js) .fn [data-reveal='curtain'] {
+    transform: translateY(60px);
+    clip-path: inset(18% 0 0 0 round 0.375rem);
+    transition: opacity 1s var(--d, 0s), transform 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s), clip-path 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s);
+  }
+  :global(.fn-js) .fn [data-reveal].is-in { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 0.375rem); }
+  :global(.fn-js) .fn .fn-bignum[data-reveal] { transform: translateY(80px); transition-duration: 1.8s; }
+  :global(.fn-js) .fn .fn-bignum[data-reveal].is-in { transform: none; }
+
+  /* dark site header/footer on this page */
+  :global(.fn-chrome) { color: #e3e7f2; }
+  :global(html:has(#fn)) { background: #06080d; }
+  :global(body > header.fn-chrome) { background: rgb(6 8 13 / 0.78); }
+  :global(body > footer.fn-chrome) { margin-top: 0; background: #06080d; }
+
+  /* ── Viewer ───────────────────────────────────────────────────────── */
+  .fn-lightbox {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgb(4 5 9 / 0.97);
+    color: #fff;
+  }
+  .fn-lightbox[open] { animation: lb-in 0.35s ease-out; }
+  @keyframes lb-in { from { opacity: 0; } }
+  .fn-lightbox::backdrop { background: transparent; }
+  .fn-lb-figure { display: flex; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 4rem 1rem 2rem; }
+  .fn-lb-figure img { max-height: 84vh; max-width: 100%; object-fit: contain; border-radius: 0.25rem; box-shadow: 0 30px 100px rgb(0 0 0 / 0.6); transition: opacity 0.25s; }
+  .fn-lb-figure img.is-loading { opacity: 0.2; }
+  .fn-lb-figure figcaption { max-width: 48rem; text-align: center; font-size: 0.9rem; color: #c6cbe0; }
+  .fn-lb-btn {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    height: 2.9rem;
+    width: 2.9rem;
+    border-radius: 9999px;
+    color: #fff;
+    background: rgb(255 255 255 / 0.08);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    transition: background-color 0.15s;
+  }
+  .fn-lb-btn:hover { background: rgb(255 255 255 / 0.18); }
+  .fn-lb-side { top: 50%; transform: translateY(-50%); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fn::after, .fn-kenburns, .fn-in, .fn-scrollcue, .fn-route-halo, .fn-rec { animation: none !important; }
+    .fn-parallax { transform: none !important; }
+    :global(.fn-js) .fn [data-reveal] { transition: none !important; opacity: 1 !important; transform: none !important; clip-path: none !important; }
+    .fn-route-arc { stroke-dashoffset: 0; transition: none; }
+    .fn-route-stop, .fn-route-labels li { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+
+<script>
+  const root = document.getElementById('fn');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (root) {
+    document.documentElement.classList.add('fn-js');
+
+    /* Reveal on scroll */
+    const reveal = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); reveal.unobserve(e.target); }
+      }),
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.12 },
+    );
+    root.querySelectorAll('[data-reveal]').forEach((el) => reveal.observe(el));
+
+    /* Chapter tracking: rail, pill, progress */
+    const chapters = [...root.querySelectorAll<HTMLElement>('[data-chapter]')];
+    const railLinks = [...root.querySelectorAll<HTMLAnchorElement>('[data-rail]')];
+    const pillNum = document.getElementById('fn-pill-num');
+    const pillLabel = document.getElementById('fn-pill-label');
+    const bar = document.getElementById('fn-progress');
+    const coverText = document.getElementById('fn-cover-text');
+    const plates = [...root.querySelectorAll<HTMLElement>('[data-parallax]')];
+    const coda = root.querySelector<HTMLElement>('.fn-coda');
+
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      const rect = root.getBoundingClientRect();
+      const total = rect.height - vh;
+      const progress = Math.min(1, Math.max(0, -rect.top / Math.max(1, total)));
+      bar?.style.setProperty('--progress', String(progress));
+
+      const firstTop = chapters[0]?.getBoundingClientRect().top ?? 0;
+      root.classList.toggle('is-reading', firstTop < vh * 0.6);
+      root.classList.toggle('is-done', !!coda && coda.getBoundingClientRect().top < vh * 0.7);
+
+      let current = 0;
+      chapters.forEach((c, i) => { if (c.getBoundingClientRect().top < vh * 0.45) current = i; });
+      railLinks.forEach((a, i) => {
+        a.classList.toggle('is-active', i === current);
+        a.classList.toggle('is-past', i < current);
+      });
+      const c = chapters[current];
+      if (c && pillNum && pillLabel && pillNum.textContent !== c.dataset.num) {
+        pillNum.textContent = c.dataset.num ?? '';
+        pillLabel.textContent = c.dataset.label ?? '';
+      }
+
+      if (!reduced) {
+        if (coverText) coverText.style.setProperty('--cover', String(Math.min(1, Math.max(0, window.scrollY / (vh * 0.9)))));
+        for (const p of plates) {
+          const r = p.parentElement!.getBoundingClientRect();
+          if (r.bottom < -100 || r.top > vh + 100) continue;
+          p.style.setProperty('--p', ((r.top + r.height / 2 - vh / 2) / vh).toFixed(4));
+        }
+      }
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+
+    /* Videos: ambient loops and silent previews play while on screen */
+    const videos = [...root.querySelectorAll<HTMLVideoElement>('video[data-video]')];
+    const vio = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) {
+          if (v.preload === 'none') { v.preload = 'auto'; v.load(); }
+          if (!reduced || v.dataset.started) v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      }),
+      { threshold: 0.35 },
+    );
+    videos.forEach((v) => vio.observe(v));
+
+    root.querySelectorAll<HTMLButtonElement>('[data-video-play]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const fig = btn.closest('.fn-video');
+        const v = fig?.querySelector('video');
+        if (!v) return;
+        videos.forEach((o) => { if (o !== v && !o.muted) o.pause(); });
+        v.dataset.started = '1';
+        v.loop = false;
+        v.muted = false;
+        v.controls = true;
+        v.currentTime = 0;
+        fig!.classList.add('is-playing');
+        v.play().catch(() => {});
+      });
+    });
+
+    /* Film strips: buttons, drag, position */
+    root.querySelectorAll<HTMLElement>('[data-strip]').forEach((strip) => {
+      const track = strip.querySelector<HTMLElement>('[data-strip-track]')!;
+      const pos = strip.querySelector<HTMLElement>('[data-strip-pos]');
+      const items = [...track.children] as HTMLElement[];
+      const step = () => (items[0]?.getBoundingClientRect().width ?? 300) + 20;
+      strip.querySelector('[data-strip-prev]')?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+      strip.querySelector('[data-strip-next]')?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+      track.addEventListener('scroll', () => {
+        const i = Math.round(track.scrollLeft / step());
+        if (pos) pos.textContent = String(Math.min(items.length, i + 1)).padStart(2, '0');
+      }, { passive: true });
+
+      let x0 = 0, s0 = 0, down = false, moved = false;
+      track.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        down = true; moved = false; x0 = e.clientX; s0 = track.scrollLeft;
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!down) return;
+        const dx = e.clientX - x0;
+        if (Math.abs(dx) > 5) { moved = true; track.classList.add('is-dragging'); }
+        track.scrollLeft = s0 - dx;
+      });
+      window.addEventListener('pointerup', () => {
+        if (!down) return;
+        down = false;
+        if (moved) {
+          track.classList.remove('is-dragging');
+          const i = Math.round(track.scrollLeft / step());
+          track.scrollTo({ left: i * step(), behavior: 'smooth' });
+        }
+      });
+    });
+  }
+
+  /* Viewer: every photo in story order */
+  const dialog = document.getElementById('fn-lightbox') as HTMLDialogElement | null;
+  const img = document.getElementById('fn-lb-img') as HTMLImageElement | null;
+  const caption = document.getElementById('fn-lb-caption');
+  const count = document.getElementById('fn-lb-count');
+  const seen = new Map<string, HTMLElement>();
+  document.querySelectorAll<HTMLElement>('[data-photo]').forEach((el) => {
+    if (!seen.has(el.dataset.photo!)) seen.set(el.dataset.photo!, el);
+  });
+  const photos = [...seen.values()].sort((a, b) => Number(a.dataset.photo) - Number(b.dataset.photo));
+  let index = 0;
+
+  function show(i: number) {
+    if (!img || photos.length === 0) return;
+    index = (i + photos.length) % photos.length;
+    const el = photos[index];
+    img.classList.add('is-loading');
+    img.onload = () => img.classList.remove('is-loading');
+    img.src = el.dataset.full ?? '';
+    img.alt = el.dataset.caption ?? '';
+    if (caption) caption.textContent = el.dataset.caption ?? '';
+    if (count) count.textContent = `${String(index + 1).padStart(2, '0')} / ${String(photos.length).padStart(2, '0')}`;
+    const next = photos[(index + 1) % photos.length];
+    if (next?.dataset.full) new Image().src = next.dataset.full;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-photo]').forEach((el) => {
+    el.addEventListener('click', () => {
+      show(photos.indexOf(seen.get(el.dataset.photo!)!));
+      dialog?.showModal();
+    });
+  });
+  dialog?.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const action = t.closest<HTMLElement>('[data-lb]')?.dataset.lb;
+    if (action === 'close') dialog.close();
+    else if (action === 'prev') show(index - 1);
+    else if (action === 'next') show(index + 1);
+    else if (t === dialog || t.classList.contains('fn-lb-figure')) dialog.close();
+  });
+  dialog?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  });
+  let tx: number | null = null;
+  dialog?.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive: true });
+  dialog?.addEventListener('touchend', (e) => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+    tx = null;
+  });
+</script>

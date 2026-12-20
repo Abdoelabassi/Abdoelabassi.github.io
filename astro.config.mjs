@@ -44,5 +44,6 @@ export default defineConfig({
   },
   redirects: {
     "/blog": "https://Abdoelabassi.github.io/blog", // for now
+    "/travels": "/field-notes",
   },
 });
