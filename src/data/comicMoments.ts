@@ -32,6 +32,9 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "A Viking funeral", where: "Book III", text: "Mortally wounded, V dies in Evey's arms. She sends his body down the line on a train packed with explosives, then puts on the mask herself." },
     ],
     panels: [
+      { src: "/panels/v-for-vendetta-p1.webp", caption: "The Voice: a caped figure drops onto the roof of Lewis Prothero's train as it enters a tunnel.", credit: "Alan Moore, David Lloyd · © DC Comics", source: "https://getcomics.org/dc/v-vendetta-1-10/", kind: "page" },
+      { src: "/panels/v-for-vendetta-p2.webp", caption: "The lights go out, Prothero's men call for George, and a voice says \"Hello.\"", credit: "Alan Moore, David Lloyd · © DC Comics", source: "https://getcomics.org/dc/v-vendetta-1-10/", kind: "page" },
+      { src: "/panels/v-for-vendetta-p3.webp", caption: "The stopped train, from the same chapter.", credit: "Alan Moore, David Lloyd · © DC Comics", source: "https://getcomics.org/dc/v-vendetta-1-10/", kind: "page" },
       { src: "/panels/v-for-vendetta-1.webp", caption: "V takes a bow.", credit: "Alan Moore & David Lloyd · © DC Comics", source: WP("V_taking_a_bow.jpg"), kind: "panel" },
       { src: "/panels/v-for-vendetta-2.webp", caption: "Evey Hammond, Book II, Chapter 7.", credit: "Alan Moore & David Lloyd · © DC Comics", source: WP("Evey_Hammond_2.jpg"), kind: "panel" },
     ],
@@ -42,6 +45,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "The Savage Land ship", where: "#1", text: "A Skrull ship crashes and out step heroes in their 1970s costumes, each claiming to be the real one." },
       { title: "Who do you trust?", where: "#1–7", text: "Jarvis, Hank Pym and Spider-Woman turn out to be Skrull infiltrators, while Skrull armies hit New York." },
       { title: "The kill shot", where: "#8", text: "Norman Osborn kills the Skrull queen Veranke on camera, and the Wasp's apparent death leaves the heroes broken. It sets up Dark Reign." },
+    ],
+    panels: [
+      { src: "/panels/secret-invasion-p1.webp", caption: "The Skrulls' history recap: an empire of shapeshifters.", credit: "Various · © Marvel Comics", source: "https://getcomics.org/marvel/secret-invasion-01-08-all-tie-ins-free-download/", kind: "page" },
+      { src: "/panels/secret-invasion-p2.webp", caption: "How the Skrulls first came to Earth, battling the Fantastic Four.", credit: "Various · © Marvel Comics", source: "https://getcomics.org/marvel/secret-invasion-01-08-all-tie-ins-free-download/", kind: "page" },
+      { src: "/panels/secret-invasion-p3.webp", caption: "The Skrulls' long grudge, from the Kree-Skrull War to today.", credit: "Various · © Marvel Comics", source: "https://getcomics.org/marvel/secret-invasion-01-08-all-tie-ins-free-download/", kind: "page" },
     ],
   },
   "annihilation": {
@@ -58,6 +66,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "The Question's last case", where: "Week 38", text: "Vic Sage dies of lung cancer in Nanda Parbat, and Renee Montoya takes up his faceless mask." },
       { title: "World War III", where: "Week 50", text: "Black Adam's grief turns into a massacre of Bialya that the whole DC Universe has to stop." },
       { title: "Fifty-two worlds", where: "Week 52", text: "The truth comes out: the Multiverse is back, as 52 new Earths." },
+    ],
+    panels: [
+      { src: "/panels/52-p1.webp", caption: "Booster Gold at the memorial statues, arguing with heroes who don't believe him.", credit: "Geoff Johns, Grant Morrison, Greg Rucka, Mark Waid · © DC Comics", source: "https://getcomics.org/dc/52-week-1-52-2006-2007/", kind: "page" },
+      { src: "/panels/52-p2.webp", caption: "Booster demands to know where Superman, Batman and Wonder Woman have gone.", credit: "Geoff Johns, Grant Morrison, Greg Rucka, Mark Waid · © DC Comics", source: "https://getcomics.org/dc/52-week-1-52-2006-2007/", kind: "page" },
+      { src: "/panels/52-p3.webp", caption: "Week 1, Day 7: a dark Gotham, a bat-signal, and a question mark on the wall.", credit: "Geoff Johns, Grant Morrison, Greg Rucka, Mark Waid · © DC Comics", source: "https://getcomics.org/dc/52-week-1-52-2006-2007/", kind: "page" },
     ],
   },
   "absolute-batman": {
@@ -86,6 +99,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "\"You're much stronger than you think\"", where: "#10", text: "In the middle of building a universe, Superman stops to talk a girl named Regan down from a ledge. It's the series in one page." },
       { title: "Engine of the Sun", where: "#12", text: "Superman flies into the Sun to keep it burning. Lex, briefly superpowered, sees the world the way Superman always did." },
     ],
+    panels: [
+      { src: "/panels/all-star-superman-p1.webp", caption: "Inside the sun, Superman rescues the crew of the Quintum ship.", credit: "Grant Morrison, Frank Quitely · © DC Comics", source: "https://getcomics.org/dc/all-star-superman-1-12/", kind: "page" },
+      { src: "/panels/all-star-superman-p2.webp", caption: "Superman flies into the sun and comes out supercharged.", credit: "Grant Morrison, Frank Quitely · © DC Comics", source: "https://getcomics.org/dc/all-star-superman-1-12/", kind: "page" },
+      { src: "/panels/all-star-superman-p3.webp", caption: "The science domes of P.R.O.J.E.C.T., where Superman's cells are being tested.", credit: "Grant Morrison, Frank Quitely · © DC Comics", source: "https://getcomics.org/dc/all-star-superman-1-12/", kind: "page" },
+    ],
   },
   "animal-man": {
     moments: [
@@ -93,12 +111,22 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Loss", text: "Buddy Baker's family is murdered, and the book turns into grief and revenge." },
       { title: "Meeting the writer", where: "#26", text: "Buddy meets Grant Morrison, his author, and asks him why his family had to die." },
     ],
+    panels: [
+      { src: "/panels/animal-man-p1.webp", caption: "Buddy Baker at home, trying to make a superhero career work.", credit: "Grant Morrison, Chas Truog · © DC Comics", source: "https://getcomics.org/dc/animal-man-by-grant-morrison-30th-anniversary-deluxe-edition-book-1-2018/", kind: "page" },
+      { src: "/panels/animal-man-p2.webp", caption: "A beach day with the Bakers, Buddy fishing with Cliff.", credit: "Grant Morrison, Chas Truog · © DC Comics", source: "https://getcomics.org/dc/animal-man-by-grant-morrison-30th-anniversary-deluxe-edition-book-1-2018/", kind: "page" },
+      { src: "/panels/animal-man-p3.webp", caption: "Animal Man takes flight over the hills while Ellen watches.", credit: "Grant Morrison, Chas Truog · © DC Comics", source: "https://getcomics.org/dc/animal-man-by-grant-morrison-30th-anniversary-deluxe-edition-book-1-2018/", kind: "page" },
+    ],
   },
   "avengers-time-runs-out": {
     moments: [
       { title: "Eight months later", where: "#35", text: "The Avengers and the Illuminati are at war with each other while the incursions keep coming." },
       { title: "The Beyonders", text: "The cosmic hierarchy, the Living Tribunal included, is wiped out by the beings destroying the multiverse." },
       { title: "The last incursion", where: "#44", text: "Earth-616 meets the Ultimate Earth, time runs out, and Secret Wars begins." },
+    ],
+    panels: [
+      { src: "/panels/avengers-time-runs-out-p1.webp", caption: "In the Savage Land, the Avengers inspect the machine they're building.", credit: "Jonathan Hickman, Stefano Caselli, Mike Deodato Jr. · © Marvel Comics", source: "https://getcomics.org/marvel/avengers-time-runs-out-collection-2019/", kind: "page" },
+      { src: "/panels/avengers-time-runs-out-p2.webp", caption: "The machine powers up and lightning tears through the lab.", credit: "Jonathan Hickman, Stefano Caselli, Mike Deodato Jr. · © Marvel Comics", source: "https://getcomics.org/marvel/avengers-time-runs-out-collection-2019/", kind: "page" },
+      { src: "/panels/avengers-time-runs-out-p3.webp", caption: "Hyperion arrives over the mountains: the machine is almost done.", credit: "Jonathan Hickman, Stefano Caselli, Mike Deodato Jr. · © Marvel Comics", source: "https://getcomics.org/marvel/avengers-time-runs-out-collection-2019/", kind: "page" },
     ],
   },
   "batman-and-robin-year-one": {
@@ -114,6 +142,9 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Night of the Owls", where: "Batman #8–11", text: "The Talons hit Gotham's leaders in a single night. Lincoln March then claims to be Thomas Wayne Jr." },
     ],
     panels: [
+      { src: "/panels/batman-court-of-owls-p1.webp", caption: "Bruce tests a face-changing mask, then heads out with Dick.", credit: "Scott Snyder & Greg Capullo · © DC Comics", source: "https://getcomics.org/dc/batman-the-court-of-owls-saga-dc-essential-edition-2018/", kind: "page" },
+      { src: "/panels/batman-court-of-owls-p2.webp", caption: "Dick, Tim and Damian in black tie, ready for Bruce's gala.", credit: "Scott Snyder & Greg Capullo · © DC Comics", source: "https://getcomics.org/dc/batman-the-court-of-owls-saga-dc-essential-edition-2018/", kind: "page" },
+      { src: "/panels/batman-court-of-owls-p3.webp", caption: "Bruce Wayne's speech about Gotham's future.", credit: "Scott Snyder & Greg Capullo · © DC Comics", source: "https://getcomics.org/dc/batman-the-court-of-owls-saga-dc-essential-edition-2018/", kind: "page" },
       { src: "/panels/batman-court-of-owls-1.webp", caption: "The Court of Owls gathered.", credit: "Scott Snyder & Greg Capullo · © DC Comics", source: WP("The_Court_of_Owls.jpg"), kind: "panel" },
     ],
   },
@@ -145,6 +176,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Two-Face is born", where: "The Long Halloween", text: "Acid is thrown in Harvey Dent's face in court, and Gotham's best hope becomes its tragedy." },
       { title: "The Last Halloween", where: "2024–2025", text: "Jeph Loeb's coda is drawn by an all-star line-up of artists in tribute to Tim Sale." },
     ],
+    panels: [
+      { src: "/panels/batman-the-long-halloween-the-last-halloween-p1.webp", caption: "Bruce Wayne and Harvey Dent, before everything goes wrong. From The Long Halloween (1996), the story this sequel continues.", credit: "Jeph Loeb & Tim Sale · © DC Comics", source: "https://getcomics.org/dc/batman-the-long-halloween-1-13/", kind: "page" },
+      { src: "/panels/batman-the-long-halloween-the-last-halloween-p2.webp", caption: "Selina Kyle and Harvey Dent in the shadows. From The Long Halloween (1996).", credit: "Jeph Loeb & Tim Sale · © DC Comics", source: "https://getcomics.org/dc/batman-the-long-halloween-1-13/", kind: "page" },
+      { src: "/panels/batman-the-long-halloween-the-last-halloween-p3.webp", caption: "Selina Kyle meets Bruce at Harvey's party. From The Long Halloween (1996).", credit: "Jeph Loeb & Tim Sale · © DC Comics", source: "https://getcomics.org/dc/batman-the-long-halloween-1-13/", kind: "page" },
+    ],
   },
   "batman-three-jokers": {
     moments: [
@@ -158,6 +194,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "The cure", where: "#1", text: "Batman forces pills down the Joker's throat. Jack Napier wakes up sane and declares war on Batman in the courts and the press." },
       { title: "Napier for council", where: "#2–5", text: "Jack makes a convincing case that Batman's war costs Gotham more than it saves." },
       { title: "Two Harleys", where: "#4–8", text: "The original Harley returns to fight the Neo-Joker who replaced her." },
+    ],
+    panels: [
+      { src: "/panels/batman-white-knight-p1.webp", caption: "The Joker, Harley and a gun: \"Why don't you love me?\"", credit: "Sean Murphy · © DC Comics", source: "https://getcomics.org/dc/batman-white-knight-1-8-2017-2018/", kind: "page" },
+      { src: "/panels/batman-white-knight-p2.webp", caption: "A dark room full of Batman memorabilia, and a gasp.", credit: "Sean Murphy · © DC Comics", source: "https://getcomics.org/dc/batman-white-knight-1-8-2017-2018/", kind: "page" },
+      { src: "/panels/batman-white-knight-p3.webp", caption: "Batman is told he's out of control.", credit: "Sean Murphy · © DC Comics", source: "https://getcomics.org/dc/batman-white-knight-1-8-2017-2018/", kind: "page" },
     ],
   },
   "batman-year-one": {
@@ -185,6 +226,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Kingpin of Hell's Kitchen", where: "Hardcore", text: "Matt beats Wilson Fisk in front of a bar full of criminals and declares himself the Kingpin." },
       { title: "The Murdock Papers", where: "Final arc", text: "The FBI finally gets its proof, and Matt is taken to prison." },
     ],
+    panels: [
+      { src: "/panels/daredevil-brian-michael-bendis-p1.webp", caption: "Maleev's painted page: a mother tells how her son fell from the ninth floor.", credit: "Brian Michael Bendis, Alex Maleev · © Marvel Comics", source: "https://getcomics.org/marvel/daredevil-brian-michael-bendis-alex-maleev-ultimate-collection-book-1-3/", kind: "page" },
+      { src: "/panels/daredevil-brian-michael-bendis-p2.webp", caption: "The parents tell the police, and nobody listens.", credit: "Brian Michael Bendis, Alex Maleev · © Marvel Comics", source: "https://getcomics.org/marvel/daredevil-brian-michael-bendis-alex-maleev-ultimate-collection-book-1-3/", kind: "page" },
+      { src: "/panels/daredevil-brian-michael-bendis-p3.webp", caption: "Ben Urich's typed opening: \"You want to know a secret?\"", credit: "Brian Michael Bendis, Alex Maleev · © Marvel Comics", source: "https://getcomics.org/marvel/daredevil-brian-michael-bendis-alex-maleev-ultimate-collection-book-1-3/", kind: "page" },
+    ],
   },
   "daredevil-frank-miller": {
     moments: [
@@ -192,6 +238,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "The brownstone burns", where: "#228–229", text: "Fisk takes Matt's job, money and home, then blows up the building." },
       { title: "Born again", where: "#230–231", text: "Broken and paranoid, Matt is taken in by a nun who is closer to him than he knows." },
       { title: "Nuke", where: "#232–233", text: "The Kingpin sets a super-soldier loose on Hell's Kitchen, which brings the Avengers in and exposes him." },
+    ],
+    panels: [
+      { src: "/panels/daredevil-frank-miller-p1.webp", caption: "Daredevil runs across the rooftops into a fight.", credit: "Frank Miller & David Mazzucchelli · © Marvel Comics", source: "https://getcomics.org/marvel/daredevil-born-again/", kind: "page" },
+      { src: "/panels/daredevil-frank-miller-p2.webp", caption: "Daredevil breaks up a mugging.", credit: "Frank Miller & David Mazzucchelli · © Marvel Comics", source: "https://getcomics.org/marvel/daredevil-born-again/", kind: "page" },
+      { src: "/panels/daredevil-frank-miller-p3.webp", caption: "Matt Murdock and Karen Page in college, in a flashback.", credit: "Frank Miller & David Mazzucchelli · © Marvel Comics", source: "https://getcomics.org/marvel/daredevil-born-again/", kind: "page" },
     ],
   },
   "dark-phoenix-saga": {
@@ -201,6 +252,9 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Sacrifice on the Moon", where: "#137", text: "In the Blue Area of the Moon, as the Phoenix takes over again, Jean chooses to die." },
     ],
     panels: [
+      { src: "/panels/dark-phoenix-saga-p1.webp", caption: "Jean against the White Queen's psychic attack.", credit: "Chris Claremont, John Byrne · © Marvel Comics", source: "https://getcomics.org/marvel/x-men-the-dark-phoenix-saga-30th-anniversary-edition-2012/", kind: "page" },
+      { src: "/panels/dark-phoenix-saga-p2.webp", caption: "Emma Frost and the Hellfire Club take the captured X-Men away.", credit: "Chris Claremont, John Byrne · © Marvel Comics", source: "https://getcomics.org/marvel/x-men-the-dark-phoenix-saga-30th-anniversary-edition-2012/", kind: "page" },
+      { src: "/panels/dark-phoenix-saga-p3.webp", caption: "Cover of Uncanny X-Men #130, the debut of Dazzler, inside the saga.", credit: "Chris Claremont, John Byrne · © Marvel Comics", source: "https://getcomics.org/marvel/x-men-the-dark-phoenix-saga-30th-anniversary-edition-2012/", kind: "page" },
       { src: "/panels/dark-phoenix-saga-1.webp", caption: "Phoenix consumes the D'Bari star.", credit: "Chris Claremont & John Byrne · © Marvel Comics", source: WP("Phoenixconsumesstar.png"), kind: "panel" },
     ],
   },
@@ -210,6 +264,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Manhattan's experiment", text: "Manhattan admits he has been rewriting the DC timeline, and that Superman's existence keeps resetting it." },
       { title: "The Metaverse", where: "#12", text: "Manhattan restores the Justice Society and finds a reason for hope." },
     ],
+    panels: [
+      { src: "/panels/doomsday-clock-p1.webp", caption: "The new Rorschach breaks the Marionette out of prison.", credit: "Geoff Johns & Gary Frank · © DC Comics", source: "https://getcomics.org/dc/doomsday-clock-part-1-2-fan-made-2020/", kind: "page" },
+      { src: "/panels/doomsday-clock-p2.webp", caption: "The Mime comes out of his cell, his \"weapons\" in his hands.", credit: "Geoff Johns & Gary Frank · © DC Comics", source: "https://getcomics.org/dc/doomsday-clock-part-1-2-fan-made-2020/", kind: "page" },
+      { src: "/panels/doomsday-clock-p3.webp", caption: "The getaway car and the prison fence at night.", credit: "Geoff Johns & Gary Frank · © DC Comics", source: "https://getcomics.org/dc/doomsday-clock-part-1-2-fan-made-2020/", kind: "page" },
+    ],
   },
   "emerald-twilight": {
     moments: [
@@ -218,6 +277,9 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "\"You'll have to do\"", where: "GL #50", text: "Ganthet gives the last power ring to Kyle Rayner, a cartoonist chosen at random." },
     ],
     panels: [
+      { src: "/panels/emerald-twilight-p1.webp", caption: "Hal Jordan and Green Arrow fight their way through an ambush.", credit: "Ron Marz, Darryl Banks · © DC Comics", source: "https://getcomics.org/dc/green-lantern-emerald-twilight-story-arc/", kind: "page" },
+      { src: "/panels/emerald-twilight-p2.webp", caption: "Hal's face fills the panel: he is back in control, or thinks he is.", credit: "Ron Marz, Darryl Banks · © DC Comics", source: "https://getcomics.org/dc/green-lantern-emerald-twilight-story-arc/", kind: "page" },
+      { src: "/panels/emerald-twilight-p3.webp", caption: "TKRASSH: Green Lantern crashes through a wall.", credit: "Ron Marz, Darryl Banks · © DC Comics", source: "https://getcomics.org/dc/green-lantern-emerald-twilight-story-arc/", kind: "page" },
       { src: "/panels/emerald-twilight-1.webp", caption: "Hal Jordan as Parallax.", credit: "Ron Marz & Darryl Banks · © DC Comics", source: WP("Parallax_(Hal_Jordan).png"), kind: "panel" },
     ],
   },
@@ -228,6 +290,10 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Resurrection", where: "House of X #6", text: "The Five can bring dead mutants back: \"We are not dead. We are not gone.\"" },
       { title: "The fall", where: "Fall of the House of X", text: "Orchis brings Krakoa down, and the dream ends the way Moira feared it would." },
     ],
+    panels: [
+      { src: "/panels/fall-of-the-house-of-x-rise-of-the-powers-of-x-omnibus-p1.webp", caption: "From House of X #1 (2019), where the Krakoan era this omnibus closes began: young mutants arrive on Krakoa.", credit: "Jonathan Hickman & Pepe Larraz · © Marvel Comics", source: "https://getcomics.org/marvel/house-of-x-powers-of-x-tpb-2019/", kind: "page" },
+      { src: "/panels/fall-of-the-house-of-x-rise-of-the-powers-of-x-omnibus-p2.webp", caption: "From House of X #1 (2019): Professor X, in his new helmet, welcomes Jean Grey.", credit: "Jonathan Hickman & Pepe Larraz · © Marvel Comics", source: "https://getcomics.org/marvel/house-of-x-powers-of-x-tpb-2019/", kind: "page" },
+    ],
   },
   "final-crisis": {
     moments: [
@@ -236,6 +302,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "The radion bullet", where: "#6", text: "Batman breaks his one rule to shoot Darkseid, and the Omega Sanction hits him." },
       { title: "The Miracle Machine", where: "#7", text: "Superman sings the frequency that ends Darkseid, then wishes the world back." },
     ],
+    panels: [
+      { src: "/panels/final-crisis-p1.webp", caption: "Anthro's tribe is attacked in the dawn of man.", credit: "Grant Morrison, J. G. Jones, Carlos Pacheco, Doug Mahnke · © DC Comics", source: "https://getcomics.org/dc/final-crisis-001-007-free-download/", kind: "page" },
+      { src: "/panels/final-crisis-p2.webp", caption: "A raid on the camp, a boy grabbing a weapon.", credit: "Grant Morrison, J. G. Jones, Carlos Pacheco, Doug Mahnke · © DC Comics", source: "https://getcomics.org/dc/final-crisis-001-007-free-download/", kind: "page" },
+      { src: "/panels/final-crisis-p3.webp", caption: "Fire arrives in the first chapter of the Final Crisis.", credit: "Grant Morrison, J. G. Jones, Carlos Pacheco, Doug Mahnke · © DC Comics", source: "https://getcomics.org/dc/final-crisis-001-007-free-download/", kind: "page" },
+    ],
   },
   "flashpoint": {
     moments: [
@@ -243,6 +314,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Lightning, twice", where: "#2", text: "Barry recreates the accident that gave him his powers and nearly burns to death doing it." },
       { title: "Thawne's reveal", where: "#5", text: "Reverse-Flash tells Barry that Barry caused all of it by saving his mother." },
       { title: "A letter to Bruce", where: "#5", text: "Back home, Barry gives Bruce his father's letter, a message across timelines." },
+    ],
+    panels: [
+      { src: "/panels/flashpoint-p1.webp", caption: "Thomas Wayne's Batman, fighting in a Gotham alley.", credit: "Geoff Johns & Andy Kubert · © DC Comics", source: "https://getcomics.org/dc/flashpoint-tpb-collection-2011-2012/", kind: "page" },
+      { src: "/panels/flashpoint-p2.webp", caption: "Cyborg crashes into the fight.", credit: "Geoff Johns & Andy Kubert · © DC Comics", source: "https://getcomics.org/dc/flashpoint-tpb-collection-2011-2012/", kind: "page" },
+      { src: "/panels/flashpoint-p3.webp", caption: "Cyborg finds Thomas Wayne's Batman in Gotham.", credit: "Geoff Johns & Andy Kubert · © DC Comics", source: "https://getcomics.org/dc/flashpoint-tpb-collection-2011-2012/", kind: "page" },
     ],
   },
   "gotham-central": {
@@ -253,6 +329,9 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Corrigan", where: "#38–40", text: "Crispus Allen is murdered by a corrupt crime-scene tech. His story continues as the Spectre." },
     ],
     panels: [
+      { src: "/panels/gotham-central-p1.webp", caption: "Detectives of the GCPD arrive at a murder scene.", credit: "Ed Brubaker, Greg Rucka, Michael Lark · © DC Comics", source: "https://getcomics.org/dc/gotham-central-1-40-free-download/", kind: "page" },
+      { src: "/panels/gotham-central-p2.webp", caption: "A dead officer and a case no one is willing to call easy.", credit: "Ed Brubaker, Greg Rucka, Michael Lark · © DC Comics", source: "https://getcomics.org/dc/gotham-central-1-40-free-download/", kind: "page" },
+      { src: "/panels/gotham-central-p3.webp", caption: "Locker room at headquarters: one cop is told he has to go on.", credit: "Ed Brubaker, Greg Rucka, Michael Lark · © DC Comics", source: "https://getcomics.org/dc/gotham-central-1-40-free-download/", kind: "page" },
       { src: "/panels/gotham-central-1.webp", caption: "From \"Half a Life\": Montoya's private life made public.", credit: "Greg Rucka & Michael Lark · © DC Comics", source: WP("GC01.jpg"), kind: "panel" },
     ],
   },
@@ -262,6 +341,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "The Sinestro Corps War", where: "2007", text: "Sinestro arms an army with yellow fear rings, and the Guardians allow lethal force." },
       { title: "The emotional spectrum", where: "2008–2009", text: "Red rage, blue hope, orange avarice, violet love. Johns builds a mythology out of colour." },
       { title: "Blackest Night", where: "2009", text: "The dead rise wearing black rings, and every Corps has to fight together." },
+    ],
+    panels: [
+      { src: "/panels/green-lantern-by-geoff-johns-p1.webp", caption: "Hal Jordan back in Coast City, the hometown that was destroyed.", credit: "Geoff Johns, Ivan Reis, Ethan Van Sciver · © DC Comics", source: "https://getcomics.org/dc/geoff-johns-green-lantern-saga-omnibus-fan-made/", kind: "page" },
+      { src: "/panels/green-lantern-by-geoff-johns-p2.webp", caption: "Hal and his friends at the pub, arguing about being Green Lantern.", credit: "Geoff Johns, Ivan Reis, Ethan Van Sciver · © DC Comics", source: "https://getcomics.org/dc/geoff-johns-green-lantern-saga-omnibus-fan-made/", kind: "page" },
+      { src: "/panels/green-lantern-by-geoff-johns-p3.webp", caption: "Hal flies over a ballpark in the Bronx.", credit: "Geoff Johns, Ivan Reis, Ethan Van Sciver · © DC Comics", source: "https://getcomics.org/dc/geoff-johns-green-lantern-saga-omnibus-fan-made/", kind: "page" },
     ],
   },
   "hunter-x-hunter": {
@@ -282,6 +366,10 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Superboy-Prime", where: "#4–7", text: "The boy from Earth-Prime murders his way through the Teen Titans and kills Conner Kent." },
       { title: "Two Supermen", where: "#7", text: "Kal-L and Kal-El drive Prime through Krypton's red sun." },
     ],
+    panels: [
+      { src: "/panels/infinite-crisis-p1.webp", caption: "The Green Lanterns and the Guardians face a tear in reality around Rann and Thanagar.", credit: "Geoff Johns, Phil Jimenez, George Pérez, Ivan Reis, Jerry Ordway · © DC Comics", source: "https://getcomics.org/dc/infinite-crisis-1-7/", kind: "page" },
+      { src: "/panels/infinite-crisis-p2.webp", caption: "Gotham: the Riddler leads a riot while a storm of magic breaks over the city.", credit: "Geoff Johns, Phil Jimenez, George Pérez, Ivan Reis, Jerry Ordway · © DC Comics", source: "https://getcomics.org/dc/infinite-crisis-1-7/", kind: "page" },
+    ],
   },
   "invincible": {
     moments: [
@@ -289,6 +377,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Father vs. son", where: "#11–12", text: "Father against son, a city in ruins, and the truth about Viltrum." },
       { title: "Conquest", where: "#60–61", text: "The most brutal fight in the series, and the point where Mark stops being a kid." },
       { title: "The Viltrumite War", where: "#71–78", text: "The war that settles the fate of Nolan's people, and Mark's." },
+    ],
+    panels: [
+      { src: "/panels/invincible-p1.webp", caption: "Mark Grayson confronts the school bully, Todd.", credit: "Robert Kirkman, Cory Walker, Ryan Ottley · © Image Comics", source: "https://getcomics.org/other-comics/invincible-compendium-vol-1-2013-2019/", kind: "page" },
+      { src: "/panels/invincible-p2.webp", caption: "DOOM! Mark discovers he's stronger than he knew.", credit: "Robert Kirkman, Cory Walker, Ryan Ottley · © Image Comics", source: "https://getcomics.org/other-comics/invincible-compendium-vol-1-2013-2019/", kind: "page" },
+      { src: "/panels/invincible-p3.webp", caption: "In the principal's office, Mark is told not to get into trouble.", credit: "Robert Kirkman, Cory Walker, Ryan Ottley · © Image Comics", source: "https://getcomics.org/other-comics/invincible-compendium-vol-1-2013-2019/", kind: "page" },
     ],
   },
   "jjk": {
@@ -333,6 +426,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Captain America remembers", where: "#23–24", text: "Steve's mind-wipe fails, and the secret war turns into an open one." },
       { title: "Namor's choice", where: "#21", text: "Namor does what the others can't and destroys a world to save his own." },
     ],
+    panels: [
+      { src: "/panels/new-avengers-jonathan-hickman-p1.webp", caption: "T'Challa holds the dying N'Kono, who says he saw \"the stars\".", credit: "Jonathan Hickman, Steve Epting, Mike Deodato Jr. · © Marvel Comics", source: "https://getcomics.org/marvel/new-avengers-by-jonathan-hickman-vol-1-tpb-2019/", kind: "page" },
+      { src: "/panels/new-avengers-jonathan-hickman-p2.webp", caption: "Black Swan, fighting in the jungle.", credit: "Jonathan Hickman, Steve Epting, Mike Deodato Jr. · © Marvel Comics", source: "https://getcomics.org/marvel/new-avengers-by-jonathan-hickman-vol-1-tpb-2019/", kind: "page" },
+      { src: "/panels/new-avengers-jonathan-hickman-p3.webp", caption: "\"If I told you I came here to kill a world, would you try to stop me?\"", credit: "Jonathan Hickman, Steve Epting, Mike Deodato Jr. · © Marvel Comics", source: "https://getcomics.org/marvel/new-avengers-by-jonathan-hickman-vol-1-tpb-2019/", kind: "page" },
+    ],
   },
   "nightwing-tom-taylor": {
     moments: [
@@ -340,12 +438,22 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Haley", where: "#78", text: "A three-legged dog is adopted, and Dick's life immediately improves." },
       { title: "One continuous image", where: "#87", text: "Bruno Redondo draws the whole issue as a single unbroken panorama of the city." },
     ],
+    panels: [
+      { src: "/panels/nightwing-tom-taylor-p1.webp", caption: "Nightwing stops a mugger and saves a puppy.", credit: "Tom Taylor, Bruno Redondo · © DC Comics", source: "https://getcomics.org/dc/nightwing-vol-1-leaping-into-the-light-tpb-2021/", kind: "page" },
+      { src: "/panels/nightwing-tom-taylor-p2.webp", caption: "Nightwing and his new dog, Haley.", credit: "Tom Taylor, Bruno Redondo · © DC Comics", source: "https://getcomics.org/dc/nightwing-vol-1-leaping-into-the-light-tpb-2021/", kind: "page" },
+      { src: "/panels/nightwing-tom-taylor-p3.webp", caption: "Blüdhaven's new commissioner meets Roland Desmond.", credit: "Tom Taylor, Bruno Redondo · © DC Comics", source: "https://getcomics.org/dc/nightwing-vol-1-leaping-into-the-light-tpb-2021/", kind: "page" },
+    ],
   },
   "old-man-logan": {
     moments: [
       { title: "The night the heroes died", text: "Fifty years ago Mysterio tricked Logan into killing the X-Men. He hasn't popped his claws since." },
       { title: "A road trip", where: "Wolverine #66–72", text: "A blind Hawkeye and a reluctant Logan drive across a wasteland America ruled by villains." },
       { title: "The Hulk Gang", text: "Logan finally lets the claws out and carves his way out of the Hulk's own body." },
+    ],
+    panels: [
+      { src: "/panels/old-man-logan-p1.webp", caption: "The Hulk gang's farm, and Logan's rent is due.", credit: "Mark Millar, Steve McNiven · © Marvel Comics", source: "https://getcomics.org/marvel/wolverine-old-man-logan/", kind: "page" },
+      { src: "/panels/old-man-logan-p2.webp", caption: "SNIKT: Logan's claws come out for the first time in fifty years.", credit: "Mark Millar, Steve McNiven · © Marvel Comics", source: "https://getcomics.org/marvel/wolverine-old-man-logan/", kind: "page" },
+      { src: "/panels/old-man-logan-p3.webp", caption: "Logan's rage, turned on the Hulk himself.", credit: "Mark Millar, Steve McNiven · © Marvel Comics", source: "https://getcomics.org/marvel/wolverine-old-man-logan/", kind: "page" },
     ],
   },
   "onepiece": {
@@ -363,6 +471,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Rite of Spring", where: "#34", text: "Abby and Swamp Thing share a psychedelic, impossible love." },
       { title: "American Gothic", where: "#37–50", text: "John Constantine leads Swamp Thing across America's horror landscape to a crisis in Hell." },
     ],
+    panels: [
+      { src: "/panels/saga-of-the-swamp-thing-p1.webp", caption: "\"Home Free\": the title page of the chapter.", credit: "Alan Moore, Stephen R. Bissette, John Totleben · © DC Comics", source: "https://getcomics.org/dc/saga-of-the-swamp-thing-vol-1-6/", kind: "page" },
+      { src: "/panels/saga-of-the-swamp-thing-p2.webp", caption: "Abby Cable in prison, after her arrest.", credit: "Alan Moore, Stephen R. Bissette, John Totleben · © DC Comics", source: "https://getcomics.org/dc/saga-of-the-swamp-thing-vol-1-6/", kind: "page" },
+      { src: "/panels/saga-of-the-swamp-thing-p3.webp", caption: "Abby's lawyer explains the charges.", credit: "Alan Moore, Stephen R. Bissette, John Totleben · © DC Comics", source: "https://getcomics.org/dc/saga-of-the-swamp-thing-vol-1-6/", kind: "page" },
+    ],
   },
   "secret-wars-2015": {
     moments: [
@@ -378,6 +491,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "The Tunnel of Love", where: "Book 3", text: "The Joker breaks his own neck to frame Batman for his death." },
       { title: "Batman vs. Superman", where: "Book 4", text: "\"I want you to remember, Clark.\" Batman fights Superman in powered armor, then fakes his own death." },
     ],
+    panels: [
+      { src: "/panels/the-dark-knight-returns-p1.webp", caption: "Alfred finds Bruce up at half past three, as the news reports Harvey Dent's disappearance.", credit: "Frank Miller · © DC Comics", source: "https://getcomics.org/dc/batman-noir-the-dark-knight-returns-2015/", kind: "page" },
+      { src: "/panels/the-dark-knight-returns-p2.webp", caption: "A heat wave, an evening news broadcast, and Bruce alone in the manor.", credit: "Frank Miller · © DC Comics", source: "https://getcomics.org/dc/batman-noir-the-dark-knight-returns-2015/", kind: "page" },
+      { src: "/panels/the-dark-knight-returns-p3.webp", caption: "The Mark of Zorro on late-night TV takes Bruce back to the night his parents died.", credit: "Frank Miller · © DC Comics", source: "https://getcomics.org/dc/batman-noir-the-dark-knight-returns-2015/", kind: "page" },
+    ],
   },
   "the-killing-joke": {
     moments: [
@@ -387,6 +505,9 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "The joke", where: "Final pages", text: "Two inmates, a flashlight, and laughter in the rain. Readers still argue about what happens next." },
     ],
     panels: [
+      { src: "/panels/the-killing-joke-p1.webp", caption: "The Joker shoots Barbara Gordon and takes photos while his men carry the Commissioner away.", credit: "Alan Moore, Brian Bolland · © DC Comics", source: "https://getcomics.org/dc/batman-the-killing-joke/", kind: "page" },
+      { src: "/panels/the-killing-joke-p2.webp", caption: "The failed comedian in a bar with two gangsters who need him for a robbery at the chemical plant.", credit: "Alan Moore, Brian Bolland · © DC Comics", source: "https://getcomics.org/dc/batman-the-killing-joke/", kind: "page" },
+      { src: "/panels/the-killing-joke-p3.webp", caption: "He's told the Red Hood is \"just a buncha guys\" and agrees: Friday night, at eleven.", credit: "Alan Moore, Brian Bolland · © DC Comics", source: "https://getcomics.org/dc/batman-the-killing-joke/", kind: "page" },
       { src: "/panels/the-killing-joke-1.webp", caption: "The failed comedian, before the Red Hood.", credit: "Alan Moore & Brian Bolland · © DC Comics", source: WP("Jokerorig.png"), kind: "panel" },
       { src: "/panels/the-killing-joke-2.webp", caption: "The Joker is born.", credit: "Alan Moore & Brian Bolland · © DC Comics", source: WP("Jokerkillingjoke.png"), kind: "panel" },
     ],
@@ -414,6 +535,9 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "\"I did it thirty-five minutes ago\"", where: "Ch. XII", text: "Veidt's plan has already happened. Millions are dead, and peace has been bought with a lie." },
     ],
     panels: [
+      { src: "/panels/watchmen-p1.webp", caption: "Rorschach interrogates the regulars at a bar: \"Who killed Edward Blake?\"", credit: "Alan Moore, Dave Gibbons · © DC Comics", source: "https://getcomics.org/dc/watchmen-collection-1986-2013/", kind: "page" },
+      { src: "/panels/watchmen-p2.webp", caption: "Rorschach visits Adrian Veidt in his tower.", credit: "Alan Moore, Dave Gibbons · © DC Comics", source: "https://getcomics.org/dc/watchmen-collection-1986-2013/", kind: "page" },
+      { src: "/panels/watchmen-p3.webp", caption: "Veidt watches the city from his office, with his toys of Ozymandias.", credit: "Alan Moore, Dave Gibbons · © DC Comics", source: "https://getcomics.org/dc/watchmen-collection-1986-2013/", kind: "page" },
       { src: "/panels/watchmen-1.webp", caption: "Walter Kovacs and Rorschach.", credit: "Alan Moore & Dave Gibbons · © DC Comics", source: WP("Kovacs_Rorschach.png"), kind: "panel" },
       { src: "/panels/watchmen-2.webp", caption: "The mirrored centre spread of \"Fearful Symmetry\".", credit: "Alan Moore, Dave Gibbons & John Higgins · © DC Comics", source: WP("Watchmen_Fearful_Symmetry.png"), kind: "panel" },
     ],
@@ -430,6 +554,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "The Lies", where: "#1–23 (odd)", text: "Diana discovers her memories of home have been tampered with. She can't find Themyscira, and doesn't know what is true." },
       { title: "Year One", where: "#2–24 (even)", text: "A fresh telling of Diana's first days in the world of men, with Steve Trevor and Barbara Minerva." },
       { title: "Cheetah", where: "Throughout", text: "Rucka makes Barbara Minerva a tragic friend cursed by a god, as much as she is a villain." },
+    ],
+    panels: [
+      { src: "/panels/wonder-woman-rebirth-p1.webp", caption: "Diana and Etta Candy at the lab.", credit: "Greg Rucka, Nicola Scott, Liam Sharp · © DC Comics", source: "https://getcomics.org/dc/wonder-woman-rebirth-deluxe-edition-book-3-2019/", kind: "page" },
+      { src: "/panels/wonder-woman-rebirth-p2.webp", caption: "A wedding.", credit: "Greg Rucka, Nicola Scott, Liam Sharp · © DC Comics", source: "https://getcomics.org/dc/wonder-woman-rebirth-deluxe-edition-book-3-2019/", kind: "page" },
+      { src: "/panels/wonder-woman-rebirth-p3.webp", caption: "The wedding party, with Diana in the crowd.", credit: "Greg Rucka, Nicola Scott, Liam Sharp · © DC Comics", source: "https://getcomics.org/dc/wonder-woman-rebirth-deluxe-edition-book-3-2019/", kind: "page" },
     ],
   },
   "batman-no-mans-land": {
@@ -549,6 +678,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Gladiator", where: "Exile", text: "He crashes on Sakaar and is sold into the arena, where he forms the Warbound with Miek, Korg, Hiroim, Elloe and No-Name." },
       { title: "The Green Scar", where: "Anarchy", text: "The Hulk leads a revolution against the Red King and becomes king of Sakaar, with Caiera at his side." },
       { title: "The ship explodes", where: "Finale", text: "The shuttle that brought him explodes, destroying the capital and killing Caiera. The Hulk sets course for Earth: World War Hulk." },
+    ],
+    panels: [
+      { src: "/panels/planet-hulk-p1.webp", caption: "Caiera and the Red King's forces bring the Hulk down.", credit: "Greg Pak & Carlo Pagulayan · © Marvel Comics", source: "https://getcomics.org/marvel/incredible-hulk-planet-hulk-2007/", kind: "page" },
+      { src: "/panels/planet-hulk-p2.webp", caption: "The Hulk against the Red King's gladiators.", credit: "Greg Pak & Carlo Pagulayan · © Marvel Comics", source: "https://getcomics.org/marvel/incredible-hulk-planet-hulk-2007/", kind: "page" },
+      { src: "/panels/planet-hulk-p3.webp", caption: "The Hulk fights an armored opponent in the arena.", credit: "Greg Pak & Carlo Pagulayan · © Marvel Comics", source: "https://getcomics.org/marvel/incredible-hulk-planet-hulk-2007/", kind: "page" },
     ],
   },
   "civil-war": {
