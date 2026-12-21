@@ -432,6 +432,129 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Cheetah", where: "Throughout", text: "Rucka makes Barbara Minerva a tragic friend cursed by a god, as much as she is a villain." },
     ],
   },
+  "batman-no-mans-land": {
+    moments: [
+      { title: "Gotham is cut off", where: "No Man's Land #1", text: "After the earthquake, the U.S. government declares Gotham uninhabitable, blows the bridges and leaves the people who refused to go to fend for themselves." },
+      { title: "A new Batgirl", where: "Early months", text: "Batman is nowhere to be seen for months. A new Batgirl appears instead, and the city's gangs divide up the ruins." },
+      { title: "Gordon on trial", where: "Mid-year", text: "Two-Face puts Jim Gordon on trial for breaking their deal, and the case turns on which side of Harvey Dent shows up." },
+      { title: "Christmas Eve", where: "Finale", text: "As the city is reopened, the Joker kills Sarah Essen Gordon, and Batman has to stop Jim from crossing the line." },
+    ],
+    panels: [
+      { src: "/panels/batman-no-mans-land-1.webp", caption: "A news helicopter is warned out of Gotham's restricted airspace.", credit: "Various · © DC Comics", source: "https://getcomics.org/dc/batman-no-mans-land-vol-1-2011/", kind: "panel" },
+      { src: "/panels/batman-no-mans-land-2.webp", caption: "Inside the city, food is what people fight over.", credit: "Various · © DC Comics", source: "https://getcomics.org/dc/batman-no-mans-land-vol-1-2011/", kind: "panel" },
+    ],
+  },
+  "batman-curse-of-the-white-knight": {
+    moments: [
+      { title: "The Joker returns", where: "#1", text: "The Joker is back, and he recruits Azrael, Jean-Paul Valley, to bring Gotham down." },
+      { title: "The Wayne secret", where: "#2–5", text: "The Joker exposes what the Wayne family did when Gotham was founded, and Bruce's ancestry stops being something to be proud of." },
+      { title: "Gordon falls", where: "#6–7", text: "Azrael kills Jim Gordon." },
+      { title: "The unmasking", where: "#8", text: "Bruce tells Gotham that he is Batman, and goes to prison for it." },
+    ],
+    panels: [
+      { src: "/panels/batman-curse-of-the-white-knight-1.webp", caption: "Under Arkham: an old well, blood on the wall, and a buried body.", credit: "Sean Murphy · © DC Comics", source: "https://getcomics.org/dc/batman-curse-of-the-white-knight-tpb-2020/", kind: "panel" },
+    ],
+  },
+  "batman-beyond-the-white-knight": {
+    moments: [
+      { title: "Behind bars", where: "#1", text: "Years after unmasking, Bruce Wayne is in prison, and Derek Powers has taken the Wayne assets and the GTO." },
+      { title: "A new Batman", where: "#1–2", text: "Terry McGinnis steals a Batsuit, and Gotham has a new Batman." },
+      { title: "Bruce breaks out", where: "#2–4", text: "Only the original Batman sees the danger in Powers' Gotham, and he breaks out to stop it, and to end the mantle for good." },
+    ],
+    panels: [
+      { src: "/panels/batman-beyond-the-white-knight-1.webp", caption: "Years in a cell: an old Bruce Wayne looks back on how it all went wrong.", credit: "Sean Murphy · © DC Comics", source: "https://getcomics.org/dc/batman-beyond-the-white-knight-tpb-2023/", kind: "panel" },
+    ],
+  },
+  "assorted-crisis-events": {
+    moments: [
+      { title: "Time is having a crisis", where: "#1", text: "Cavemen and Victorian debutantes on city streets, commuters trapped in time loops, and a bus that turns into the Neolithic." },
+      { title: "Crisis on Hearth-Two", where: "#3", text: "When their Earth burns, the people of the town of Hearth escape into a near-identical universe. Will their doubles take them in?" },
+      { title: "Slipping through time", where: "#6–9", text: "Sasha cares for a husband who is coming unstuck in time, and Tom keeps finding dead bodies with his face and fingerprints." },
+      { title: "Into the gutters", where: "#6–9", text: "A homeless comic book artist falls into the gutters, literally, and the temporal gig economy gets a look." },
+    ],
+    panels: [
+      { src: "/panels/assorted-crisis-events-1.webp", caption: "Issue #3 cover: Crisis on Hearth-Two.", credit: "Deniz Camp & Eric Zawadzki · © Image Comics", source: "https://getcomics.org/other-comics/assorted-crisis-events-3-2025/", kind: "artwork" },
+    ],
+  },
+  "invincible-universe-battle-beast": {
+    moments: [
+      { title: "A death wish", where: "#1", text: "Battle Beast's thirst for battle threatens the people he loves, so he goes looking for the one warrior who can kill him." },
+      { title: "Betrayed", where: "#3", text: "Someone dares to betray Battle Beast." },
+      { title: "Battle Beast goes to war", where: "#6", text: "A threat that longtime Invincible readers will recognise emerges." },
+      { title: "The Emissary", where: "#7–12", text: "The titans of Fantania, then visitors from a faraway empire, try to finish him." },
+    ],
+    panels: [
+      { src: "/panels/invincible-universe-battle-beast-1.webp", caption: "Issue #6 cover.", credit: "Robert Kirkman & Ryan Ottley · © Skybound / Image Comics", source: "https://getcomics.org/other-comics/invincible-universe-battle-beast-6-2025/", kind: "artwork" },
+    ],
+  },
+  "dceased": {
+    moments: [
+      { title: "Anti-Life goes online", where: "DCeased #1", text: "Darkseid's Anti-Life Equation, mixed with Cyborg's technology, spreads through every screen on Earth. Six hundred million people turn in a day." },
+      { title: "The Unkillables", where: "Unkillables #1–3", text: "Vandal Savage has prepared for the end of the world for millennia, and assembles mercenaries and killers to see him through it." },
+      { title: "Dead Planet", where: "Dead Planet #1–7", text: "Years later, the survivors return to a dead Earth, and an undead Darkseid rises." },
+      { title: "War of the Undead Gods", where: "#1–8", text: "The Anti-Life Equation spreads into the cosmos, and the last hope is the most powerful hero to survive the first outbreak." },
+    ],
+    panels: [
+      { src: "/panels/dceased-1.webp", caption: "\"The world is screaming\": the outbreak reaches Metropolis.", credit: "Tom Taylor & Trevor Hairsine · © DC Comics", source: "https://getcomics.org/dc/dceased-1-6-2019/", kind: "panel" },
+      { src: "/panels/dceased-2.webp", caption: "Dead Planet: the survivors at the new Hall of Justice.", credit: "Tom Taylor & Trevor Hairsine · © DC Comics", source: "https://getcomics.org/dc/dceased-dead-planet-tpb-2021/", kind: "panel" },
+      { src: "/panels/dceased-3.webp", caption: "Cover of the War of the Undead Gods collection.", credit: "Tom Taylor · © DC Comics", source: "https://getcomics.org/dc/dceased-war-of-the-undead-gods-tpb-2023/", kind: "artwork" },
+    ],
+  },
+  "dc-k-o": {
+    moments: [
+      { title: "The Heart of Apokolips", where: "#1", text: "Earth becomes a battlefield as Darkseid prepares to return, and the only way to stop him is a tournament forged by gods." },
+      { title: "Hero against hero", where: "#1–3", text: "The Justice League and its allies fight each other, and the power at stake corrupts the people who touch it." },
+      { title: "The Absolute trinity", where: "#4", text: "Three Omega-charged fighters from the Absolute universe enter the final four, and Booster Gold's true allegiance comes out." },
+      { title: "King Omega", where: "#5", text: "Lex Luthor briefly wears the crown before Superman takes it, beats Darkseid, and gives the power up." },
+    ],
+    panels: [
+      { src: "/panels/dc-k-o-1.webp", caption: "Issue #5 cover: the final battle for the Heart of Apokolips.", credit: "Scott Snyder & Javi Fernández · © DC Comics", source: "https://getcomics.org/dc/dc-k-o-5-2026/", kind: "artwork" },
+    ],
+  },
+  "alias": {
+    moments: [
+      { title: "The wrong photograph", where: "#1–5", text: "Jessica's first big case leaves her holding proof of Captain America's secret identity, and her life becomes expendable." },
+      { title: "Rick Jones", where: "#11–15", text: "A missing-person case about a man who says he is Rick Jones, the Hulk's old sidekick." },
+      { title: "The Purple Man", where: "#24–28", text: "The truth about Jessica's past comes out: Zebediah Killgrave held her under mind control for months." },
+      { title: "Luke", where: "#28", text: "The series ends with Jessica pregnant, and a future with Luke Cage." },
+    ],
+    panels: [
+      { src: "/panels/alias-1.webp", caption: "At the station, under a poster of Ms. Marvel, Jessica's old friend Carol Danvers.", credit: "Brian Michael Bendis & Michael Gaydos · © Marvel", source: "https://getcomics.org/marvel/jessica-jones-alias-vol-1-4-tpb-2015/", kind: "panel" },
+      { src: "/panels/alias-2.webp", caption: "Alias Investigations, after hours.", credit: "Brian Michael Bendis & Michael Gaydos · © Marvel", source: "https://getcomics.org/marvel/jessica-jones-alias-vol-1-4-tpb-2015/", kind: "panel" },
+    ],
+  },
+  "daredevil-chip-zdarsky": {
+    moments: [
+      { title: "Know Fear", where: "#1–5", text: "Back on the rooftops after nearly dying, Matt fights a burglar, and the man dies. Daredevil hangs up the costume." },
+      { title: "Elektra in red", where: "#21–", text: "Elektra puts on the Daredevil costume to protect Hell's Kitchen while Matt can't." },
+      { title: "Penance", where: "#25–", text: "Matt turns himself in for the killing and serves his sentence." },
+      { title: "Devil's Reign", where: "2021–22", text: "Mayor Wilson Fisk outlaws vigilantes and turns the city's power against every hero in New York." },
+    ],
+    panels: [
+      { src: "/panels/daredevil-chip-zdarsky-1.webp", caption: "Recovering, Matt feels his world shrink to the walls around him.", credit: "Chip Zdarsky & Marco Checchetto · © Marvel", source: "https://getcomics.org/marvel/daredevil-by-chip-zdarsky-omnibus-vol-1-2024/", kind: "panel" },
+      { src: "/panels/daredevil-chip-zdarsky-2.webp", caption: "Daredevil over Hell's Kitchen.", credit: "Chip Zdarsky & Marco Checchetto · © Marvel", source: "https://getcomics.org/marvel/daredevil-by-chip-zdarsky-omnibus-vol-1-2024/", kind: "panel" },
+    ],
+  },
+  "planet-hulk": {
+    moments: [
+      { title: "Exiled", where: "Prologue", text: "The Illuminati trick the Hulk onto a shuttle and launch him into space." },
+      { title: "Gladiator", where: "Exile", text: "He crashes on Sakaar and is sold into the arena, where he forms the Warbound with Miek, Korg, Hiroim, Elloe and No-Name." },
+      { title: "The Green Scar", where: "Anarchy", text: "The Hulk leads a revolution against the Red King and becomes king of Sakaar, with Caiera at his side." },
+      { title: "The ship explodes", where: "Finale", text: "The shuttle that brought him explodes, destroying the capital and killing Caiera. The Hulk sets course for Earth: World War Hulk." },
+    ],
+  },
+  "civil-war": {
+    moments: [
+      { title: "Stamford", where: "#1", text: "The New Warriors attack Nitro on a reality show, and the blast kills hundreds, including a school full of children." },
+      { title: "Unmasked", where: "#2", text: "Peter Parker reveals that he is Spider-Man on live television, to support registration." },
+      { title: "Goliath", where: "#4", text: "A clone of Thor built by Tony Stark and Reed Richards kills Bill Foster in the first big battle." },
+      { title: "Surrender", where: "#7", text: "In the final battle, Captain America sees what the fight is doing to the city and surrenders." },
+    ],
+    panels: [
+      { src: "/panels/civil-war-1.webp", caption: "Stamford: heroes dig through the ruins of the school for survivors.", credit: "Mark Millar & Steve McNiven · © Marvel", source: "https://getcomics.org/marvel/civil-war-1-7/", kind: "panel" },
+      { src: "/panels/civil-war-2.webp", caption: "A funeral for the children of Stamford, and a congregation that blames the heroes.", credit: "Mark Millar & Steve McNiven · © Marvel", source: "https://getcomics.org/marvel/civil-war-1-7/", kind: "panel" },
+    ],
+  },
 };
 
 export const getComicExtras = (id: string): ComicExtras | undefined => comicExtras[id];
