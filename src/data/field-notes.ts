@@ -96,6 +96,12 @@ export const journeys: Journey[] = [
       '19': 'Clouds rolling in, stars still out',
       '20': 'Under the Alpine night sky',
       '21': 'On the terrace in the winter sun',
+      '22': 'The village church at dusk',
+      '23': 'The nave, almost empty',
+      '24': 'A side altar',
+      '25': 'Back at the school, late at night',
+      '26': 'A ski-touring trail sign: 300 m of climbing',
+      '27': 'The whole school on the deck, Aussois and the peaks behind',
     },
     chapters: [
       {
@@ -134,6 +140,8 @@ export const journeys: Journey[] = [
             ],
           },
           { kind: 'pair', photos: ['06', '07'], caption: 'The village, and the ski area above it' },
+          { kind: 'trio', photos: ['22', '23', '24'], caption: 'At dusk, the village church' },
+          { kind: 'plate', photo: '25', tall: true, focus: '50% 45%', caption: 'Back at the school, late at night' },
         ],
       },
       {
@@ -146,6 +154,7 @@ export const journeys: Journey[] = [
           'One afternoon we walked up toward the dams above the village. The reservoirs were starting to freeze, and the waterfalls had already turned to ice.',
         beats: [
           { kind: 'plate', photo: '08', caption: 'Fresh snow on the slopes above Aussois' },
+          { kind: 'split', photo: '26', text: ['On the way up, a marker for the ski-touring route: 300 metres of climbing.', 'The panel below it explains the little discs on the lift cables: they make the wires visible, so the mountain birds do not fly into them.'] },
           { kind: 'strip', photos: ['09', '10', '11', '15', '16'], caption: 'Up toward the dams' },
           { kind: 'pair', photos: ['12', '13'], caption: 'A waterfall turned to ice, and an icicle held up to the sun' },
           { kind: 'video', name: 'slide-loop', ambient: true, caption: 'The fast way down' },
@@ -161,6 +170,7 @@ export const journeys: Journey[] = [
         intro:
           'Far from city lights, the night sky opened up. We walked out onto the empty ski slopes, set our phones to long exposures, and watched the Milky Way rise over the mountains.',
         beats: [
+          { kind: 'plate', photo: '27', caption: 'By day, the whole school on the deck, with Aussois and the peaks behind' },
           { kind: 'plate', photo: '17', tall: true, focus: '50% 55%', caption: 'The Milky Way over the Aussois ski slopes' },
           { kind: 'pair', photos: ['18', '19'], caption: 'Snow cannons, silhouettes, and clouds rolling in' },
           {
