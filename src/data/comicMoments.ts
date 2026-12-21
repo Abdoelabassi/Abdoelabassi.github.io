@@ -13,7 +13,7 @@ export type Panel = {
   caption: string;
   credit: string; // creators + publisher
   source: string; // where the image was obtained
-  kind?: "panel" | "artwork";
+  kind?: "panel" | "artwork" | "page"; // page: a full comic page, shown large
 };
 
 export type ComicExtras = {
@@ -440,8 +440,10 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Christmas Eve", where: "Finale", text: "As the city is reopened, the Joker kills Sarah Essen Gordon, and Batman has to stop Jim from crossing the line." },
     ],
     panels: [
-      { src: "/panels/batman-no-mans-land-1.webp", caption: "A news helicopter is warned out of Gotham's restricted airspace.", credit: "Various · © DC Comics", source: "https://getcomics.org/dc/batman-no-mans-land-vol-1-2011/", kind: "panel" },
-      { src: "/panels/batman-no-mans-land-2.webp", caption: "Inside the city, food is what people fight over.", credit: "Various · © DC Comics", source: "https://getcomics.org/dc/batman-no-mans-land-vol-1-2011/", kind: "panel" },
+      { src: "/panels/batman-no-mans-land-p1.webp", caption: "A news helicopter is warned out of Gotham's restricted airspace.", credit: "Various · © DC Comics", source: "https://getcomics.org/dc/batman-no-mans-land-vol-1-2011/", kind: "page" },
+      { src: "/panels/batman-no-mans-land-p2.webp", caption: "Inside the city, food is what everyone fights over.", credit: "Various · © DC Comics", source: "https://getcomics.org/dc/batman-no-mans-land-vol-1-2011/", kind: "page" },
+      { src: "/panels/batman-no-mans-land-p3.webp", caption: "“He took my sandwich!” Theft and payback on the streets.", credit: "Various · © DC Comics", source: "https://getcomics.org/dc/batman-no-mans-land-vol-1-2011/", kind: "page" },
+      { src: "/panels/batman-no-mans-land-p4.webp", caption: "The new economy: a phone, a Rolex, a flashlight with batteries, or an apple.", credit: "Various · © DC Comics", source: "https://getcomics.org/dc/batman-no-mans-land-vol-1-5-tpb-1999/", kind: "page" },
     ],
   },
   "batman-curse-of-the-white-knight": {
@@ -452,7 +454,8 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "The unmasking", where: "#8", text: "Bruce tells Gotham that he is Batman, and goes to prison for it." },
     ],
     panels: [
-      { src: "/panels/batman-curse-of-the-white-knight-1.webp", caption: "Under Arkham: an old well, blood on the wall, and a buried body.", credit: "Sean Murphy · © DC Comics", source: "https://getcomics.org/dc/batman-curse-of-the-white-knight-tpb-2020/", kind: "panel" },
+      { src: "/panels/batman-curse-of-the-white-knight-p1.webp", caption: "A secret passage behind the Joker's old cell at Arkham.", credit: "Sean Murphy · © DC Comics", source: "https://getcomics.org/dc/batman-curse-of-the-white-knight-tpb-2020/", kind: "page" },
+      { src: "/panels/batman-curse-of-the-white-knight-p2.webp", caption: "At the bottom of an old well: blood on the wall, and a buried body.", credit: "Sean Murphy · © DC Comics", source: "https://getcomics.org/dc/batman-curse-of-the-white-knight-tpb-2020/", kind: "page" },
     ],
   },
   "batman-beyond-the-white-knight": {
@@ -462,7 +465,9 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Bruce breaks out", where: "#2–4", text: "Only the original Batman sees the danger in Powers' Gotham, and he breaks out to stop it, and to end the mantle for good." },
     ],
     panels: [
-      { src: "/panels/batman-beyond-the-white-knight-1.webp", caption: "Years in a cell: an old Bruce Wayne looks back on how it all went wrong.", credit: "Sean Murphy · © DC Comics", source: "https://getcomics.org/dc/batman-beyond-the-white-knight-tpb-2023/", kind: "panel" },
+      { src: "/panels/batman-beyond-the-white-knight-p1.webp", caption: "Years in a cell: an old Bruce Wayne looks back on how it all went wrong.", credit: "Sean Murphy · © DC Comics", source: "https://getcomics.org/dc/batman-beyond-the-white-knight-tpb-2023/", kind: "page" },
+      { src: "/panels/batman-beyond-the-white-knight-p2.webp", caption: "“My mistake wasn't training you”: Bruce on the Robins he raised.", credit: "Sean Murphy · © DC Comics", source: "https://getcomics.org/dc/batman-beyond-the-white-knight-tpb-2023/", kind: "page" },
+      { src: "/panels/batman-beyond-the-white-knight-p3.webp", caption: "An apology through the glass, then something crashes through the wall.", credit: "Sean Murphy · © DC Comics", source: "https://getcomics.org/dc/batman-beyond-the-white-knight-tpb-2023/", kind: "page" },
     ],
   },
   "assorted-crisis-events": {
@@ -495,8 +500,10 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "War of the Undead Gods", where: "#1–8", text: "The Anti-Life Equation spreads into the cosmos, and the last hope is the most powerful hero to survive the first outbreak." },
     ],
     panels: [
-      { src: "/panels/dceased-1.webp", caption: "\"The world is screaming\": the outbreak reaches Metropolis.", credit: "Tom Taylor & Trevor Hairsine · © DC Comics", source: "https://getcomics.org/dc/dceased-1-6-2019/", kind: "panel" },
-      { src: "/panels/dceased-2.webp", caption: "Dead Planet: the survivors at the new Hall of Justice.", credit: "Tom Taylor & Trevor Hairsine · © DC Comics", source: "https://getcomics.org/dc/dceased-dead-planet-tpb-2021/", kind: "panel" },
+      { src: "/panels/dceased-p1.webp", caption: "Superman visits Mister Miracle and Big Barda, and hears the world start screaming.", credit: "Tom Taylor & Trevor Hairsine · © DC Comics", source: "https://getcomics.org/dc/dceased-1-6-2019/", kind: "page" },
+      { src: "/panels/dceased-p2.webp", caption: "“The world is screaming”: the outbreak reaches Metropolis.", credit: "Tom Taylor & Trevor Hairsine · © DC Comics", source: "https://getcomics.org/dc/dceased-1-6-2019/", kind: "page" },
+      { src: "/panels/dceased-p3.webp", caption: "Lois and Jon at home in Metropolis.", credit: "Tom Taylor & Trevor Hairsine · © DC Comics", source: "https://getcomics.org/dc/dceased-1-6-2019/", kind: "page" },
+      { src: "/panels/dceased-p4.webp", caption: "Dead Planet: the survivors at the new Hall of Justice.", credit: "Tom Taylor & Trevor Hairsine · © DC Comics", source: "https://getcomics.org/dc/dceased-dead-planet-tpb-2021/", kind: "page" },
       { src: "/panels/dceased-3.webp", caption: "Cover of the War of the Undead Gods collection.", credit: "Tom Taylor · © DC Comics", source: "https://getcomics.org/dc/dceased-war-of-the-undead-gods-tpb-2023/", kind: "artwork" },
     ],
   },
@@ -519,8 +526,9 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Luke", where: "#28", text: "The series ends with Jessica pregnant, and a future with Luke Cage." },
     ],
     panels: [
-      { src: "/panels/alias-1.webp", caption: "At the station, under a poster of Ms. Marvel, Jessica's old friend Carol Danvers.", credit: "Brian Michael Bendis & Michael Gaydos · © Marvel", source: "https://getcomics.org/marvel/jessica-jones-alias-vol-1-4-tpb-2015/", kind: "panel" },
-      { src: "/panels/alias-2.webp", caption: "Alias Investigations, after hours.", credit: "Brian Michael Bendis & Michael Gaydos · © Marvel", source: "https://getcomics.org/marvel/jessica-jones-alias-vol-1-4-tpb-2015/", kind: "panel" },
+      { src: "/panels/alias-p1.webp", caption: "At the station, under a poster of Ms. Marvel, Jessica's old friend Carol Danvers.", credit: "Brian Michael Bendis & Michael Gaydos · © Marvel", source: "https://getcomics.org/marvel/jessica-jones-alias-vol-1-4-tpb-2015/", kind: "page" },
+      { src: "/panels/alias-p2.webp", caption: "Leaving the precinct: the police remind Jessica she is not above the law.", credit: "Brian Michael Bendis & Michael Gaydos · © Marvel", source: "https://getcomics.org/marvel/jessica-jones-alias-vol-1-4-tpb-2015/", kind: "page" },
+      { src: "/panels/alias-p3.webp", caption: "Alias Investigations, after hours.", credit: "Brian Michael Bendis & Michael Gaydos · © Marvel", source: "https://getcomics.org/marvel/jessica-jones-alias-vol-1-4-tpb-2015/", kind: "page" },
     ],
   },
   "daredevil-chip-zdarsky": {
@@ -531,8 +539,8 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Devil's Reign", where: "2021–22", text: "Mayor Wilson Fisk outlaws vigilantes and turns the city's power against every hero in New York." },
     ],
     panels: [
-      { src: "/panels/daredevil-chip-zdarsky-1.webp", caption: "Recovering, Matt feels his world shrink to the walls around him.", credit: "Chip Zdarsky & Marco Checchetto · © Marvel", source: "https://getcomics.org/marvel/daredevil-by-chip-zdarsky-omnibus-vol-1-2024/", kind: "panel" },
-      { src: "/panels/daredevil-chip-zdarsky-2.webp", caption: "Daredevil over Hell's Kitchen.", credit: "Chip Zdarsky & Marco Checchetto · © Marvel", source: "https://getcomics.org/marvel/daredevil-by-chip-zdarsky-omnibus-vol-1-2024/", kind: "panel" },
+      { src: "/panels/daredevil-chip-zdarsky-p1.webp", caption: "Recovering, Matt feels his world shrink to the walls around him.", credit: "Chip Zdarsky & Marco Checchetto · © Marvel", source: "https://getcomics.org/marvel/daredevil-by-chip-zdarsky-omnibus-vol-1-2024/", kind: "page" },
+      { src: "/panels/daredevil-chip-zdarsky-p2.webp", caption: "Daredevil over Hell's Kitchen.", credit: "Chip Zdarsky & Marco Checchetto · © Marvel", source: "https://getcomics.org/marvel/daredevil-by-chip-zdarsky-omnibus-vol-1-2024/", kind: "page" },
     ],
   },
   "planet-hulk": {
@@ -551,8 +559,48 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Surrender", where: "#7", text: "In the final battle, Captain America sees what the fight is doing to the city and surrenders." },
     ],
     panels: [
-      { src: "/panels/civil-war-1.webp", caption: "Stamford: heroes dig through the ruins of the school for survivors.", credit: "Mark Millar & Steve McNiven · © Marvel", source: "https://getcomics.org/marvel/civil-war-1-7/", kind: "panel" },
-      { src: "/panels/civil-war-2.webp", caption: "A funeral for the children of Stamford, and a congregation that blames the heroes.", credit: "Mark Millar & Steve McNiven · © Marvel", source: "https://getcomics.org/marvel/civil-war-1-7/", kind: "panel" },
+      { src: "/panels/civil-war-p1.webp", caption: "Stamford: heroes dig through the ruins of the school for survivors.", credit: "Mark Millar & Steve McNiven · © Marvel", source: "https://getcomics.org/marvel/civil-war-1-7/", kind: "page" },
+      { src: "/panels/civil-war-p2.webp", caption: "In the rubble, the first talk of witch hunts.", credit: "Mark Millar & Steve McNiven · © Marvel", source: "https://getcomics.org/marvel/civil-war-1-7/", kind: "page" },
+      { src: "/panels/civil-war-p3.webp", caption: "A funeral for the children of Stamford, and a congregation that blames the heroes.", credit: "Mark Millar & Steve McNiven · © Marvel", source: "https://getcomics.org/marvel/civil-war-1-7/", kind: "page" },
+    ],
+  },
+  "house-of-m": {
+    moments: [
+      { title: "What to do about Wanda", where: "#1", text: "After Avengers Disassembled, the Avengers and the X-Men meet to decide what to do about the Scarlet Witch, whose powers have broken." },
+      { title: "A world remade", where: "#1", text: "Wanda rewrites reality: mutants rule the world, Magneto is king, and every hero is living the life they always wanted." },
+      { title: "Wolverine remembers", where: "#2–5", text: "Wolverine remembers everything, and Layla Miller helps him wake the others up." },
+      { title: "No more mutants", where: "#7–8", text: "Three words from Wanda, and most of the world's mutants lose their powers." },
+    ],
+    panels: [
+      { src: "/panels/house-of-m-p1.webp", caption: "The heroes ask Doctor Strange whether anything can help Wanda. He doesn't know.", credit: "Brian Michael Bendis & Olivier Coipel · © Marvel", source: "https://getcomics.org/marvel/house-of-m-tpb-collection-2006-2016/", kind: "page" },
+      { src: "/panels/house-of-m-p2.webp", caption: "Avengers and X-Men argue over Wanda's fate. “Should we vote?”", credit: "Brian Michael Bendis & Olivier Coipel · © Marvel", source: "https://getcomics.org/marvel/house-of-m-tpb-collection-2006-2016/", kind: "page" },
+      { src: "/panels/house-of-m-p3.webp", caption: "“Wanda was like a sister to me.” The teams decide to go together.", credit: "Brian Michael Bendis & Olivier Coipel · © Marvel", source: "https://getcomics.org/marvel/house-of-m-tpb-collection-2006-2016/", kind: "page" },
+    ],
+  },
+  "avengers-disassembled": {
+    moments: [
+      { title: "Jack of Hearts", where: "Avengers #500", text: "A dead Jack of Hearts walks up to the mansion and explodes, killing Scott Lang." },
+      { title: "The Vision", where: "#500", text: "The Vision crashes a Quinjet into the mansion and releases a swarm of Ultrons, and She-Hulk tears him apart." },
+      { title: "Hawkeye's last flight", where: "#502", text: "A Kree armada attacks, and Hawkeye dies flying a Kree soldier's jetpack into their ship." },
+      { title: "The Scarlet Witch", where: "#503", text: "Doctor Strange reveals the truth: Wanda, driven mad by the memory of her lost children, caused it all. Magneto takes her away." },
+    ],
+    panels: [
+      { src: "/panels/avengers-disassembled-p1.webp", caption: "The first explosion tears through the mansion grounds.", credit: "Brian Michael Bendis & David Finch · © Marvel", source: "https://getcomics.org/marvel/avengers-disassembled-tpb-2006/", kind: "page" },
+      { src: "/panels/avengers-disassembled-p2.webp", caption: "Avengers Mansion burns.", credit: "Brian Michael Bendis & David Finch · © Marvel", source: "https://getcomics.org/marvel/avengers-disassembled-tpb-2006/", kind: "page" },
+      { src: "/panels/avengers-disassembled-p3.webp", caption: "The Vision arrives, no longer in control of his own body.", credit: "Brian Michael Bendis & David Finch · © Marvel", source: "https://getcomics.org/marvel/avengers-disassembled-tpb-2006/", kind: "page" },
+    ],
+  },
+  "days-of-future-past": {
+    moments: [
+      { title: "2013", where: "Uncanny X-Men #141", text: "In the future, Sentinels rule North America and the last mutants live in internment camps. Kate Pryde is sent back in time." },
+      { title: "Back to 1980", where: "#141", text: "Kate's mind wakes up in young Kitty Pryde, with a warning: stop the Brotherhood from assassinating Senator Robert Kelly." },
+      { title: "The last stand", where: "#141–142", text: "In the future, Wolverine, Storm, Colossus and the others die one by one attacking the Baxter Building." },
+      { title: "Demon", where: "#143", text: "Alone in the mansion at Christmas, Kitty Pryde fights an N'Garai demon." },
+    ],
+    panels: [
+      { src: "/panels/days-of-future-past-p1.webp", caption: "Uncanny X-Men #138: Cyclops remembers Kitty Pryde joining the team.", credit: "Chris Claremont & John Byrne · © Marvel", source: "https://getcomics.org/marvel/x-men-days-of-future-past-tpb-2014/", kind: "page" },
+      { src: "/panels/days-of-future-past-p2.webp", caption: "Cyclops remembers Jean: Dark Phoenix, the Shi'ar, and her death on the moon.", credit: "Chris Claremont & John Byrne · © Marvel", source: "https://getcomics.org/marvel/x-men-days-of-future-past-tpb-2014/", kind: "page" },
+      { src: "/panels/days-of-future-past-p3.webp", caption: "After Jean: Magneto, Alpha Flight, and an X-Men that has to go on.", credit: "Chris Claremont & John Byrne · © Marvel", source: "https://getcomics.org/marvel/x-men-days-of-future-past-tpb-2014/", kind: "page" },
     ],
   },
 };
