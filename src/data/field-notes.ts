@@ -114,12 +114,16 @@ export const journeys: Journey[] = [
           'Before the mountains, one more day at CERN: down into the ATLAS cavern, then across to the Antimatter Factory, where antiprotons are slowed almost to a standstill so that they can be studied.',
         beats: [
           { kind: 'plate', photo: '01', tall: true, focus: '50% 45%', caption: 'The ATLAS cavern: the detector fills it wall to wall' },
+          { kind: 'video', name: 'atlas-1', caption: 'Looking up into the detector' },
+          { kind: 'video', name: 'atlas-2', wide: true, caption: 'Layer after layer of ATLAS' },
+          { kind: 'video', name: 'atlas-3', caption: 'Hard hats on, a hundred metres down' },
           { kind: 'plate', photo: '02', caption: 'GBAR: will antihydrogen fall like ordinary matter?' },
           { kind: 'quote', text: 'Does antimatter fall down?', by: 'the question GBAR and AEgIS are built to answer' },
           { kind: 'pair', photos: ['03', '04'], caption: 'AEgIS and BASE, and the magnets that bring them their beam' },
           { kind: 'video', name: 'antimatter-1', caption: 'Inside the Antimatter Factory' },
           { kind: 'video', name: 'antimatter-2' },
           { kind: 'video', name: 'antimatter-3' },
+          { kind: 'video', name: 'alpha-g', caption: 'ALPHA-g on screen: antihydrogen released, annihilations counted above and below' },
         ],
       },
       {
@@ -192,6 +196,7 @@ export const journeys: Journey[] = [
         place: 'Aussois',
         beats: [
           { kind: 'plate', photo: '21', tall: true, focus: '50% 30%', caption: 'On the terrace in the winter sun' },
+          { kind: 'video', name: 'flight-sunset', caption: 'Sunset over the mountains, from the plane window' },
         ],
       },
     ],

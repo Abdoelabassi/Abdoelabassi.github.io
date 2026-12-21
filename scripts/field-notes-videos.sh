@@ -38,6 +38,12 @@ declare -A map=(
   [VID_20261127_162112.mp4]=aussois/antimatter-1
   [VID_20261127_162211.mp4]=aussois/antimatter-2
   [VID_20261127_163342.mp4]=aussois/antimatter-3
+  [VID_20261127_143902.mp4]=aussois/atlas-1
+  [VID_20261127_143932.mp4]=aussois/atlas-2
+  [VID_20261127_144516.mp4]=aussois/atlas-3
+  [VID_20261204_171111.mp4]=aussois/flight-sunset
+  # VID_20261127_164813 (2.5 min) → aussois/alpha-g: encode alone with START=95 MAX_SECONDS=45
+  # (VID_20261122_085930 is an accidental clip of the seat pocket)
 )
 
 found=0
