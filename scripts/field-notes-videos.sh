@@ -26,10 +26,14 @@ declare -A map=(
   [VID_20250818_161714.mp4]=cern/arrival-2
   [VID_20250822_173752.mp4]=cern/synchrocyclotron-1
   [VID_20250822_173948.mp4]=cern/synchrocyclotron-2
-  [VID_20250824_141405.mp4]=cern/montreux-1
-  [VID_20250824_144621.mp4]=cern/montreux-2
-  [VID_20250824_161948.mp4]=cern/montreux-3
-  [VID_20250825_145001_712.mp4]=cern/school
+  [VID_20250824_144545.mp4]=cern/lavaux-1
+  [VID_20250824_144621.mp4]=cern/lavaux-2
+  [VID_20250824_144755.mp4]=cern/lavaux-3
+  [VID_20250824_161948.mp4]=cern/lavaux-4
+  [VID_20250824_162117.mp4]=cern/lavaux-5
+  [VID_20250824_162244.mp4]=cern/lavaux-6
+  # (VID_20250824_144530 is an accidental reflection; VID_20250825_145001_712 is
+  #  a square WhatsApp copy of 162117)
   # No. 02, CERN tour & Aussois
   [VID_20261127_162112.mp4]=aussois/antimatter-1
   [VID_20261127_162211.mp4]=aussois/antimatter-2
@@ -49,7 +53,7 @@ for name in "${!map[@]}"; do
     -c:a aac -b:a 96k -ac 2 -movflags +faststart -map_metadata -1 \
     "$out/$slot.mp4"
   ffmpeg -loglevel error -y -ss 1 -i "$out/$slot.mp4" -frames:v 1 -q:v 4 "$out/$slot.jpg"
-  read -r w h < <(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=' ' "$out/$slot.mp4")
+  IFS=x read -r w h < <(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x "$out/$slot.mp4")
   printf '{"width":%s,"height":%s}\n' "$w" "$h" > "$out/$slot.json"
   ls -lh "$out/$slot.mp4" | awk '{print "   " $5}'
   found=$((found + 1))
