@@ -204,6 +204,11 @@ const nerdReview = (() => {
             <p class="mt-2 text-sm font-medium text-emerald-300">
               by {book.data.author}
             </p>
+            {pages.length > 0 && (
+              <a href={`/books/${book.id}/read/`} class="reader-cta mt-5 inline-flex items-center gap-2 text-xl">
+                <Icon name="tabler:book-2" class="h-5 w-5" /> Read the preview
+              </a>
+            )}
           </div>
 
           <p class="max-w-xl text-sm text-slate-300/90">
@@ -300,50 +305,34 @@ const nerdReview = (() => {
           </ol>
 
           {pages.length > 0 && (
-            <div class="mt-14">
-              <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-emerald-300">From the book</p>
-              <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-white">Preview</h2>
-              <div class="page-preview mt-6 grid max-w-3xl grid-cols-3 gap-3 sm:gap-5" data-count={pages.length}>
-                {pages.map((p, i) => (
-                  <button
-                    type="button"
-                    class="group block text-left"
-                    data-page={i}
-                    data-src={p.src}
-                    data-caption={p.caption}
-                    data-credit={p.credit}
-                    data-source={p.source}
-                    aria-label={`Open page ${i + 1}: ${p.caption}`}
-                  >
-                    <span class="block overflow-hidden rounded-md border-[3px] border-white bg-white shadow-[5px_5px_0_0_rgb(45_116_255/0.55)] transition-transform group-hover:-translate-y-1 group-hover:rotate-[-0.6deg] group-focus-visible:-translate-y-1">
-                      <img src={p.src} alt="" loading="lazy" width="1000" height="1536" class="block aspect-[1000/1536] w-full object-cover bg-white" />
-                    </span>
-                    <span class="mt-2 line-clamp-2 block text-[11px] leading-snug text-slate-400 group-hover:text-slate-200">{p.caption}</span>
-                  </button>
+            <a
+              href={`/books/${book.id}/read/`}
+              class="reader-card group relative mt-14 grid items-center gap-10 overflow-hidden rounded-3xl border border-yellow-300/20 bg-[radial-gradient(circle_at_20%_20%,rgba(250,204,21,0.14),transparent_55%),radial-gradient(circle_at_85%_80%,rgba(225,29,72,0.16),transparent_55%)] bg-slate-950 p-6 sm:p-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]"
+              aria-label={`Read the preview of ${book.data.title}, ${pages.length} pages`}
+            >
+              <div class="fan relative mx-auto h-[340px] w-full max-w-[460px] sm:h-[440px]" aria-hidden="true">
+                {pages.slice(0, 3).map((p, i, arr) => (
+                  <img
+                    src={p.src}
+                    alt=""
+                    loading="lazy"
+                    width="1000"
+                    height="1536"
+                    class="fan-page absolute left-1/2 top-1/2 h-[92%] w-auto border-[4px] border-white bg-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)]"
+                    style={`--i:${i - (arr.length - 1) / 2}; z-index:${10 - i};`}
+                  />
                 ))}
               </div>
-              <p class="mt-6 max-w-2xl text-xs leading-relaxed text-slate-500">
-                Sample pages, shown for commentary. Click a page to read it full size. All artwork remains the property of its creators and publishers.
-              </p>
-
-              <dialog class="page-viewer m-0 h-[100svh] max-h-none w-screen max-w-none bg-black/90 p-0 backdrop:bg-black/80" aria-label="Page viewer">
-                <div class="flex h-full flex-col items-center justify-center gap-3 px-2 pb-4 pt-14 sm:px-6">
-                  <div class="viewer-stage relative flex min-h-0 w-full flex-1 items-center justify-center">
-                    <img class="viewer-img block h-auto max-h-full w-auto max-w-full rounded border-[3px] border-white bg-white object-contain" alt="" />
-                    <button type="button" class="viewer-prev absolute left-1 top-1/2 -translate-y-1/2 rounded-full bg-black/60 px-3 py-2 text-2xl leading-none text-white ring-1 ring-white/30 hover:bg-black/80 sm:left-4" aria-label="Previous page">‹</button>
-                    <button type="button" class="viewer-next absolute right-1 top-1/2 -translate-y-1/2 rounded-full bg-black/60 px-3 py-2 text-2xl leading-none text-white ring-1 ring-white/30 hover:bg-black/80 sm:right-4" aria-label="Next page">›</button>
-                  </div>
-                  <div class="max-w-2xl shrink-0 px-2 text-center">
-                    <p class="viewer-caption text-sm text-slate-100"></p>
-                    <p class="mt-1 text-xs text-slate-400">
-                      <span class="viewer-count font-mono"></span> · <span class="viewer-credit"></span> ·
-                      <a class="viewer-source underline decoration-slate-500 underline-offset-2 hover:text-emerald-300" target="_blank" rel="noopener noreferrer">source</a>
-                    </p>
-                  </div>
-                  <button type="button" class="viewer-close absolute right-3 top-3 rounded-full bg-white/10 px-3 py-1.5 text-sm text-white ring-1 ring-white/30 hover:bg-white/20" aria-label="Close">Close ✕</button>
-                </div>
-              </dialog>
-            </div>
+              <div class="text-center md:text-left">
+                <p class="font-mono text-[11px] uppercase tracking-[0.3em] text-yellow-300">From the book · {pages.length} pages</p>
+                <h2 class="reader-title mt-3 text-5xl leading-[0.95] text-white sm:text-6xl">Read the preview</h2>
+                <p class="mx-auto mt-4 max-w-sm text-sm text-slate-300 md:mx-0">
+                  Open the pages full screen, like a comic app: swipe or use the arrow keys to turn pages, double-tap to zoom, or switch to scroll mode.
+                </p>
+                <span class="reader-cta mt-8 inline-flex items-center gap-2">Start reading <span aria-hidden="true">→</span></span>
+                <p class="mt-6 text-xs text-slate-500">Sample pages, shown for commentary. All artwork remains the property of its creators and publishers.</p>
+              </div>
+            </a>
           )}
 
           {smallPanels.length > 0 && (
@@ -380,6 +369,16 @@ const nerdReview = (() => {
   </div>
 
   <style>
+    .reader-title, .reader-cta { font-family: 'Bangers', var(--font-display); letter-spacing: 0.04em; }
+    .reader-title { text-shadow: 3px 3px 0 #e11d48, 6px 6px 0 #000; }
+    .reader-cta {
+      color: #111; background: #facc15; padding: 0.55rem 1.4rem; font-size: 1.5rem; border: 3px solid #111;
+      box-shadow: 6px 6px 0 #e11d48; transform: rotate(-1.5deg); transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .reader-cta:hover, .reader-card:hover .reader-cta { transform: rotate(0) translate(-2px, -2px); box-shadow: 8px 8px 0 #e11d48; }
+    .fan-page { transform: translate(-50%, -50%) translateX(calc(var(--i) * 34%)) rotate(calc(var(--i) * 7deg)); transition: transform 0.4s cubic-bezier(.2,.8,.2,1); }
+    .reader-card:hover .fan-page { transform: translate(-50%, -50%) translateX(calc(var(--i) * 44%)) rotate(calc(var(--i) * 10deg)) translateY(calc(var(--i) * var(--i) * 4%)); }
+    @media (prefers-reduced-motion: reduce) { .fan-page, .reader-cta { transition: none; } }
     .moments[data-spoilers="hidden"] .moment-text {
       filter: blur(6px);
       user-select: none;
@@ -407,36 +406,6 @@ const nerdReview = (() => {
         if (label) label.textContent = show ? 'Hide spoilers' : 'Reveal spoilers';
       });
     });
-
-    // Page preview: thumbnails open a viewer with previous / next
-    const thumbs = [...document.querySelectorAll<HTMLButtonElement>('.page-preview [data-page]')];
-    const viewer = document.querySelector<HTMLDialogElement>('.page-viewer');
-    if (viewer && thumbs.length) {
-      const img = viewer.querySelector<HTMLImageElement>('.viewer-img')!;
-      const cap = viewer.querySelector('.viewer-caption')!;
-      const count = viewer.querySelector('.viewer-count')!;
-      const credit = viewer.querySelector('.viewer-credit')!;
-      const source = viewer.querySelector<HTMLAnchorElement>('.viewer-source')!;
-      let at = 0;
-      const show = (i: number) => {
-        at = (i + thumbs.length) % thumbs.length;
-        const d = thumbs[at].dataset;
-        img.src = d.src!; img.alt = d.caption!;
-        cap.textContent = d.caption!; credit.textContent = d.credit!; source.href = d.source!;
-        count.textContent = `Page ${at + 1} / ${thumbs.length}`;
-      };
-      thumbs.forEach((t, i) => t.addEventListener('click', () => { show(i); viewer.showModal(); }));
-      viewer.querySelector('.viewer-prev')!.addEventListener('click', () => show(at - 1));
-      viewer.querySelector('.viewer-next')!.addEventListener('click', () => show(at + 1));
-      viewer.querySelector('.viewer-close')!.addEventListener('click', () => viewer.close());
-      viewer.addEventListener('click', (e) => { const t = e.target as HTMLElement; if (t === viewer || t.classList.contains('viewer-stage')) viewer.close(); });
-      viewer.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') show(at - 1);
-        if (e.key === 'ArrowRight') show(at + 1);
-      });
-      const single = thumbs.length < 2;
-      viewer.querySelectorAll<HTMLElement>('.viewer-prev, .viewer-next').forEach((b) => (b.hidden = single));
-    }
   </script>
 </MainLayout>
 

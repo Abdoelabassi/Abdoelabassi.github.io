@@ -1,0 +1,403 @@
+---
+// Comic reader: a full-screen, app-style view of a comic's preview pages.
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { getComicExtras } from '../../../data/comicMoments';
+import type { Panel } from '../../../data/comicMoments';
+import '../../../styles/global.css';
+
+export async function getStaticPaths() {
+  const books = await getCollection('books');
+  const readable = books
+    .filter((b) => b.data.category === 'comics')
+    .map((b) => ({ book: b, pages: (getComicExtras(b.id)?.panels ?? []).filter((p) => p.kind === 'page') }))
+    .filter((r) => r.pages.length > 0)
+    .sort((a, b) => a.book.data.title.localeCompare(b.book.data.title));
+  return readable.map((r, i) => {
+    const next = readable[(i + 1) % readable.length].book;
+    return {
+      params: { slug: r.book.id },
+      props: { book: r.book, pages: r.pages, next: { id: next.id, title: next.data.title, cover: next.data.cover } },
+    };
+  });
+}
+
+type Props = {
+  book: CollectionEntry<'books'>;
+  pages: Panel[];
+  next: { id: string; title: string; cover?: string };
+};
+
+const { book, pages, next } = Astro.props as Props;
+const back = `/books/${book.id}/`;
+const sources = [...new Set(pages.map((p) => p.source))];
+const credit = pages[0].credit;
+const title = `Read the preview: ${book.data.title}`;
+---
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#050507" />
+    <title>{title}</title>
+    <meta name="description" content={`Read ${pages.length} preview pages of ${book.data.title} by ${book.data.author}.`} />
+    <link rel="canonical" href={new URL(`/books/${book.id}/read/`, Astro.site).href} />
+    <link rel="icon" type="image/svg+xml" href="/fav.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href={pages[0].src} />
+    <script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+  </head>
+
+  <body class="reader overflow-hidden bg-[#050507] text-slate-100 antialiased" data-mode="page" data-notes="on" data-ui="shown">
+    <!-- Top bar -->
+    <header class="bar bar-top fixed inset-x-0 top-0 z-30 flex items-center gap-3 px-3 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-5">
+      <a href={back} class="btn" aria-label="Back to the book">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6" /></svg>
+      </a>
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-semibold leading-tight">{book.data.title}</p>
+        <p class="truncate text-[11px] text-slate-400">{book.data.author}</p>
+      </div>
+      <span class="counter hidden rounded-full bg-white/10 px-3 py-1 font-mono text-xs tabular-nums sm:inline-block" aria-live="polite">Cover</span>
+      <div class="flex items-center gap-1.5">
+        <button type="button" class="btn toggle-notes" aria-pressed="true" title="Captions (N)" aria-label="Show captions">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z" /></svg>
+        </button>
+        <button type="button" class="btn toggle-mode" title="Page / scroll mode (M)" aria-label="Switch to scroll mode">
+          <svg viewBox="0 0 24 24" class="icon-scroll h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="9" rx="1" /><rect x="6" y="13" width="12" height="9" rx="1" /></svg>
+          <svg viewBox="0 0 24 24" class="icon-page h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="9" height="14" rx="1" /><rect x="13" y="5" width="9" height="14" rx="1" /></svg>
+        </button>
+        <button type="button" class="btn toggle-fs" title="Full screen (F)" aria-label="Full screen">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Pages -->
+    <main class="track" tabindex="-1" aria-label={`${book.data.title}, preview`}>
+      <!-- Cover -->
+      <section class="slide slide-card" data-i="0" aria-label="Cover">
+        <div class="cover-card">
+          <div class="cover-art">
+            <img src={book.data.cover} alt={`${book.data.title} cover`} />
+          </div>
+          <div class="cover-text">
+            <p class="font-mono text-[11px] uppercase tracking-[0.3em] text-yellow-300">Preview · {pages.length} pages</p>
+            <h1 class="comic-title mt-3">{book.data.title}</h1>
+            <p class="mt-3 text-sm text-slate-300">{book.data.author}{book.data.year ? ` · ${book.data.year}` : ''}</p>
+            <button type="button" class="start mt-8" data-go="1">Start reading <span aria-hidden="true">→</span></button>
+            <p class="hint mt-5 text-xs text-slate-500">
+              <span class="hint-page">Swipe or use ← → to turn pages. Double-tap a page to zoom.</span>
+              <span class="hint-scroll">Scroll down to read.</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {pages.map((p, i) => (
+        <section class="slide slide-page" data-i={i + 1} aria-label={`Page ${i + 1} of ${pages.length}`}>
+          <figure class="page">
+            <img src={p.src} alt={p.caption} width="1000" height="1536" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+            <figcaption class="narration"><span class="narration-n">{i + 1}</span>{p.caption}</figcaption>
+          </figure>
+        </section>
+      ))}
+
+      <!-- End -->
+      <section class="slide slide-card" data-i={pages.length + 1} aria-label="End of preview">
+        <div class="end-card">
+          <p class="burst" aria-hidden="true">To be<br />continued…</p>
+          <h2 class="mt-6 font-display text-2xl font-bold">That's the end of the preview.</h2>
+          <p class="mx-auto mt-3 max-w-md text-sm text-slate-400">
+            {credit}. Sample pages shown for commentary; all artwork remains the property of its creators and publishers.
+            {sources.map((s) => (<> <a class="underline decoration-slate-600 underline-offset-2 hover:text-yellow-300" href={s} target="_blank" rel="noopener noreferrer">Source</a>.</>))}
+          </p>
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <button type="button" class="pill" data-go="1">Read again</button>
+            <a class="pill" href={back}>Back to the book</a>
+          </div>
+          <a href={`/books/${next.id}/read/`} class="next mt-10">
+            {next.cover && <img src={next.cover} alt="" />}
+            <span class="text-left">
+              <span class="block font-mono text-[10px] uppercase tracking-[0.25em] text-yellow-300">Read next</span>
+              <span class="mt-1 block font-semibold">{next.title}</span>
+            </span>
+            <span aria-hidden="true" class="ml-auto text-xl">→</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Tap zones (page mode) -->
+    <button type="button" class="zone zone-prev" aria-label="Previous page"></button>
+    <button type="button" class="zone zone-next" aria-label="Next page"></button>
+
+    <!-- Bottom bar -->
+    <footer class="bar bar-bottom fixed inset-x-0 bottom-0 z-30 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:px-5">
+      <div class="mx-auto flex max-w-3xl items-center gap-3">
+        <button type="button" class="btn nav-prev" aria-label="Previous page">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6" /></svg>
+        </button>
+        <input class="scrub flex-1" type="range" min="0" max={pages.length + 1} value="0" step="1" aria-label="Go to page" />
+        <span class="counter font-mono text-xs tabular-nums text-slate-300 sm:hidden">Cover</span>
+        <button type="button" class="btn nav-next" aria-label="Next page">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6" /></svg>
+        </button>
+      </div>
+    </footer>
+
+    <style>
+      .reader { height: 100svh; font-family: var(--font-sans); }
+      .comic-title, .burst { font-family: 'Bangers', var(--font-display); letter-spacing: 0.03em; }
+
+      /* Bars */
+      .bar { transition: opacity 0.3s ease, transform 0.3s ease; }
+      .bar-top { background: linear-gradient(to bottom, rgb(5 5 7 / 0.92), rgb(5 5 7 / 0)); }
+      .bar-bottom { background: linear-gradient(to top, rgb(5 5 7 / 0.92), rgb(5 5 7 / 0)); }
+      .reader[data-ui="hidden"] .bar { opacity: 0; pointer-events: none; }
+      .reader[data-ui="hidden"] .bar-top { transform: translateY(-100%); }
+      .reader[data-ui="hidden"] .bar-bottom { transform: translateY(100%); }
+      .btn {
+        display: inline-grid; place-items: center; height: 2.5rem; width: 2.5rem; border-radius: 9999px;
+        background: rgb(255 255 255 / 0.08); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.15);
+        transition: background 0.2s;
+      }
+      .btn:hover { background: rgb(255 255 255 / 0.18); }
+      .toggle-notes[aria-pressed="true"] { background: #facc15; color: #111; box-shadow: none; }
+      .reader[data-mode="page"] .icon-page, .reader[data-mode="scroll"] .icon-scroll { display: none; }
+      .reader[data-mode="page"] .hint-scroll, .reader[data-mode="scroll"] .hint-page { display: none; }
+
+      .scrub { accent-color: #facc15; height: 2.5rem; }
+
+      /* Track: page mode = horizontal snap, scroll mode = vertical stack */
+      .track { position: fixed; inset: 0; outline: none; scrollbar-width: none; }
+      .track::-webkit-scrollbar { display: none; }
+      .reader[data-mode="page"] .track {
+        display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+      }
+      .reader[data-mode="page"] .slide {
+        flex: 0 0 100%; height: 100%; scroll-snap-align: center; scroll-snap-stop: always;
+        display: grid; place-items: center; overflow: hidden; padding: 0.5rem;
+      }
+      .reader[data-mode="page"] .page { position: relative; display: flex; flex-direction: column; align-items: center; max-height: 100%; }
+      .reader[data-mode="page"] .page img {
+        display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100svh - 1rem);
+        object-fit: contain; border-radius: 3px; background: #fff; box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(255 255 255 / 0.06);
+        user-select: none; -webkit-user-select: none; cursor: zoom-in;
+      }
+      /* Zoomed: fit to width and pan vertically */
+      .reader[data-mode="page"] .slide.zoomed { overflow-y: auto; place-items: start center; padding: 0; }
+      .reader[data-mode="page"] .slide.zoomed .page { max-height: none; }
+      .reader[data-mode="page"] .slide.zoomed .page img { max-height: none; width: min(100vw, 1600px); max-width: none; cursor: zoom-out; border-radius: 0; }
+
+      .reader[data-mode="scroll"] .track { overflow-y: auto; overflow-x: hidden; padding: 5rem 0 6rem; scroll-behavior: auto; }
+      .reader[data-mode="scroll"] .slide { padding: 0 0.5rem; margin: 0 auto 3rem; max-width: 1100px; }
+      .reader[data-mode="scroll"] .slide-card { min-height: calc(100svh - 11rem); display: grid; place-items: center; }
+      .reader[data-mode="scroll"] .page img { display: block; width: 100%; height: auto; background: #fff; border-radius: 3px; box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.9); }
+
+      /* Narration caption, like a comic caption box */
+      .narration {
+        max-width: min(36rem, 92vw); background: #fde047; color: #111; font-size: 0.9rem; line-height: 1.35; font-weight: 500;
+        padding: 0.55rem 0.8rem 0.6rem; border: 2px solid #111; box-shadow: 4px 4px 0 #111; transition: opacity 0.25s, transform 0.25s;
+      }
+      .narration-n { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; margin-right: 0.5rem; padding: 0 0.3rem; background: #111; color: #fde047; }
+      .reader[data-mode="page"] .narration { position: absolute; left: 50%; bottom: 4.75rem; transform: translateX(-50%); width: max-content; }
+      .reader[data-mode="page"][data-ui="hidden"] .narration { opacity: 0; transform: translate(-50%, 0.5rem); }
+      .reader[data-mode="page"] .slide.zoomed .narration { display: none; }
+      .reader[data-mode="scroll"] .narration { margin: 1rem auto 0; }
+      .reader[data-notes="off"] .narration { display: none; }
+
+      /* Tap zones: left/right thirds turn pages in page mode */
+      .zone { position: fixed; top: 4.5rem; bottom: 5rem; width: 28%; z-index: 20; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      .zone-prev { left: 0; cursor: w-resize; }
+      .zone-next { right: 0; cursor: e-resize; }
+      .reader[data-mode="scroll"] .zone, .reader.on-card .zone, .reader.is-zoomed .zone { display: none; }
+
+      /* Cover card */
+      .cover-card { display: grid; gap: 2rem; align-items: center; max-width: 64rem; width: 100%; padding: 4rem 1.25rem; }
+      @media (min-width: 768px) { .cover-card { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 4rem; } }
+      .cover-art { justify-self: center; width: min(22rem, 62vw); transform: rotate(-3deg); }
+      .cover-art img { width: 100%; border: 4px solid #fff; box-shadow: 12px 12px 0 #facc15, 0 40px 90px -20px rgb(0 0 0 / 0.9); }
+      .cover-text { text-align: center; }
+      @media (min-width: 768px) { .cover-text { text-align: left; } }
+      .comic-title { font-size: clamp(2.5rem, 7vw, 5rem); line-height: 0.95; color: #fff; text-shadow: 4px 4px 0 #e11d48, 8px 8px 0 #111; text-wrap: balance; }
+      .start {
+        font-family: 'Bangers', var(--font-display); font-size: 1.6rem; letter-spacing: 0.06em; color: #111; background: #facc15;
+        padding: 0.6rem 1.6rem; border: 3px solid #111; box-shadow: 6px 6px 0 #e11d48; transform: rotate(-1.5deg); transition: transform 0.15s, box-shadow 0.15s;
+      }
+      .start:hover { transform: rotate(0) translate(-2px, -2px); box-shadow: 8px 8px 0 #e11d48; }
+
+      /* End card */
+      .end-card { text-align: center; padding: 5rem 1.25rem; max-width: 40rem; }
+      .burst {
+        display: inline-block; font-size: clamp(2.5rem, 9vw, 4.5rem); line-height: 0.95; color: #111; background: #facc15;
+        padding: 1.6rem 2.6rem; transform: rotate(-4deg); border: 4px solid #111; box-shadow: 10px 10px 0 #e11d48;
+        clip-path: polygon(0% 12%, 8% 0%, 30% 8%, 50% 0%, 70% 7%, 92% 0%, 100% 15%, 96% 50%, 100% 85%, 90% 100%, 68% 93%, 50% 100%, 30% 92%, 10% 100%, 0% 85%, 4% 50%);
+      }
+      .pill { border-radius: 9999px; padding: 0.6rem 1.2rem; font-size: 0.875rem; font-weight: 600; background: rgb(255 255 255 / 0.08); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2); }
+      .pill:hover { background: rgb(255 255 255 / 0.16); }
+      .next {
+        display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1.25rem 0.75rem 0.75rem; border-radius: 1rem; text-align: left;
+        background: rgb(255 255 255 / 0.05); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); max-width: 26rem; margin-inline: auto;
+      }
+      .next:hover { background: rgb(255 255 255 / 0.1); }
+      .next img { width: 3.5rem; border-radius: 0.35rem; }
+
+      @media (prefers-reduced-motion: reduce) { .bar, .narration, .start { transition: none; } }
+    </style>
+
+    <script>
+      const root = document.body;
+      const track = document.querySelector<HTMLElement>('.track')!;
+      const slides = [...document.querySelectorAll<HTMLElement>('.slide')];
+      const last = slides.length - 1;
+      const pagesCount = last - 1;
+      const scrub = document.querySelector<HTMLInputElement>('.scrub')!;
+      const counters = document.querySelectorAll('.counter');
+      const modeBtn = document.querySelector<HTMLButtonElement>('.toggle-mode')!;
+      const notesBtn = document.querySelector<HTMLButtonElement>('.toggle-notes')!;
+      let at = 0;
+      let hideTimer: number | undefined;
+
+      const store = {
+        get: (k: string) => { try { return localStorage.getItem('reader-' + k); } catch { return null; } },
+        set: (k: string, v: string) => { try { localStorage.setItem('reader-' + k, v); } catch {} },
+      };
+
+      const label = (i: number) => (i === 0 ? 'Cover' : i === last ? 'The end' : `${i} / ${pagesCount}`);
+
+      function setCurrent(i: number) {
+        at = Math.max(0, Math.min(last, i));
+        scrub.value = String(at);
+        counters.forEach((c) => (c.textContent = label(at)));
+        root.classList.toggle('on-card', at === 0 || at === last);
+        history.replaceState(null, '', at > 0 && at < last ? `#p${at}` : location.pathname);
+        // Warm up the next pages
+        [at + 1, at + 2].forEach((j) => slides[j]?.querySelector<HTMLImageElement>('img[loading="lazy"]')?.setAttribute('loading', 'eager'));
+      }
+
+      function go(i: number, smooth = true) {
+        const target = Math.max(0, Math.min(last, i));
+        unzoomAll();
+        if (root.dataset.mode === 'page') {
+          track.scrollTo({ left: target * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+        } else {
+          slides[target].scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+        }
+        setCurrent(target);
+      }
+
+      // Which slide is in view
+      let scrollTick = 0;
+      track.addEventListener('scroll', () => {
+        cancelAnimationFrame(scrollTick);
+        scrollTick = requestAnimationFrame(() => {
+          if (root.dataset.mode === 'page') {
+            const i = Math.round(track.scrollLeft / track.clientWidth);
+            if (i !== at) { unzoomAll(); setCurrent(i); }
+          } else {
+            const mid = track.clientHeight * 0.4;
+            let i = 0;
+            slides.forEach((s, j) => { if (s.getBoundingClientRect().top <= mid) i = j; });
+            if (i !== at) setCurrent(i);
+          }
+        });
+      }, { passive: true });
+
+      // Bars: show on interaction, hide after a moment while reading
+      function showUi(autoHide = true) {
+        root.dataset.ui = 'shown';
+        clearTimeout(hideTimer);
+        if (autoHide && at !== 0 && at !== last) hideTimer = window.setTimeout(() => (root.dataset.ui = 'hidden'), 2600);
+      }
+      function toggleUi() {
+        if (root.dataset.ui === 'shown') { clearTimeout(hideTimer); root.dataset.ui = 'hidden'; } else showUi();
+      }
+
+      // Zoom (page mode): double-tap / double-click a page to fit its width
+      function unzoomAll() { slides.forEach((s) => s.classList.remove('zoomed')); root.classList.remove('is-zoomed'); }
+      slides.forEach((s) => {
+        const img = s.querySelector('.page img');
+        if (!img) return;
+        let lastTap = 0;
+        img.addEventListener('click', (e) => {
+          if (root.dataset.mode !== 'page') return;
+          const now = Date.now();
+          if (now - lastTap < 320) {
+            const zoom = !s.classList.contains('zoomed');
+            unzoomAll();
+            if (zoom) { s.classList.add('zoomed'); root.classList.add('is-zoomed'); s.scrollTop = 0; }
+            lastTap = 0;
+          } else {
+            lastTap = now;
+            window.setTimeout(() => { if (lastTap === now) toggleUi(); }, 330);
+          }
+          e.stopPropagation();
+        });
+      });
+
+      // Controls
+      document.querySelector('.zone-prev')!.addEventListener('click', () => go(at - 1));
+      document.querySelector('.zone-next')!.addEventListener('click', () => go(at + 1));
+      document.querySelector('.nav-prev')!.addEventListener('click', () => { go(at - 1); showUi(); });
+      document.querySelector('.nav-next')!.addEventListener('click', () => { go(at + 1); showUi(); });
+      document.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.go))));
+      scrub.addEventListener('input', () => { go(Number(scrub.value), false); showUi(); });
+      track.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a, button')) return; if (root.dataset.mode === 'scroll') toggleUi(); });
+
+      function setMode(mode: 'page' | 'scroll') {
+        const keep = at;
+        root.dataset.mode = mode;
+        modeBtn.setAttribute('aria-label', mode === 'page' ? 'Switch to scroll mode' : 'Switch to page mode');
+        store.set('mode', mode);
+        unzoomAll();
+        requestAnimationFrame(() => go(keep, false));
+        showUi();
+      }
+      modeBtn.addEventListener('click', () => setMode(root.dataset.mode === 'page' ? 'scroll' : 'page'));
+
+      function setNotes(on: boolean) {
+        root.dataset.notes = on ? 'on' : 'off';
+        notesBtn.setAttribute('aria-pressed', String(on));
+        notesBtn.setAttribute('aria-label', on ? 'Hide captions' : 'Show captions');
+        store.set('notes', on ? 'on' : 'off');
+      }
+      notesBtn.addEventListener('click', () => setNotes(root.dataset.notes !== 'on'));
+
+      const fsBtn = document.querySelector<HTMLButtonElement>('.toggle-fs')!;
+      if (!document.documentElement.requestFullscreen) fsBtn.hidden = true;
+      const toggleFs = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}));
+      fsBtn.addEventListener('click', toggleFs);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target instanceof HTMLInputElement && e.key !== 'Escape') return;
+        const page = root.dataset.mode === 'page';
+        switch (e.key) {
+          case 'ArrowRight': case 'PageDown': if (page || e.key === 'PageDown') { e.preventDefault(); go(at + 1); } break;
+          case 'ArrowLeft': case 'PageUp': if (page || e.key === 'PageUp') { e.preventDefault(); go(at - 1); } break;
+          case ' ': if (page) { e.preventDefault(); go(at + (e.shiftKey ? -1 : 1)); } break;
+          case 'Home': e.preventDefault(); go(0); break;
+          case 'End': e.preventDefault(); go(last); break;
+          case 'm': case 'M': setMode(page ? 'scroll' : 'page'); break;
+          case 'n': case 'N': setNotes(root.dataset.notes !== 'on'); break;
+          case 'f': case 'F': toggleFs(); break;
+          case 'Escape': if (root.classList.contains('is-zoomed')) unzoomAll(); break;
+        }
+      });
+      window.addEventListener('resize', () => { if (root.dataset.mode === 'page') track.scrollTo({ left: at * track.clientWidth }); });
+      root.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && (e.clientY < 90 || e.clientY > innerHeight - 90)) showUi(); });
+
+      // Start: saved preferences, then the page in the URL (#p3)
+      const savedMode = store.get('mode');
+      if (savedMode === 'scroll' || savedMode === 'page') root.dataset.mode = savedMode;
+      setNotes(store.get('notes') !== 'off');
+      const fromHash = Number(location.hash.match(/^#p(\d+)$/)?.[1] ?? 0);
+      requestAnimationFrame(() => { go(fromHash, false); showUi(fromHash > 0); });
+      track.focus({ preventScroll: true });
+    </script>
+  </body>
+</html>
