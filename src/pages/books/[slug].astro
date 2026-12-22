@@ -344,17 +344,33 @@ const nerdReview = (() => {
                   <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-rose-300">{variants.issue}</p>
                   <h2 class="reader-title mt-2 text-4xl text-white">Variant covers</h2>
                 </div>
-                <a href={`/books/variants/#${book.id}`} class="text-sm font-semibold text-yellow-300 underline decoration-yellow-300/40 underline-offset-4 hover:decoration-yellow-300">
-                  See all {variants.covers.length} in the gallery →
-                </a>
+                <p class="font-mono text-xs text-slate-400">{variants.covers.length} covers · tap to enlarge</p>
               </div>
               <div class="mt-6 flex gap-4 overflow-x-auto pb-4 pt-2 [scrollbar-width:thin]">
                 {variants.covers.map((c, i) => (
-                  <a href={`/books/variants/#${book.id}`} class="variant-thumb shrink-0" aria-label={i === 0 ? 'Main cover' : `Variant ${i}`}>
+                  <button type="button" class="variant-thumb shrink-0" data-src={c.src} data-label={c.main ? 'Main cover' : `Variant ${i}`} aria-label={`${c.main ? 'Main cover' : `Variant ${i}`}. Open large.`}>
                     <img src={c.src} alt="" loading="lazy" width={c.w} height={c.h} class="h-56 w-auto border-[3px] border-white bg-white shadow-[5px_5px_0_0_rgb(225_29_72/0.7)] sm:h-64" />
-                  </a>
+                  </button>
                 ))}
               </div>
+              <p class="mt-3 max-w-3xl text-xs leading-relaxed text-slate-500">
+                {variants.credit} Promotional covers shown for commentary; all artwork remains the property of its creators and publishers.{" "}
+                <a href={variants.source} target="_blank" rel="noopener noreferrer" class="underline decoration-slate-600 underline-offset-2 hover:text-yellow-300">Source</a>.
+              </p>
+              <dialog class="cover-viewer m-0 h-[100svh] max-h-none w-screen max-w-none bg-black/95 p-0 text-white backdrop:bg-black/80" aria-label={`${variants.issue} cover viewer`}>
+                <div class="flex h-full flex-col items-center justify-center gap-4 px-3 pb-5 pt-16">
+                  <div class="viewer-stage relative flex min-h-0 w-full flex-1 items-center justify-center">
+                    <img class="viewer-img block h-auto max-h-full w-auto max-w-full border-4 border-white object-contain shadow-[10px_10px_0_#e11d48]" alt="" />
+                    <button type="button" class="vbtn viewer-prev absolute left-1 top-1/2 -translate-y-1/2 sm:left-6" aria-label="Previous cover">‹</button>
+                    <button type="button" class="vbtn viewer-next absolute right-1 top-1/2 -translate-y-1/2 sm:right-6" aria-label="Next cover">›</button>
+                  </div>
+                  <div class="shrink-0 text-center" aria-live="polite">
+                    <p class="font-semibold">{variants.issue}</p>
+                    <p class="mt-1 font-mono text-xs text-slate-400"><span class="viewer-label"></span> · <span class="viewer-count"></span></p>
+                  </div>
+                  <button type="button" class="viewer-close absolute right-3 top-3 rounded-full bg-white/10 px-3 py-1.5 text-sm ring-1 ring-white/30 hover:bg-white/20">Close ✕</button>
+                </div>
+              </dialog>
             </div>
           )}
 
@@ -382,7 +398,7 @@ const nerdReview = (() => {
                 ))}
               </div>
               <p class="mt-6 max-w-2xl text-xs leading-relaxed text-slate-500">
-                Low-resolution excerpts shown for commentary. All artwork remains the property of its creators and publishers.
+                Low-resolution excerpts shown for commentary. All artwork remains the property of its creators and publishers.{" "}
               </p>
             </div>
           )}
@@ -401,6 +417,8 @@ const nerdReview = (() => {
     .reader-cta:hover, .reader-card:hover .reader-cta { transform: rotate(0) translate(-2px, -2px); box-shadow: 8px 8px 0 #e11d48; }
     .variant-thumb { transition: transform 0.2s; }
     .variant-thumb:hover { transform: translateY(-4px) rotate(-1deg); }
+    .vbtn { border-radius: 9999px; background: rgb(0 0 0 / 0.6); padding: 0.35rem 0.9rem; font-size: 1.6rem; line-height: 1; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3); }
+    .vbtn:hover { background: rgb(0 0 0 / 0.85); }
     .fan-page { transform: translate(-50%, -50%) translateX(calc(var(--i) * 34%)) rotate(calc(var(--i) * 7deg)); transition: transform 0.4s cubic-bezier(.2,.8,.2,1); }
     .reader-card:hover .fan-page { transform: translate(-50%, -50%) translateX(calc(var(--i) * 44%)) rotate(calc(var(--i) * 10deg)) translateY(calc(var(--i) * var(--i) * 4%)); }
     @media (prefers-reduced-motion: reduce) { .fan-page, .reader-cta { transition: none; } }
@@ -431,6 +449,45 @@ const nerdReview = (() => {
         if (label) label.textContent = show ? 'Hide spoilers' : 'Reveal spoilers';
       });
     });
+
+    // Variant covers: full-screen viewer
+    const viewer = document.querySelector<HTMLDialogElement>('.cover-viewer');
+    const covers = [...document.querySelectorAll<HTMLButtonElement>('.variant-thumb')];
+    if (viewer && covers.length) {
+      const img = viewer.querySelector<HTMLImageElement>('.viewer-img')!;
+      const label = viewer.querySelector('.viewer-label')!;
+      const count = viewer.querySelector('.viewer-count')!;
+      let at = 0;
+      const show = (i: number) => {
+        at = (i + covers.length) % covers.length;
+        const { src, label: text } = covers[at].dataset;
+        img.src = src!;
+        img.alt = text!;
+        label.textContent = text!;
+        count.textContent = `${at + 1} / ${covers.length}`;
+        new Image().src = covers[(at + 1) % covers.length].dataset.src!;
+      };
+      covers.forEach((b, i) => b.addEventListener('click', () => { show(i); viewer.showModal(); }));
+      viewer.querySelector('.viewer-prev')!.addEventListener('click', () => show(at - 1));
+      viewer.querySelector('.viewer-next')!.addEventListener('click', () => show(at + 1));
+      viewer.querySelector('.viewer-close')!.addEventListener('click', () => viewer.close());
+      viewer.addEventListener('click', (e) => {
+        const t = e.target as HTMLElement;
+        if (t === viewer || t.classList.contains('viewer-stage')) viewer.close();
+      });
+      viewer.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') show(at - 1);
+        if (e.key === 'ArrowRight') show(at + 1);
+      });
+      let x0: number | null = null;
+      viewer.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+      viewer.addEventListener('touchend', (e) => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
+        x0 = null;
+      });
+    }
   </script>
 </MainLayout>
 

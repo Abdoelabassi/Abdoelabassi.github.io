@@ -813,6 +813,87 @@ export const comicExtras: Record<string, ComicExtras> = {
       { src: "/panels/days-of-future-past-p3.webp", caption: "After Jean: Magneto, Alpha Flight, and an X-Men that has to go on.", credit: "Chris Claremont & John Byrne · © Marvel", source: "https://getcomics.org/marvel/x-men-days-of-future-past-tpb-2014/", kind: "page" },
     ],
   },
+  "king-in-black": {
+    moments: [
+      { title: "The Sentry falls", where: "#1", text: "The Avengers send in the Sentry as their big gun. Knull tears him in half and absorbs the Void." },
+      { title: "Lights out", where: "#1", text: "Symbiote dragons wrap the Earth in a sphere and cut off the sun. Knull rips the Venom symbiote off Eddie and drops him from the sky." },
+      { title: "Dylan fights back", where: "Main series", text: "Eddie's son can free people from the symbiotes. That makes him both the best hope and Knull's real target." },
+      { title: "A new King in Black", where: "#5", text: "Chosen by the Enigma Force, Eddie returns as Captain Universe, destroys Knull in the sun and inherits the symbiote hive." },
+    ],
+    panels: [
+      { src: "/panels/king-in-black-p1.webp", caption: "“He's here.” Eddie Brock warns Captain America that Knull has arrived.", credit: "Donny Cates & Ryan Stegman · © Marvel", source: "https://www.marvel.com/articles/comics/knull-sets-his-sights-on-earth-in-king-in-black-1", kind: "page", w: 1000, h: 1518 },
+      { src: "/panels/king-in-black-p2.webp", caption: "Venom swings over the city while the phones light up.", credit: "Donny Cates & Ryan Stegman · © Marvel", source: "https://www.marvel.com/articles/comics/knull-sets-his-sights-on-earth-in-king-in-black-1", kind: "page", w: 1800, h: 1393 },
+      { src: "/panels/king-in-black-p3.webp", caption: "Eddie watches Dylan sleep, wishing he could keep him out of this.", credit: "Donny Cates & Ryan Stegman · © Marvel", source: "https://www.marvel.com/articles/comics/knull-sets-his-sights-on-earth-in-king-in-black-1", kind: "page", w: 1000, h: 1518 },
+      { src: "/panels/king-in-black-p4.webp", caption: "Avengers Mountain: a leftover Kree and Skrull armada becomes a minefield.", credit: "Donny Cates & Ryan Stegman · © Marvel", source: "https://www.marvel.com/articles/comics/knull-sets-his-sights-on-earth-in-king-in-black-1", kind: "page", w: 1000, h: 1518 },
+      { src: "/panels/king-in-black-p5.webp", caption: "The minefield goes off among the symbiote dragons.", credit: "Donny Cates & Ryan Stegman · © Marvel", source: "https://www.marvel.com/articles/comics/knull-sets-his-sights-on-earth-in-king-in-black-1", kind: "page", w: 1800, h: 1390 },
+    ],
+  },
+  "the-sandman": {
+    moments: [
+      { title: "Sleep of the Just", where: "#1", text: "An occult order tries to capture Death and gets her brother Dream instead. He waits decades in a glass prison for one mistake." },
+      { title: "24 Hours", where: "#6", text: "John Dee, holding Dream's ruby, spends a day in a diner slowly destroying everyone inside." },
+      { title: "The Sound of Her Wings", where: "#8", text: "Dream spends a day with his sister Death as she does her work, and she turns out to be the kindest of the Endless." },
+      { title: "Season of Mists", where: "#21–28", text: "Lucifer closes Hell and gives Dream the key. Gods, demons and faeries all come asking for it." },
+      { title: "The Kindly Ones", where: "#57–69", text: "Lyta Hall sends the Furies after Dream. He takes his sister's hand, and Daniel becomes the new Dream." },
+    ],
+    panels: [
+      { src: "/panels/the-sandman-p1.webp", caption: "Wych Cross, June 1916: Dr. Hathaway arrives at Roderick Burgess's house.", credit: "Neil Gaiman, Sam Kieth, Mike Dringenberg · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/the-sandman-1/211cf121-ef88-4aa4-b2e4-97aec2d9edf4", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/the-sandman-p2.webp", caption: "Hathaway hands over the Magdalene Grimoire: “No one need ever die again.”", credit: "Neil Gaiman, Sam Kieth, Mike Dringenberg · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/the-sandman-1/211cf121-ef88-4aa4-b2e4-97aec2d9edf4", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/the-sandman-p3.webp", caption: "Dreamers around the world, four days later, and Burgess dreaming of Death.", credit: "Neil Gaiman, Sam Kieth, Mike Dringenberg · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/the-sandman-1/211cf121-ef88-4aa4-b2e4-97aec2d9edf4", kind: "page", w: 1000, h: 1538 },
+    ],
+  },
+  "batman-dark-victory": {
+    moments: [
+      { title: "Holiday goes free", where: "Early issues", text: "Alberto Falcone is released to house arrest, and Clancy O'Hara is found hanged from a bridge with a hangman puzzle pinned to him." },
+      { title: "Two-Face saves Gordon", where: "Middle issues", text: "Gordon is nearly hanged on the roof of his own precinct. Harvey Dent rescues him and insists he is not the killer." },
+      { title: "An orphan at the manor", where: "Middle issues", text: "Dick Grayson's parents are killed in a mob sabotage, and Bruce sees himself in the boy." },
+      { title: "Hangman unmasked", where: "Finale", text: "The killer is Sofia Falcone, who faked needing a wheelchair and targeted the people who helped Dent's career." },
+      { title: "The oath", where: "Finale", text: "Dick puts on a costume to help Batman, and takes his oath in the Batcave." },
+    ],
+    panels: [
+      { src: "/panels/batman-dark-victory-p1.webp", caption: "The credits page: Batman and Robin over Gotham.", credit: "Jeph Loeb & Tim Sale · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/batman-dark-victory-1999-1/93e9c27d-cc0b-4b58-ba44-30c47a9f8d87", kind: "page", w: 1000, h: 1541 },
+      { src: "/panels/batman-dark-victory-p2.webp", caption: "“I am alone.” Young Bruce Wayne in Crime Alley.", credit: "Jeph Loeb & Tim Sale · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/batman-dark-victory-1999-1/93e9c27d-cc0b-4b58-ba44-30c47a9f8d87", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/batman-dark-victory-p3.webp", caption: "The night the Waynes died, in Tim Sale's ink wash.", credit: "Jeph Loeb & Tim Sale · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/batman-dark-victory-1999-1/93e9c27d-cc0b-4b58-ba44-30c47a9f8d87", kind: "page", w: 1000, h: 1538 },
+    ],
+  },
+  "nightwing-chuck-dixon": {
+    moments: [
+      { title: "Welcome to Blüdhaven", where: "#1", text: "Twenty-one gangsters float into Gotham with broken necks. Batman sends Nightwing south to find out why, and he stays." },
+      { title: "Blockbuster's city", where: "Ongoing", text: "Roland Desmond runs Blüdhaven's underworld, and Nightwing and Oracle take his operation apart piece by piece." },
+      { title: "Soames becomes Torque", where: "Ongoing", text: "Blockbuster twists the crooked inspector Dudley Soames's head right around. Soames survives, and comes back as Torque." },
+      { title: "Nite-Wing", where: "Ongoing", text: "Tad Ryerstad wants to be a hero for all the wrong reasons, and beats an undercover FBI agent to death." },
+    ],
+    panels: [
+      { src: "/panels/nightwing-chuck-dixon-p1.webp", caption: "“Things just aren't working out for me today.” Nightwing, cuffed to a sunken car.", credit: "Chuck Dixon & Scott McDaniel · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/nightwing-1996-1/7a7f7996-7146-495d-8ca1-13e005f13d34", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/nightwing-chuck-dixon-p2.webp", caption: "Four minutes of air, and a lock to pick.", credit: "Chuck Dixon & Scott McDaniel · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/nightwing-1996-1/7a7f7996-7146-495d-8ca1-13e005f13d34", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/nightwing-chuck-dixon-p3.webp", caption: "Twenty-one dead men, and one lead: Blüdhaven.", credit: "Chuck Dixon & Scott McDaniel · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/nightwing-1996-1/7a7f7996-7146-495d-8ca1-13e005f13d34", kind: "page", w: 1000, h: 1538 },
+    ],
+  },
+  "the-final-night": {
+    moments: [
+      { title: "Dusk's warning", where: "Prologue and #1", text: "New Tamaran is destroyed. The alien Dusk reaches Earth to say it is next, but nobody can understand her." },
+      { title: "The sun goes out", where: "#1", text: "Superman and other heroes make a second sun as a decoy. The Sun-Eater swallows it, then takes the real one." },
+      { title: "Hope in the cold", where: "Middle issues", text: "Dusk is ready to abandon Earth until a group of strangers offers her shelter." },
+      { title: "Parallax", where: "#4", text: "Hal Jordan sacrifices himself to absorb the Sun-Eater and reignite the sun." },
+    ],
+    panels: [
+      { src: "/panels/the-final-night-p1.webp", caption: "The cover of the original sneak-preview prologue.", credit: "Karl Kesel, Stuart Immonen & José Marzán Jr. · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/the-final-night-1996-1/2e8386d8-c18d-4557-9e01-910c9289435f", kind: "page", w: 1000, h: 1532 },
+      { src: "/panels/the-final-night-p2.webp", caption: "New Tamaran, already dark: Starfire meets the stranger called a spy.", credit: "Karl Kesel, Stuart Immonen & José Marzán Jr. · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/the-final-night-1996-1/2e8386d8-c18d-4557-9e01-910c9289435f", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/the-final-night-p3.webp", caption: "Queen Komand'r chooses to attack.", credit: "Karl Kesel, Stuart Immonen & José Marzán Jr. · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/the-final-night-1996-1/2e8386d8-c18d-4557-9e01-910c9289435f", kind: "page", w: 1000, h: 1538 },
+    ],
+  },
+  "new-x-men-grant-morrison": {
+    moments: [
+      { title: "E Is for Extinction", where: "#114–116", text: "Cassandra Nova sends Sentinels to wipe out Genosha. Emma Frost survives in a new diamond form." },
+      { title: "Imperial", where: "#118–126", text: "Nova's plan unfolds from inside Xavier's body, while the school fills with new students such as Beak and Angel." },
+      { title: "Riot at Xavier's", where: "#134–138", text: "Quentin Quire turns against Xavier's dream and leads a student uprising, fuelled by the drug Kick." },
+      { title: "Planet X", where: "#146–150", text: "Xorn takes off his mask in front of Xavier: he is Magneto." },
+      { title: "Here Comes Tomorrow", where: "#151–154", text: "A far future, a corrupted Beast, and the last X-Men trying to stop him." },
+    ],
+    panels: [
+      { src: "/panels/new-x-men-grant-morrison-1.webp", caption: "Here Comes Tomorrow, part 3 of 4: the Beast of the far future.", credit: "Marc Silvestri · © Marvel", source: "https://www.marvel.com/comics/issue/14933/new_x-men_2001_114", kind: "artwork" },
+    ],
+  },
 };
 
 export const getComicExtras = (id: string): ComicExtras | undefined => comicExtras[id];

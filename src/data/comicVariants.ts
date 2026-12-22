@@ -151,6 +151,20 @@ export const variantSets: VariantSet[] = [
       { src: "/variants/wonder-woman-historia-2.webp", w: 760, h: 982 },
     ],
   },
+  {
+    id: "king-in-black",
+    issue: "King in Black #1 (2020)",
+    credit: "Main cover by Ryan Stegman, JP Mayer & Frank Martin. Variants by Leinil Francis Yu & Sunny Gho, Superlog, Peach Momoko, Philip Tan & Sebastian Cheng and Ian Bederman.",
+    source: "https://www.marvel.com/articles/comics/knull-s-takeover-begins-in-king-in-black-1-variant-covers",
+    covers: [
+      { src: "/variants/king-in-black-1.webp", w: 760, h: 1169, main: true },
+      { src: "/variants/king-in-black-2.webp", w: 760, h: 1154 },
+      { src: "/variants/king-in-black-3.webp", w: 760, h: 1154 },
+      { src: "/variants/king-in-black-4.webp", w: 760, h: 1154 },
+      { src: "/variants/king-in-black-5.webp", w: 760, h: 1154 },
+      { src: "/variants/king-in-black-6.webp", w: 760, h: 1154 },
+    ],
+  },
 ];
 
 export const getVariants = (id: string) => variantSets.find((v) => v.id === id);
