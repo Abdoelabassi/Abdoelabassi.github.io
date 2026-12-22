@@ -4,6 +4,7 @@ import { Icon } from 'astro-icon/components';
 import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import { getComicExtras } from '../../data/comicMoments';
+import { getVariants } from '../../data/comicVariants';
 
 export async function getStaticPaths() {
   const books = await getCollection('books');
@@ -31,6 +32,7 @@ const categoryInfo = categories[book.data.category];
 const extras = book.data.category === 'comics' ? getComicExtras(book.id) : undefined;
 const pages = (extras?.panels ?? []).filter((p) => p.kind === 'page');
 const smallPanels = (extras?.panels ?? []).filter((p) => p.kind !== 'page');
+const variants = book.data.category === 'comics' ? getVariants(book.id) : undefined;
 const coverUrl =
   book.data.cover ||
   `https://via.placeholder.com/600x900/4B5563/FFFFFF?text=${encodeURIComponent(
@@ -311,7 +313,7 @@ const nerdReview = (() => {
               aria-label={`Read the preview of ${book.data.title}, ${pages.length} pages`}
             >
               <div class="fan relative mx-auto h-[340px] w-full max-w-[460px] sm:h-[440px]" aria-hidden="true">
-                {pages.slice(0, 3).map((p, i, arr) => (
+                {[...pages.filter((p) => (p.h ?? 1536) >= (p.w ?? 1000)), ...pages.filter((p) => (p.h ?? 1536) < (p.w ?? 1000))].slice(0, 3).map((p, i, arr) => (
                   <img
                     src={p.src}
                     alt=""
@@ -333,6 +335,27 @@ const nerdReview = (() => {
                 <p class="mt-6 text-xs text-slate-500">Sample pages, shown for commentary. All artwork remains the property of its creators and publishers.</p>
               </div>
             </a>
+          )}
+
+          {variants && (
+            <div class="mt-14">
+              <div class="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-rose-300">{variants.issue}</p>
+                  <h2 class="reader-title mt-2 text-4xl text-white">Variant covers</h2>
+                </div>
+                <a href={`/books/variants/#${book.id}`} class="text-sm font-semibold text-yellow-300 underline decoration-yellow-300/40 underline-offset-4 hover:decoration-yellow-300">
+                  See all {variants.covers.length} in the gallery →
+                </a>
+              </div>
+              <div class="mt-6 flex gap-4 overflow-x-auto pb-4 pt-2 [scrollbar-width:thin]">
+                {variants.covers.map((c, i) => (
+                  <a href={`/books/variants/#${book.id}`} class="variant-thumb shrink-0" aria-label={i === 0 ? 'Main cover' : `Variant ${i}`}>
+                    <img src={c.src} alt="" loading="lazy" width={c.w} height={c.h} class="h-56 w-auto border-[3px] border-white bg-white shadow-[5px_5px_0_0_rgb(225_29_72/0.7)] sm:h-64" />
+                  </a>
+                ))}
+              </div>
+            </div>
           )}
 
           {smallPanels.length > 0 && (
@@ -376,6 +399,8 @@ const nerdReview = (() => {
       box-shadow: 6px 6px 0 #e11d48; transform: rotate(-1.5deg); transition: transform 0.15s, box-shadow 0.15s;
     }
     .reader-cta:hover, .reader-card:hover .reader-cta { transform: rotate(0) translate(-2px, -2px); box-shadow: 8px 8px 0 #e11d48; }
+    .variant-thumb { transition: transform 0.2s; }
+    .variant-thumb:hover { transform: translateY(-4px) rotate(-1deg); }
     .fan-page { transform: translate(-50%, -50%) translateX(calc(var(--i) * 34%)) rotate(calc(var(--i) * 7deg)); transition: transform 0.4s cubic-bezier(.2,.8,.2,1); }
     .reader-card:hover .fan-page { transform: translate(-50%, -50%) translateX(calc(var(--i) * 44%)) rotate(calc(var(--i) * 10deg)) translateY(calc(var(--i) * var(--i) * 4%)); }
     @media (prefers-reduced-motion: reduce) { .fan-page, .reader-cta { transition: none; } }

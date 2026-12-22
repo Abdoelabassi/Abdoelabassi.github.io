@@ -101,7 +101,7 @@ const title = `Read the preview: ${book.data.title}`;
       {pages.map((p, i) => (
         <section class="slide slide-page" data-i={i + 1} aria-label={`Page ${i + 1} of ${pages.length}`}>
           <figure class="page">
-            <img src={p.src} alt={p.caption} width="1000" height="1536" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+            <img src={p.src} alt={p.caption} width={p.w ?? 1000} height={p.h ?? 1536} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
             <figcaption class="narration"><span class="narration-n">{i + 1}</span>{p.caption}</figcaption>
           </figure>
         </section>

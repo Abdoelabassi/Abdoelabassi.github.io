@@ -4,6 +4,7 @@ import { Icon } from 'astro-icon/components';
 import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import { comicExtras } from '../data/comicMoments';
+import { variantSets } from '../data/comicVariants';
 
 // Get all books from the collection
 let allBooks: CollectionEntry<'books'>[] = [];
@@ -125,6 +126,26 @@ const categoryCounts = {
         ))}
       </div>
     </div>
+
+    <!-- Variant covers gallery -->
+    <a href="/books/variants/" class="variants-banner group relative mb-10 flex items-center gap-6 overflow-hidden rounded-3xl border-2 border-black bg-[#0b0a10] p-6 text-white shadow-[8px_8px_0_#e11d48] transition-transform hover:-translate-y-1 sm:p-8">
+      <div class="relative z-10 max-w-md">
+        <p class="font-mono text-[11px] uppercase tracking-[0.3em] text-yellow-300">New · Comics</p>
+        <p class="variants-banner-title mt-2 text-4xl leading-none sm:text-5xl">Variant covers</p>
+        <p class="mt-3 text-sm text-slate-300">{variantSets.reduce((n, s) => n + s.covers.length, 0)} covers from {variantSets.length} first issues, main covers and variants side by side.</p>
+        <span class="mt-4 inline-block text-sm font-semibold text-yellow-300">Open the gallery →</span>
+      </div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 sm:block" aria-hidden="true">
+        {variantSets.slice(0, 6).map((s, i) => (
+          <img src={s.covers[Math.min(1, s.covers.length - 1)].src} alt="" loading="lazy" class="variants-banner-img absolute top-1/2 w-28 border-[3px] border-white lg:w-36" style={`--i:${i}`} />
+        ))}
+      </div>
+    </a>
+    <style>
+      .variants-banner-title { font-family: 'Bangers', var(--font-display); letter-spacing: 0.04em; text-shadow: 3px 3px 0 #e11d48; }
+      .variants-banner-img { right: calc(4% + var(--i) * 13%); transform: translateY(-50%) rotate(calc((var(--i) - 2.5) * 5deg)); transition: transform 0.3s; }
+      .variants-banner:hover .variants-banner-img { transform: translateY(-54%) rotate(calc((var(--i) - 2.5) * 7deg)); }
+    </style>
 
     <!-- Category Filter -->
     <div class="sticky top-16 z-30 -mx-4 mb-8 px-4 py-3 backdrop-blur-xl bg-[color-mix(in_srgb,var(--page-bg)_75%,transparent)]">

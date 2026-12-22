@@ -14,6 +14,8 @@ export type Panel = {
   credit: string; // creators + publisher
   source: string; // where the image was obtained
   kind?: "panel" | "artwork" | "page"; // page: a full comic page, shown large
+  w?: number; // pixel size, for pages that are not 1000×1536 (spreads)
+  h?: number;
 };
 
 export type ComicExtras = {
@@ -79,17 +81,38 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "The Party Animals", where: "#1–6", text: "Gotham is overrun by Black Mask's masked gang, and a hulking Batman takes them on with an axe-bladed bat-symbol." },
       { title: "Old friends", where: "Opening arc", text: "Oswald, Waylon, Harvey, Selina and Eddie, Bruce's childhood friends, are recast as allies before they become anything else." },
     ],
+    panels: [
+      { src: "/panels/absolute-batman-p1.webp", caption: "Welcome to the Chiroptera habitat: young Bruce on a school trip to the Gotham Zoo.", credit: "Scott Snyder & Nick Dragotta · © DC Comics", source: "https://graphicpolicy.com/2024/10/05/preview-absolute-batman-1/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/absolute-batman-p2.webp", caption: "Title spread: \"The Zoo\", part one of five.", credit: "Scott Snyder & Nick Dragotta · © DC Comics", source: "https://graphicpolicy.com/2024/10/05/preview-absolute-batman-1/", kind: "page", w: 1800, h: 1384 },
+      { src: "/panels/absolute-batman-p3.webp", caption: "\"Hello again, Gotham.\" A rider comes back to a city he barely recognises.", credit: "Scott Snyder & Nick Dragotta · © DC Comics", source: "https://graphicpolicy.com/2024/10/05/preview-absolute-batman-1/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/absolute-batman-p4.webp", caption: "\"My name is Alfred Pennyworth. And I'm here to do some bad things.\"", credit: "Scott Snyder & Nick Dragotta · © DC Comics", source: "https://graphicpolicy.com/2024/10/05/preview-absolute-batman-1/", kind: "page", w: 999, h: 1536 },
+    ],
   },
   "absolute-martian-manhunter": {
     moments: [
       { title: "Something in John's head", where: "#1", text: "After an attack nearly kills him, FBI agent John Jones starts sharing his mind with an alien presence, the Martian." },
       { title: "Seeing in colour", where: "Opening arc", text: "Javier Rodríguez's psychedelic pages show people as shapes and colours of feeling, so the art itself becomes a way of reading minds." },
     ],
+    panels: [
+      { src: "/panels/absolute-martian-manhunter-p1.webp", caption: "\"Why do people do the things they do?\" An explosion, and a man caught in it.", credit: "Deniz Camp & Javier Rodríguez · © DC Comics", source: "https://graphicpolicy.com/2025/03/21/preview-absolute-martian-manhunter-1-of-6/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/absolute-martian-manhunter-p2.webp", caption: "Agent John Jones, bandaged and barely conscious, starts hearing voices.", credit: "Deniz Camp & Javier Rodríguez · © DC Comics", source: "https://graphicpolicy.com/2025/03/21/preview-absolute-martian-manhunter-1-of-6/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/absolute-martian-manhunter-p3.webp", caption: "The doctor calls him a very lucky man. Then where is all this smoke coming from?", credit: "Deniz Camp & Javier Rodríguez · © DC Comics", source: "https://graphicpolicy.com/2025/03/21/preview-absolute-martian-manhunter-1-of-6/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/absolute-martian-manhunter-p4.webp", caption: "Title spread, with the creative team.", credit: "Deniz Camp & Javier Rodríguez · © DC Comics", source: "https://graphicpolicy.com/2025/03/21/preview-absolute-martian-manhunter-1-of-6/", kind: "page", w: 1800, h: 1384 },
+    ],
   },
   "absolute-wonder-woman": {
     moments: [
       { title: "Raised in Hell", where: "#1", text: "In this world Diana didn't grow up on Themyscira. She grew up in the Underworld, raised by the witch Circe after the Amazons were cast out." },
       { title: "The Tetracide", where: "#1–3", text: "Diana arrives in Gateway City to fight a monster the military can't touch, armed with sorcery, a battle-scarred lasso and Hell's own arsenal." },
+    ],
+    panels: [
+      { src: "/panels/absolute-wonder-woman-p1.webp", caption: "Gateway City, as the travel brochure sells it.", credit: "Kelly Thompson & Hayden Sherman · © DC Comics", source: "https://graphicpolicy.com/2024/10/18/preview-absolute-wonder-woman-1/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/absolute-wonder-woman-p2.webp", caption: "Gateway City, California, now: an unknown object hangs over the coast.", credit: "Kelly Thompson & Hayden Sherman · © DC Comics", source: "https://graphicpolicy.com/2024/10/18/preview-absolute-wonder-woman-1/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/absolute-wonder-woman-p3.webp", caption: "Live on the news as winged creatures pour out of the object.", credit: "Kelly Thompson & Hayden Sherman · © DC Comics", source: "https://graphicpolicy.com/2024/10/18/preview-absolute-wonder-woman-1/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/absolute-wonder-woman-p4.webp", caption: "Diana arrives on a skeletal pegasus, sword first.", credit: "Kelly Thompson & Hayden Sherman · © DC Comics", source: "https://graphicpolicy.com/2024/10/18/preview-absolute-wonder-woman-1/", kind: "page", w: 1800, h: 1384 },
+      { src: "/panels/absolute-wonder-woman-p5.webp", caption: "\"Once upon a time there was a princess.\"", credit: "Kelly Thompson & Hayden Sherman · © DC Comics", source: "https://graphicpolicy.com/2024/10/18/preview-absolute-wonder-woman-1/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/absolute-wonder-woman-p6.webp", caption: "\"...when she was raised in hell.\"", credit: "Kelly Thompson & Hayden Sherman · © DC Comics", source: "https://graphicpolicy.com/2024/10/18/preview-absolute-wonder-woman-1/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/absolute-wonder-woman-p7.webp", caption: "Title spread: \"The Last Amazon\", part 1 of 5.", credit: "Kelly Thompson & Hayden Sherman · © DC Comics", source: "https://graphicpolicy.com/2024/10/18/preview-absolute-wonder-woman-1/", kind: "page", w: 1800, h: 1384 },
     ],
   },
   "all-star-superman": {
@@ -134,6 +157,13 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Learning the job", where: "Opening arc", text: "Dick Grayson's first year as Robin. He is fearless and funny, and he makes rookie mistakes that cost them both." },
       { title: "Is this right?", where: "Throughout", text: "Waid keeps returning to Bruce's doubts about whether a child should be anywhere near Gotham's streets, and Samnee's clean lines keep it light." },
     ],
+    panels: [
+      { src: "/panels/batman-and-robin-year-one-p1.webp", caption: "Wayne Manor: Alfred worries about letting young Dick Grayson fight alongside Batman.", credit: "Mark Waid & Chris Samnee · © DC Comics", source: "https://graphicpolicy.com/2024/10/17/preview-batman-and-robin-year-one-1-of-12-2/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/batman-and-robin-year-one-p2.webp", caption: "Bruce admits he has no experience as a parent, while Dick reads a criminology book.", credit: "Mark Waid & Chris Samnee · © DC Comics", source: "https://graphicpolicy.com/2024/10/17/preview-batman-and-robin-year-one-1-of-12-2/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/batman-and-robin-year-one-p3.webp", caption: "\"Three weeks ago, Dick had a loving mother and father. Now he's orphaned.\"", credit: "Mark Waid & Chris Samnee · © DC Comics", source: "https://graphicpolicy.com/2024/10/17/preview-batman-and-robin-year-one-1-of-12-2/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/batman-and-robin-year-one-p4.webp", caption: "Title spread: Chapter One.", credit: "Mark Waid & Chris Samnee · © DC Comics", source: "https://graphicpolicy.com/2024/10/17/preview-batman-and-robin-year-one-1-of-12-2/", kind: "page", w: 1800, h: 1384 },
+      { src: "/panels/batman-and-robin-year-one-p5.webp", caption: "The public debut of Batman and Robin: \"Let your true self be your disguise.\"", credit: "Mark Waid & Chris Samnee · © DC Comics", source: "https://graphicpolicy.com/2024/10/17/preview-batman-and-robin-year-one-1-of-12-2/", kind: "page", w: 999, h: 1536 },
+    ],
   },
   "batman-court-of-owls": {
     moments: [
@@ -152,6 +182,12 @@ export const comicExtras: Record<string, ComicExtras> = {
     moments: [
       { title: "Detective first", where: "Opening case", text: "Early-career Batman, told as a procedural: one grim, grisly case at a time, with clues the reader can follow." },
       { title: "Sherman's Gotham", where: "Throughout", text: "Hayden Sherman's jagged layouts make Gotham feel like a crime scene that is still being processed." },
+    ],
+    panels: [
+      { src: "/panels/batman-dark-patterns-p1.webp", caption: "Gotham's quiet tragedies: children playing chicken on the tracks at Central Station.", credit: "Dan Watters & Hayden Sherman · © DC Comics", source: "https://graphicpolicy.com/2024/12/06/preview-batman-dark-patterns-1-of-12/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/batman-dark-patterns-p2.webp", caption: "Wild dogs in the Bowery, and Batman pulling on his gloves.", credit: "Dan Watters & Hayden Sherman · © DC Comics", source: "https://graphicpolicy.com/2024/12/06/preview-batman-dark-patterns-1-of-12/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/batman-dark-patterns-p3.webp", caption: "A building burns in Cherry Hill: \"I cannot save people from themselves.\"", credit: "Dan Watters & Hayden Sherman · © DC Comics", source: "https://graphicpolicy.com/2024/12/06/preview-batman-dark-patterns-1-of-12/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/batman-dark-patterns-p4.webp", caption: "Title page: \"We Are the Wounded\", part 1.", credit: "Dan Watters & Hayden Sherman · © DC Comics", source: "https://graphicpolicy.com/2024/12/06/preview-batman-dark-patterns-1-of-12/", kind: "page", w: 999, h: 1536 },
     ],
   },
   "batman-grant-morrison": {
@@ -177,9 +213,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "The Last Halloween", where: "2024–2025", text: "Jeph Loeb's coda is drawn by an all-star line-up of artists in tribute to Tim Sale." },
     ],
     panels: [
-      { src: "/panels/batman-the-long-halloween-the-last-halloween-p1.webp", caption: "Bruce Wayne and Harvey Dent, before everything goes wrong. From The Long Halloween (1996), the story this sequel continues.", credit: "Jeph Loeb & Tim Sale · © DC Comics", source: "https://getcomics.org/dc/batman-the-long-halloween-1-13/", kind: "page" },
-      { src: "/panels/batman-the-long-halloween-the-last-halloween-p2.webp", caption: "Selina Kyle and Harvey Dent in the shadows. From The Long Halloween (1996).", credit: "Jeph Loeb & Tim Sale · © DC Comics", source: "https://getcomics.org/dc/batman-the-long-halloween-1-13/", kind: "page" },
-      { src: "/panels/batman-the-long-halloween-the-last-halloween-p3.webp", caption: "Selina Kyle meets Bruce at Harvey's party. From The Long Halloween (1996).", credit: "Jeph Loeb & Tim Sale · © DC Comics", source: "https://getcomics.org/dc/batman-the-long-halloween-1-13/", kind: "page" },
+      { src: "/panels/batman-the-long-halloween-the-last-halloween-p1.webp", caption: "Title page: \"Law\".", credit: "Jeph Loeb & Eduardo Risso · © DC Comics", source: "https://graphicpolicy.com/2024/09/20/preview-batman-the-long-halloween-the-last-halloween-1-of-10/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/batman-the-long-halloween-the-last-halloween-p2.webp", caption: "Halloween in Gotham, a flipped coin, and the Falcone family.", credit: "Jeph Loeb & Eduardo Risso · © DC Comics", source: "https://graphicpolicy.com/2024/09/20/preview-batman-the-long-halloween-the-last-halloween-1-of-10/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/batman-the-long-halloween-the-last-halloween-p3.webp", caption: "Two-Face, alone with a glass of wine.", credit: "Jeph Loeb & Eduardo Risso · © DC Comics", source: "https://graphicpolicy.com/2024/09/20/preview-batman-the-long-halloween-the-last-halloween-1-of-10/", kind: "page", w: 1800, h: 1384 },
+      { src: "/panels/batman-the-long-halloween-the-last-halloween-p4.webp", caption: "Jim Gordon takes the kids trick-or-treating.", credit: "Jeph Loeb & Eduardo Risso · © DC Comics", source: "https://graphicpolicy.com/2024/09/20/preview-batman-the-long-halloween-the-last-halloween-1-of-10/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/batman-the-long-halloween-the-last-halloween-p5.webp", caption: "\"James, where are you?\" Gordon's son goes missing on Halloween night.", credit: "Jeph Loeb & Eduardo Risso · © DC Comics", source: "https://graphicpolicy.com/2024/09/20/preview-batman-the-long-halloween-the-last-halloween-1-of-10/", kind: "page", w: 999, h: 1536 },
     ],
   },
   "batman-three-jokers": {
@@ -187,6 +225,12 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Three crime scenes", where: "Book One", text: "Three Joker killings at the same moment confirm Batman's oldest suspicion: there is more than one Joker." },
       { title: "The Criminal, the Clown, the Comedian", where: "Book Two", text: "Batman, Batgirl and Red Hood face the versions of the Joker that hurt each of them." },
       { title: "Joe Chill", where: "Book Three", text: "The Jokers try to turn the man who killed Bruce's parents into a new Joker." },
+    ],
+    panels: [
+      { src: "/panels/batman-three-jokers-p1.webp", caption: "Rain over the Wayne family grave.", credit: "Geoff Johns & Jason Fabok · © DC Comics", source: "https://graphicpolicy.com/2020/08/22/preview-batman-three-jokers-1/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/batman-three-jokers-p2.webp", caption: "\"Time heals all wounds... if they don't kill you first.\" The Batcave and its trophies.", credit: "Geoff Johns & Jason Fabok · © DC Comics", source: "https://graphicpolicy.com/2020/08/22/preview-batman-three-jokers-1/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/batman-three-jokers-p3.webp", caption: "The suit comes off: tools, scissors and a lot of blood.", credit: "Geoff Johns & Jason Fabok · © DC Comics", source: "https://graphicpolicy.com/2020/08/22/preview-batman-three-jokers-1/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/batman-three-jokers-p4.webp", caption: "Alfred stitches up Batman's scarred back. \"What was it this time?\" \"An umbrella.\"", credit: "Geoff Johns & Jason Fabok · © DC Comics", source: "https://graphicpolicy.com/2020/08/22/preview-batman-three-jokers-1/", kind: "page", w: 999, h: 1536 },
     ],
   },
   "batman-white-knight": {
@@ -291,8 +335,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "The fall", where: "Fall of the House of X", text: "Orchis brings Krakoa down, and the dream ends the way Moira feared it would." },
     ],
     panels: [
-      { src: "/panels/fall-of-the-house-of-x-rise-of-the-powers-of-x-omnibus-p1.webp", caption: "From House of X #1 (2019), where the Krakoan era this omnibus closes began: young mutants arrive on Krakoa.", credit: "Jonathan Hickman & Pepe Larraz · © Marvel Comics", source: "https://getcomics.org/marvel/house-of-x-powers-of-x-tpb-2019/", kind: "page" },
-      { src: "/panels/fall-of-the-house-of-x-rise-of-the-powers-of-x-omnibus-p2.webp", caption: "From House of X #1 (2019): Professor X, in his new helmet, welcomes Jean Grey.", credit: "Jonathan Hickman & Pepe Larraz · © Marvel Comics", source: "https://getcomics.org/marvel/house-of-x-powers-of-x-tpb-2019/", kind: "page" },
+      { src: "/panels/fall-of-the-house-of-x-rise-of-the-powers-of-x-omnibus-p1.webp", caption: "Then: the \"Fastball Special\", the mutants' oldest weapon.", credit: "Gerry Duggan & Lucas Werneck · © Marvel Comics", source: "https://graphicpolicy.com/2023/12/31/preview-fall-of-the-house-of-x-1/", kind: "page", w: 1000, h: 1519 },
+      { src: "/panels/fall-of-the-house-of-x-rise-of-the-powers-of-x-omnibus-p2.webp", caption: "Now: Colossus and Logan in the sewers under the Paris courthouse.", credit: "Gerry Duggan & Lucas Werneck · © Marvel Comics", source: "https://graphicpolicy.com/2023/12/31/preview-fall-of-the-house-of-x-1/", kind: "page", w: 1000, h: 1519 },
+      { src: "/panels/fall-of-the-house-of-x-rise-of-the-powers-of-x-omnibus-p3.webp", caption: "Wolverine, claws out: \"Awful!\"", credit: "Gerry Duggan & Lucas Werneck · © Marvel Comics", source: "https://graphicpolicy.com/2023/12/31/preview-fall-of-the-house-of-x-1/", kind: "page", w: 1000, h: 1519 },
+      { src: "/panels/fall-of-the-house-of-x-rise-of-the-powers-of-x-omnibus-p4.webp", caption: "\"Let's go liberate Cyclops.\"", credit: "Gerry Duggan & Lucas Werneck · © Marvel Comics", source: "https://graphicpolicy.com/2023/12/31/preview-fall-of-the-house-of-x-1/", kind: "page", w: 1000, h: 1519 },
+      { src: "/panels/fall-of-the-house-of-x-rise-of-the-powers-of-x-omnibus-p5.webp", caption: "Cyclops in an interrogation room with Dr. Alia Gregor.", credit: "Gerry Duggan & Lucas Werneck · © Marvel Comics", source: "https://graphicpolicy.com/2023/12/31/preview-fall-of-the-house-of-x-1/", kind: "page", w: 1000, h: 1519 },
     ],
   },
   "final-crisis": {
@@ -518,6 +565,13 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Uncle Ben lives", where: "Opening arc", text: "Ben Parker is alive and still a moral compass, working alongside J. Jonah Jameson." },
       { title: "Spider-Man and the Goblin", where: "Opening arc", text: "Harry Osborn wears the Green Goblin armor as Peter's partner, not his enemy." },
     ],
+    panels: [
+      { src: "/panels/ultimate-spider-man-hickman-p1.webp", caption: "January: \"Peter Parker, you are not getting any younger.\"", credit: "Jonathan Hickman & Marco Checchetto · © Marvel Comics", source: "https://bleedingcool.com/comics/ultimate-spider-man-1-preview-hickman-spins-a-new-web/", kind: "page", w: 756, h: 1148 },
+      { src: "/panels/ultimate-spider-man-hickman-p2.webp", caption: "Getting dressed, a wedding ring, out of the bedroom.", credit: "Jonathan Hickman & Marco Checchetto · © Marvel Comics", source: "https://bleedingcool.com/comics/ultimate-spider-man-1-preview-hickman-spins-a-new-web/", kind: "page", w: 756, h: 1148 },
+      { src: "/panels/ultimate-spider-man-hickman-p3.webp", caption: "Breakfast with the kids, Richard and May.", credit: "Jonathan Hickman & Marco Checchetto · © Marvel Comics", source: "https://bleedingcool.com/comics/ultimate-spider-man-1-preview-hickman-spins-a-new-web/", kind: "page", w: 756, h: 1148 },
+      { src: "/panels/ultimate-spider-man-hickman-p4.webp", caption: "Mary Jane: \"Morning, Tiger.\"", credit: "Jonathan Hickman & Marco Checchetto · © Marvel Comics", source: "https://bleedingcool.com/comics/ultimate-spider-man-1-preview-hickman-spins-a-new-web/", kind: "page", w: 756, h: 1148 },
+      { src: "/panels/ultimate-spider-man-hickman-p5.webp", caption: "\"Today is... well, you know.\" Peter heads to the office.", credit: "Jonathan Hickman & Marco Checchetto · © Marvel Comics", source: "https://bleedingcool.com/comics/ultimate-spider-man-1-preview-hickman-spins-a-new-web/", kind: "page", w: 756, h: 1148 },
+    ],
   },
   "vagabond": {
     moments: [
@@ -547,6 +601,14 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "The goddesses gather", where: "Book One", text: "The goddesses of Olympus secretly make the Amazons, out of anger at what men have done to women." },
       { title: "Hippolyta's crown", where: "Book Two", text: "A queen rises, and the price of keeping the Amazons hidden grows." },
       { title: "War with Heracles", where: "Book Three", text: "Betrayal, chains and a new home. The founding wound that made Themyscira." },
+    ],
+    panels: [
+      { src: "/panels/wonder-woman-historia-p1.webp", caption: "Title page.", credit: "Kelly Sue DeConnick & Phil Jimenez · © DC Comics", source: "https://bleedingcool.com/comics/wonder-woman-historia-the-amazons-1-preview-big-promises/", kind: "page", w: 1000, h: 1280 },
+      { src: "/panels/wonder-woman-historia-p2.webp", caption: "The goddesses: Hestia, Artemis, Demeter, Hecate, Aphrodite and Athena.", credit: "Kelly Sue DeConnick & Phil Jimenez · © DC Comics", source: "https://bleedingcool.com/comics/wonder-woman-historia-the-amazons-1-preview-big-promises/", kind: "page", w: 1800, h: 1151 },
+      { src: "/panels/wonder-woman-historia-p3.webp", caption: "Hera, with her peacock.", credit: "Kelly Sue DeConnick & Phil Jimenez · © DC Comics", source: "https://bleedingcool.com/comics/wonder-woman-historia-the-amazons-1-preview-big-promises/", kind: "page", w: 1800, h: 1151 },
+      { src: "/panels/wonder-woman-historia-p4.webp", caption: "Painted vases telling what women have suffered.", credit: "Kelly Sue DeConnick & Phil Jimenez · © DC Comics", source: "https://bleedingcool.com/comics/wonder-woman-historia-the-amazons-1-preview-big-promises/", kind: "page", w: 1800, h: 1151 },
+      { src: "/panels/wonder-woman-historia-p5.webp", caption: "A hall of painted vases.", credit: "Kelly Sue DeConnick & Phil Jimenez · © DC Comics", source: "https://bleedingcool.com/comics/wonder-woman-historia-the-amazons-1-preview-big-promises/", kind: "page", w: 1800, h: 1151 },
+      { src: "/panels/wonder-woman-historia-p6.webp", caption: "Hera in all her finery: \"Enough.\"", credit: "Kelly Sue DeConnick & Phil Jimenez · © DC Comics", source: "https://bleedingcool.com/comics/wonder-woman-historia-the-amazons-1-preview-big-promises/", kind: "page", w: 1800, h: 1151 },
     ],
   },
   "wonder-woman-rebirth": {
@@ -607,6 +669,15 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Into the gutters", where: "#6–9", text: "A homeless comic book artist falls into the gutters, literally, and the temporal gig economy gets a look." },
     ],
     panels: [
+      { src: "/panels/assorted-crisis-events-p1.webp", caption: "\"This is how the world ends\": a broken clock, still ticking.", credit: "Deniz Camp & Eric Zawadzki · © Image Comics", source: "https://graphicpolicy.com/2025/03/10/preview-assorted-crisis-events-1/", kind: "page", w: 1000, h: 1518 },
+      { src: "/panels/assorted-crisis-events-p2.webp", caption: "\"It's World War three or four out there today.\" Another apocalypse outside the window.", credit: "Deniz Camp & Eric Zawadzki · © Image Comics", source: "https://graphicpolicy.com/2025/03/10/preview-assorted-crisis-events-1/", kind: "page", w: 1000, h: 1518 },
+      { src: "/panels/assorted-crisis-events-p3.webp", caption: "\"Like I said, I can't keep track.\"", credit: "Deniz Camp & Eric Zawadzki · © Image Comics", source: "https://graphicpolicy.com/2025/03/10/preview-assorted-crisis-events-1/", kind: "page", w: 1000, h: 1518 },
+      { src: "/panels/assorted-crisis-events-p4.webp", caption: "Mr. Suleiman, the corner store, and a neighbourhood used to explosions.", credit: "Deniz Camp & Eric Zawadzki · © Image Comics", source: "https://graphicpolicy.com/2025/03/10/preview-assorted-crisis-events-1/", kind: "page", w: 1000, h: 1518 },
+      { src: "/panels/assorted-crisis-events-p5.webp", caption: "\"All Against All\": the end of the world is a popular genre. Then the phone alert arrives.", credit: "Deniz Camp & Eric Zawadzki · © Image Comics", source: "https://graphicpolicy.com/2025/03/10/preview-assorted-crisis-events-1/", kind: "page", w: 1000, h: 1519 },
+      { src: "/panels/assorted-crisis-events-p6.webp", caption: "A man turned to blue light as time breaks down around him.", credit: "Deniz Camp & Eric Zawadzki · © Image Comics", source: "https://graphicpolicy.com/2025/03/10/preview-assorted-crisis-events-1/", kind: "page", w: 1000, h: 1518 },
+      { src: "/panels/assorted-crisis-events-p7.webp", caption: "\"Most call it the Crisis\": strange, terrible things happen all the time now.", credit: "Deniz Camp & Eric Zawadzki · © Image Comics", source: "https://graphicpolicy.com/2025/03/10/preview-assorted-crisis-events-1/", kind: "page", w: 1000, h: 1518 },
+      { src: "/panels/assorted-crisis-events-p8.webp", caption: "Past, present and future, all mixed up.", credit: "Deniz Camp & Eric Zawadzki · © Image Comics", source: "https://graphicpolicy.com/2025/03/10/preview-assorted-crisis-events-1/", kind: "page", w: 1000, h: 1518 },
+      { src: "/panels/assorted-crisis-events-p9.webp", caption: "\"Crisis forever, crisis for always!\" People on the street, screaming about terrible futures.", credit: "Deniz Camp & Eric Zawadzki · © Image Comics", source: "https://graphicpolicy.com/2025/03/10/preview-assorted-crisis-events-1/", kind: "page", w: 1000, h: 1518 },
       { src: "/panels/assorted-crisis-events-1.webp", caption: "Issue #3 cover: Crisis on Hearth-Two.", credit: "Deniz Camp & Eric Zawadzki · © Image Comics", source: "https://getcomics.org/other-comics/assorted-crisis-events-3-2025/", kind: "artwork" },
     ],
   },
@@ -644,6 +715,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "King Omega", where: "#5", text: "Lex Luthor briefly wears the crown before Superman takes it, beats Darkseid, and gives the power up." },
     ],
     panels: [
+      { src: "/panels/dc-k-o-p1.webp", caption: "Superman before the bell: \"What's one more fight?\"", credit: "Scott Snyder & Javier Fernández · © DC Comics", source: "https://graphicpolicy.com/2025/10/03/preview-dc-k-o-1/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/dc-k-o-p2.webp", caption: "Title page: \"Chapter One: Into the Ring\".", credit: "Scott Snyder & Javier Fernández · © DC Comics", source: "https://graphicpolicy.com/2025/10/03/preview-dc-k-o-1/", kind: "page", w: 1800, h: 1384 },
+      { src: "/panels/dc-k-o-p3.webp", caption: "Game night with the Justice League, their friends and families.", credit: "Scott Snyder & Javier Fernández · © DC Comics", source: "https://graphicpolicy.com/2025/10/03/preview-dc-k-o-1/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/dc-k-o-p4.webp", caption: "An hour later, the game is still not over.", credit: "Scott Snyder & Javier Fernández · © DC Comics", source: "https://graphicpolicy.com/2025/10/03/preview-dc-k-o-1/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/dc-k-o-p5.webp", caption: "Darkseid, and a city on fire.", credit: "Scott Snyder & Javier Fernández · © DC Comics", source: "https://graphicpolicy.com/2025/10/03/preview-dc-k-o-1/", kind: "page", w: 1800, h: 1384 },
       { src: "/panels/dc-k-o-1.webp", caption: "Issue #5 cover: the final battle for the Heart of Apokolips.", credit: "Scott Snyder & Javi Fernández · © DC Comics", source: "https://getcomics.org/dc/dc-k-o-5-2026/", kind: "artwork" },
     ],
   },
