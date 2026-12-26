@@ -1,5 +1,5 @@
 ---
-title: "Justice League Dark"
+title: "Justice League Dark (New 52)"
 author: "Peter Milligan, Jeff Lemire, Mikel Janín, Various Artists"
 description: "When magic goes wrong, the Justice League is useless. Constantine, Zatanna, Deadman, Shade and Madame Xanadu are not, if they can stand each other."
 category: comics

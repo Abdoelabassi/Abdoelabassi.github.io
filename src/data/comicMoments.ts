@@ -902,6 +902,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Entropy in the U.K.", where: "Vol. 1 #17–19", text: "King Mob is captured and tortured by Sir Miles, and hides behind layers of invented identities." },
       { title: "The countdown", where: "Vol. 3 #12–1", text: "The last volume is numbered backwards, down to the end of the world as we know it in 2012." },
     ],
+    panels: [
+      { src: "/panels/the-invisibles-p1.webp", caption: "The cover of #1.", credit: "Grant Morrison & Steve Yeowell · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/the-invisibles-1994-1/db3d3b70-ce76-4183-933b-c7c248963f16", kind: "page", w: 1000, h: 1549 },
+      { src: "/panels/the-invisibles-p2.webp", caption: "“And so we return and begin again.” King Mob meets Elfayed in Egypt.", credit: "Grant Morrison & Steve Yeowell · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/the-invisibles-1994-1/db3d3b70-ce76-4183-933b-c7c248963f16", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/the-invisibles-p3.webp", caption: "Dane's firebomb goes through the school library window.", credit: "Grant Morrison & Steve Yeowell · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/the-invisibles-1994-1/db3d3b70-ce76-4183-933b-c7c248963f16", kind: "page", w: 1000, h: 1538 },
+    ],
   },
   "100-bullets": {
     moments: [
@@ -909,6 +914,10 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "The Trust", where: "Early arcs", text: "The game turns out to be bigger than revenge: thirteen families secretly run the country, and Graves once led their enforcers, the Minutemen." },
       { title: "Croatoa", where: "Throughout", text: "One word wakes the sleeper Minutemen, men living ordinary lives with no memory of what they were." },
       { title: "The last bullet", where: "#100", text: "The war between Graves and the Trust ends as it was always going to, with almost no one left standing." },
+    ],
+    panels: [
+      { src: "/panels/100-bullets-p1.webp", caption: "The cover of #1, by Dave Johnson.", credit: "Brian Azzarello & Eduardo Risso · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/100-bullets-1999-1/ef1a4fd5-9370-4e8c-a9a0-45ddb0beb8fa", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/100-bullets-p2.webp", caption: "The first page: “What's it feel like to be a ghost, Dizzy?”", credit: "Brian Azzarello & Eduardo Risso · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/100-bullets-1999-1/ef1a4fd5-9370-4e8c-a9a0-45ddb0beb8fa", kind: "page", w: 1000, h: 1538 },
     ],
   },
   "red-hood-and-the-outlaws-new-52": {
@@ -918,6 +927,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "The Joker's version", where: "#0", text: "Jason's origin is retold, with a back-up in which the Joker claims he arranged every step of it." },
       { title: "Death of the Family", where: "Tie-in issues", text: "The Joker comes after the whole Bat-family, and Jason has to face the man who killed him." },
     ],
+    panels: [
+      { src: "/panels/red-hood-and-the-outlaws-new-52-p1.webp", caption: "Roy Harper, prisoner in Qurac, has a visitor.", credit: "Scott Lobdell & Kenneth Rocafort · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/red-hood-and-the-outlaws-2011-1/166fdaab-42e2-4153-855e-a465685b05be", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/red-hood-and-the-outlaws-new-52-p2.webp", caption: "The visitor is a pastor with an unusual prayer book.", credit: "Scott Lobdell & Kenneth Rocafort · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/red-hood-and-the-outlaws-2011-1/166fdaab-42e2-4153-855e-a465685b05be", kind: "page", w: 1000, h: 768 },
+      { src: "/panels/red-hood-and-the-outlaws-new-52-p3.webp", caption: "The pastor is Jason Todd, and the rescue begins.", credit: "Scott Lobdell & Kenneth Rocafort · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/red-hood-and-the-outlaws-2011-1/166fdaab-42e2-4153-855e-a465685b05be", kind: "page", w: 1000, h: 768 },
+    ],
   },
   "red-hood-and-the-outlaws-rebirth": {
     moments: [
@@ -925,6 +939,10 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Dark Trinity", where: "#1–6", text: "Jason goes undercover with Black Mask, crosses Artemis on her hunt for the Bow of Ra, and wakes a weak clone of Superman." },
       { title: "Bizarro grows up", where: "Bizarro Reborn", text: "Bizarro becomes a genius, and hides from his friends that it cannot last." },
       { title: "Batman against Red Hood", where: "#25", text: "After Jason shoots the Penguin, Batman comes for him, and it is one of their ugliest fights." },
+    ],
+    panels: [
+      { src: "/panels/red-hood-and-the-outlaws-rebirth-p1.webp", caption: "Years ago in Gotham: a street kid named Jason Todd steals the wheels off the Batmobile.", credit: "Scott Lobdell & Dexter Soy · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/red-hood-and-the-outlaws-rebirth-2016-1/ca0b4511-20b4-4a8e-adba-49f46ebb7867", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/red-hood-and-the-outlaws-rebirth-p2.webp", caption: "The dark trinity: Bizarro, Red Hood and Artemis.", credit: "Scott Lobdell & Dexter Soy · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/red-hood-and-the-outlaws-rebirth-2016-1/ca0b4511-20b4-4a8e-adba-49f46ebb7867", kind: "page", w: 1000, h: 1538 },
     ],
   },
   "justice-league-dark": {
@@ -934,13 +952,36 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "The Books of Magic", where: "Vol. 2", text: "The hunt for the most dangerous books in the world leads to young Timothy Hunter." },
       { title: "Trinity War", where: "#22–23", text: "Three Justice Leagues collide over Pandora's Box, and Constantine is right in the middle." },
     ],
+    panels: [
+      { src: "/panels/justice-league-dark-p1.webp", caption: "Madame Xanadu has looked into the future, and does not like it.", credit: "Peter Milligan & Mikel Janín · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/justice-league-dark-2011-1/9803a65c-89ce-457c-bf12-3e67b0a71d14", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/justice-league-dark-p2.webp", caption: "June Moone wanders the city with no idea how she got there.", credit: "Peter Milligan & Mikel Janín · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/justice-league-dark-2011-1/9803a65c-89ce-457c-bf12-3e67b0a71d14", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/justice-league-dark-p3.webp", caption: "June walks into a diner and sees herself on the news, many times over.", credit: "Peter Milligan & Mikel Janín · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/justice-league-dark-2011-1/9803a65c-89ce-457c-bf12-3e67b0a71d14", kind: "page", w: 1000, h: 1538 },
+    ],
   },
-  "batman-zero-hour": {
+  "batman-zero-year": {
     moments: [
-      { title: "Batgirl returns", where: "Batman #511", text: "Barbara Gordon swings back into Gotham as Batgirl, from a timeline where the Joker never put her in a wheelchair." },
-      { title: "Yesterdays Gone", where: "Detective Comics #678", text: "Batman comes home to a Wayne Manor where his parents are alive, and is left doubting what he knows about Joe Chill." },
-      { title: "Two Robins", where: "Robin #10", text: "Tim Drake teams up with a young Dick Grayson, still in his first days as Robin." },
-      { title: "Zero Month", where: "#0 issues", text: "With time repaired, the origins of Batman, Robin and Catwoman are told again for a new era." },
+      { title: "Secret City", where: "#21–24", text: "The Red Hood Gang terrorises Gotham, and Bruce fights it from the shadows before he has a symbol to fight under." },
+      { title: "“I shall become a bat”", where: "#23", text: "Beaten almost to death, Bruce crawls home to Wayne Manor and finds the idea he was missing." },
+      { title: "Dark City", where: "#25–27, 29", text: "Doctor Death's bone-twisting experiments and the Riddler's blackout hit Gotham just as a superstorm arrives." },
+      { title: "Savage City", where: "#30–33", text: "The Riddler rules a flooded, overgrown Gotham and will free it only if someone beats him with a riddle." },
+    ],
+    panels: [
+      { src: "/panels/batman-zero-year-p1.webp", caption: "Gotham City, six years ago: a drowned city.", credit: "Scott Snyder & Greg Capullo · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/batman-2011-21/a3dd0b54-96df-4518-8ba4-8aab8dbe0556", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/batman-zero-year-p2.webp", caption: "A boy goes fishing in the subway and is caught by a masked gang.", credit: "Scott Snyder & Greg Capullo · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/batman-2011-21/a3dd0b54-96df-4518-8ba4-8aab8dbe0556", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/batman-zero-year-p3.webp", caption: "Someone comes to help.", credit: "Scott Snyder & Greg Capullo · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/batman-2011-21/a3dd0b54-96df-4518-8ba4-8aab8dbe0556", kind: "page", w: 1000, h: 1538 },
+    ],
+  },
+  "justice-league-dark-rebirth": {
+    moments: [
+      { title: "The Last Age of Magic", where: "#1–3", text: "Magic starts turning on its users, and the Upside-Down Man steps through to claim what was borrowed from him." },
+      { title: "The Witching Hour", where: "#4 and crossover", text: "Hecate comes to take back her magic through the witches she marked long ago, and Wonder Woman is one of them." },
+      { title: "Lords of Order", where: "#8–13", text: "The Lords of Order decide that magic itself has to go, and the team stands in their way." },
+      { title: "The Witching War", where: "#14–19", text: "Circe shows she has been playing a long game, and builds an Injustice League Dark of her own." },
+    ],
+    panels: [
+      { src: "/panels/justice-league-dark-rebirth-p1.webp", caption: "The cover of #1.", credit: "James Tynion IV & Álvaro Martínez Bueno · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/justice-league-dark-2018-1/2f63a12a-87fd-47e5-b414-eb097cd5b68c", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/justice-league-dark-rebirth-p2.webp", caption: "The team, on a variant cover of #1 by Greg Capullo.", credit: "James Tynion IV & Álvaro Martínez Bueno · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/justice-league-dark-2018-1/2f63a12a-87fd-47e5-b414-eb097cd5b68c", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/justice-league-dark-rebirth-p3.webp", caption: "The team at the foot of the tower, from the opening of Volume 1.", credit: "James Tynion IV & Álvaro Martínez Bueno · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/justice-league-dark-vol-1-the-last-age-of-magic/629abbc6-d09a-4b0b-977c-4a61238e05cd", kind: "page", w: 1000, h: 1538 },
     ],
   },
   "x-men-god-loves-man-kills": {
@@ -961,6 +1002,9 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "The Slavers", where: "#25–30", text: "Frank meets a woman who escaped a trafficking ring and goes after the people who run it. The darkest arc of the series." },
       { title: "Barracuda", where: "#31–36", text: "Frank finally meets someone as hard to kill as he is, gold teeth and all." },
       { title: "Valley Forge, Valley Forge", where: "#55–60", text: "The generals send Delta Force after Frank, knowing he will not kill American soldiers." },
+    ],
+    panels: [
+      { src: "/panels/punisher-max-garth-ennis-1.webp", caption: "The cover of #1.", credit: "Tim Bradstreet · © Marvel", source: "https://www.marvel.com/comics/issue/116/punisher_2004_1", kind: "artwork" },
     ],
   },
   "saga": {
@@ -983,6 +1027,12 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Negan", where: "#100", text: "A baseball bat wrapped in barbed wire, a counting rhyme, and Glenn." },
       { title: "The end nobody announced", where: "#192–193", text: "Rick is killed, and one issue later Kirkman ends the whole series without warning." },
     ],
+    panels: [
+      { src: "/panels/the-walking-dead-p1.webp", caption: "Rick calls out in an empty hospital, and finds something in the elevator. From the colour edition of #1.", credit: "Robert Kirkman, Tony Moore & Dave McCaig · © Robert Kirkman, LLC", source: "https://monkeysfightingrobots.co/?p=150444", kind: "page", w: 488, h: 750 },
+      { src: "/panels/the-walking-dead-p2.webp", caption: "The first look at what happened to everyone.", credit: "Robert Kirkman, Tony Moore & Dave McCaig · © Robert Kirkman, LLC", source: "https://monkeysfightingrobots.co/?p=150444", kind: "page", w: 488, h: 750 },
+      { src: "/panels/the-walking-dead-p3.webp", caption: "The hospital cafeteria.", credit: "Robert Kirkman, Tony Moore & Dave McCaig · © Robert Kirkman, LLC", source: "https://monkeysfightingrobots.co/?p=150444", kind: "page", w: 488, h: 750 },
+      { src: "/panels/the-walking-dead-p4.webp", caption: "Rick gets away, barely.", credit: "Robert Kirkman, Tony Moore & Dave McCaig · © Robert Kirkman, LLC", source: "https://monkeysfightingrobots.co/?p=150444", kind: "page", w: 488, h: 750 },
+    ],
   },
   "attack-on-titan": {
     moments: [
@@ -991,6 +1041,10 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Midnight sun", where: "Ch. 84", text: "One syringe, two dying friends: Levi has to choose between Armin and Erwin." },
       { title: "The basement", where: "Ch. 85–86", text: "The truth in Grisha's books turns the whole story inside out." },
       { title: "The Rumbling", where: "Ch. 122–123", text: "Eren releases the Titans in the walls and marches against the entire world." },
+    ],
+    panels: [
+      { src: "/panels/attack-on-titan-1.webp", caption: "Eldians wearing the armbands that mark them, inside the Marleyan internment zone.", credit: "Hajime Isayama · © Kodansha", source: "https://en.wikipedia.org/wiki/File:Eldian_arm_band.png", kind: "panel" },
+      { src: "/panels/attack-on-titan-2.webp", caption: "Eren's Attack Titan.", credit: "Hajime Isayama · © Kodansha", source: "https://en.wikipedia.org/wiki/File:ErenAttackTitan.png", kind: "artwork" },
     ],
   },
   "bleach": {
@@ -1001,6 +1055,10 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Ulquiorra", where: "Hueco Mundo arc", text: "Above the dome of Las Noches, Ulquiorra finally understands what a heart is, as he turns to ash." },
       { title: "Thousand-Year Blood War", where: "Vol. 55–74", text: "The Quincy return, Yamamoto draws his Bankai, and Ichigo learns the truth about his swords." },
     ],
+    panels: [
+      { src: "/panels/bleach-1.webp", caption: "Ichigo, from the official Bleach page at Viz.", credit: "Tite Kubo · © Shueisha", source: "https://www.viz.com/shonenjump/chapters/bleach", kind: "artwork" },
+      { src: "/panels/bleach-2.webp", caption: "Ichigo Kurosaki in his Soul Reaper uniform.", credit: "Tite Kubo · © Shueisha", source: "https://en.wikipedia.org/wiki/File:IchigoKurosakiBleach.jpg", kind: "artwork" },
+    ],
   },
   "arkham-asylum-a-serious-house-on-serious-earth": {
     moments: [
@@ -1009,6 +1067,10 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Two-Face without the coin", where: "The asylum", text: "Doctors replaced Harvey Dent's coin with a die, then tarot cards. Now he cannot decide even the simplest thing." },
       { title: "The last flip", where: "Ending", text: "Batman gives the coin back and lets Two-Face decide his fate. Harvey says he goes free, whatever the coin really showed." },
     ],
+    panels: [
+      { src: "/panels/arkham-asylum-a-serious-house-on-serious-earth-p1.webp", caption: "The Philip Larkin lines that give the book its title.", credit: "Grant Morrison & Dave McKean · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/batman-arkham-asylum-new-edition/bf717cf5-3388-46fb-b9c2-a74b461a29b6", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/arkham-asylum-a-serious-house-on-serious-earth-p2.webp", caption: "The cover of the 2020 remastered edition.", credit: "Grant Morrison & Dave McKean · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/batman-arkham-asylum-new-edition/bf717cf5-3388-46fb-b9c2-a74b461a29b6", kind: "page", w: 1000, h: 1538 },
+    ],
   },
   "dragon-ball-super": {
     moments: [
@@ -1016,6 +1078,11 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Goku Black", where: "Future Trunks arc", text: "Trunks returns from a ruined future hunted by someone wearing Goku's face." },
       { title: "The Tournament of Power", where: "Universe Survival arc", text: "Eight universes fight for survival, Goku touches Ultra Instinct, and Android 17 makes the wish." },
       { title: "Moro", where: "Galactic Patrol Prisoner arc", text: "A planet-eating wizard gives the manga its first long story beyond the anime." },
+    ],
+    panels: [
+      { src: "/panels/dragon-ball-super-1.webp", caption: "SUPER HERO arc: Gohan powers up.", credit: "Akira Toriyama & Toyotarou · © Bird Studio / Shueisha", source: "https://en.dragon-ball-official.com/news/01_2330.html", kind: "panel" },
+      { src: "/panels/dragon-ball-super-2.webp", caption: "SUPER HERO arc: Piccolo.", credit: "Akira Toriyama & Toyotarou · © Bird Studio / Shueisha", source: "https://en.dragon-ball-official.com/news/01_2330.html", kind: "panel" },
+      { src: "/panels/dragon-ball-super-3.webp", caption: "SUPER HERO arc: the fight against Cell Max.", credit: "Akira Toriyama & Toyotarou · © Bird Studio / Shueisha", source: "https://en.dragon-ball-official.com/news/01_2330.html", kind: "panel" },
     ],
   },
 };
