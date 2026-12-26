@@ -82,7 +82,7 @@ const categoryCounts = {
 ---
 
 <MainLayout title="Books & Reads - Abderrazaq EL Abassi" description="My favorite books and reads on physics, fiction, philosophy, and comics.">
-  <div class="container mx-auto px-4 py-12 md:py-16 max-w-7xl">
+  <div class="container mx-auto px-4 py-12 md:py-16 max-w-[96rem]">
     <!-- Header Section -->
     <div class="mb-12 grid gap-8 lg:grid-cols-[1fr_minmax(0,36rem)] lg:items-end">
       <div class="animate-rise">
@@ -148,7 +148,7 @@ const categoryCounts = {
     </div>
 
     <!-- Books Grid - Library Style -->
-    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6" id="books-grid">
+    <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-4 gap-y-8 sm:gap-x-8 sm:gap-y-12" id="books-grid">
       {sortedBooks.map((book) => {
         const categoryInfo = categories[book.data.category];
         const coverUrl = book.data.cover || `https://via.placeholder.com/300x450/4B5563/FFFFFF?text=${encodeURIComponent(book.data.title)}`;
@@ -156,11 +156,11 @@ const categoryCounts = {
         return (
           <a 
             href={`/books/${book.id}/`}
-            class={`book-card group relative block cursor-pointer transform transition-all duration-300 hover:scale-105`}
+            class={`book-card group relative block cursor-pointer transform transition-all duration-300 hover:scale-[1.03]`}
             data-category={book.data.category}
           >
               <!-- Book Cover -->
-              <div class="relative mb-3 shadow-lg shadow-gray-900/10 group-hover:shadow-[0_18px_40px_-12px_rgb(45_116_255/0.55)] ring-1 ring-gray-900/5 dark:ring-white/10 group-hover:ring-emerald-400/60 transition-shadow duration-300 rounded-xl overflow-hidden bg-gradient-to-br from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-800">
+              <div class="relative mb-4 shadow-lg shadow-gray-900/10 group-hover:shadow-[0_18px_40px_-12px_rgb(45_116_255/0.55)] ring-1 ring-gray-900/5 dark:ring-white/10 group-hover:ring-emerald-400/60 transition-shadow duration-300 rounded-xl overflow-hidden bg-gradient-to-br from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-800">
                 <div class="aspect-[2/3] relative">
                   {book.data.cover ? (
                     <img 
@@ -224,13 +224,18 @@ const categoryCounts = {
               </div>
               
             <!-- Book Info -->
-            <div class="text-center">
-              <h3 class="text-sm font-bold mb-1 text-gray-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors line-clamp-2">
+            <div>
+              <h3 class="font-display text-base sm:text-xl font-bold leading-snug mb-1 text-gray-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors line-clamp-2">
                 {book.data.title}
               </h3>
-              <p class="text-xs text-gray-600 dark:text-gray-400 line-clamp-1">
+              <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 line-clamp-1">
                 {book.data.author}
               </p>
+              <div class="mt-2 hidden sm:block">
+                <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-400 line-clamp-2">
+                  {book.data.description}
+                </p>
+              </div>
             </div>
           </a>
         );
