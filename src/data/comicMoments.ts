@@ -894,6 +894,130 @@ export const comicExtras: Record<string, ComicExtras> = {
       { src: "/panels/new-x-men-grant-morrison-1.webp", caption: "Here Comes Tomorrow, part 3 of 4: the Beast of the far future.", credit: "Marc Silvestri · © Marvel", source: "https://www.marvel.com/comics/issue/14933/new_x-men_2001_114", kind: "artwork" },
     ],
   },
+  "the-invisibles": {
+    moments: [
+      { title: "Dead Beatles", where: "Vol. 1 #1", text: "Dane McGowan, an angry kid from Liverpool, is sent to Harmony House to be made obedient. King Mob breaks him out." },
+      { title: "Down and Out in Heaven and Hell", where: "Vol. 1 #2–4", text: "On the streets of London, the old tramp Tom O'Bedlam teaches Dane magic, ending with a leap from Canary Wharf." },
+      { title: "Best Man Fall", where: "Vol. 1 #12", text: "The whole life of one faceless guard whom King Mob shot in the first issue. The heroes never look quite the same again." },
+      { title: "Entropy in the U.K.", where: "Vol. 1 #17–19", text: "King Mob is captured and tortured by Sir Miles, and hides behind layers of invented identities." },
+      { title: "The countdown", where: "Vol. 3 #12–1", text: "The last volume is numbered backwards, down to the end of the world as we know it in 2012." },
+    ],
+  },
+  "100-bullets": {
+    moments: [
+      { title: "The briefcase", where: "#1–3", text: "Dizzy Cordova, just out of prison, learns that crooked cops killed her husband and son. Graves gives her the means to answer." },
+      { title: "The Trust", where: "Early arcs", text: "The game turns out to be bigger than revenge: thirteen families secretly run the country, and Graves once led their enforcers, the Minutemen." },
+      { title: "Croatoa", where: "Throughout", text: "One word wakes the sleeper Minutemen, men living ordinary lives with no memory of what they were." },
+      { title: "The last bullet", where: "#100", text: "The war between Graves and the Trust ends as it was always going to, with almost no one left standing." },
+    ],
+  },
+  "red-hood-and-the-outlaws-new-52": {
+    moments: [
+      { title: "Jailbreak in Qurac", where: "#1", text: "Jason and Starfire break Roy Harper out of a prison in Qurac, and the Outlaws are born in a hail of arrows and bullets." },
+      { title: "The All-Caste", where: "Vol. 1: Redemption", text: "Jason's missing years are filled in: he trained with an ancient order of warriors, and their old enemies are back." },
+      { title: "The Joker's version", where: "#0", text: "Jason's origin is retold, with a back-up in which the Joker claims he arranged every step of it." },
+      { title: "Death of the Family", where: "Tie-in issues", text: "The Joker comes after the whole Bat-family, and Jason has to face the man who killed him." },
+    ],
+  },
+  "red-hood-and-the-outlaws-rebirth": {
+    moments: [
+      { title: "Boy meets Bat", where: "Rebirth #1", text: "Jason's first meeting with Batman, stealing from the Batmobile, set against the outlaw he has become." },
+      { title: "Dark Trinity", where: "#1–6", text: "Jason goes undercover with Black Mask, crosses Artemis on her hunt for the Bow of Ra, and wakes a weak clone of Superman." },
+      { title: "Bizarro grows up", where: "Bizarro Reborn", text: "Bizarro becomes a genius, and hides from his friends that it cannot last." },
+      { title: "Batman against Red Hood", where: "#25", text: "After Jason shoots the Penguin, Batman comes for him, and it is one of their ugliest fights." },
+    ],
+  },
+  "justice-league-dark": {
+    moments: [
+      { title: "In the Dark", where: "#1–6", text: "The Enchantress loses her mind, Superman and the League fail to stop her, and Madame Xanadu gathers people who might." },
+      { title: "Constantine takes over", where: "#9 onwards", text: "Jeff Lemire steps in. Constantine leads the team, with the House of Mystery as its base." },
+      { title: "The Books of Magic", where: "Vol. 2", text: "The hunt for the most dangerous books in the world leads to young Timothy Hunter." },
+      { title: "Trinity War", where: "#22–23", text: "Three Justice Leagues collide over Pandora's Box, and Constantine is right in the middle." },
+    ],
+  },
+  "batman-zero-hour": {
+    moments: [
+      { title: "Batgirl returns", where: "Batman #511", text: "Barbara Gordon swings back into Gotham as Batgirl, from a timeline where the Joker never put her in a wheelchair." },
+      { title: "Yesterdays Gone", where: "Detective Comics #678", text: "Batman comes home to a Wayne Manor where his parents are alive, and is left doubting what he knows about Joe Chill." },
+      { title: "Two Robins", where: "Robin #10", text: "Tim Drake teams up with a young Dick Grayson, still in his first days as Robin." },
+      { title: "Zero Month", where: "#0 issues", text: "With time repaired, the origins of Batman, Robin and Catwoman are told again for a new era." },
+    ],
+  },
+  "x-men-god-loves-man-kills": {
+    moments: [
+      { title: "The playground", where: "Opening pages", text: "Stryker's Purifiers murder two mutant children and leave them on display at a school. Magneto is the one who takes them down." },
+      { title: "An uneasy alliance", where: "Middle", text: "With Xavier kidnapped and turned into a weapon, the X-Men and Magneto fight on the same side." },
+      { title: "“You dare call that thing human?”", where: "Madison Square Garden", text: "Stryker points at Nightcrawler before the crowd. Kitty Pryde answers that she would choose Nightcrawler over Stryker's god." },
+      { title: "The shot", where: "Finale", text: "Stryker aims at Kitty on live television, and an ordinary policeman stops him." },
+    ],
+    panels: [
+      { src: "/panels/x-men-god-loves-man-kills-1.webp", caption: "Stryker and Nightcrawler: “You dare call that thing human?”", credit: "Chris Claremont & Brent Anderson · © Marvel", source: WP("God_Loves_Man_Kills_Stryker.png"), kind: "panel" },
+    ],
+  },
+  "punisher-max-garth-ennis": {
+    moments: [
+      { title: "In the Beginning", where: "#1–6", text: "Microchip offers Frank a way out, working for the CIA. Frank's answer is final." },
+      { title: "Up Is Down and Black Is White", where: "#19–24", text: "Nicky Cavella digs up Frank's family to provoke him. It works far too well." },
+      { title: "The Slavers", where: "#25–30", text: "Frank meets a woman who escaped a trafficking ring and goes after the people who run it. The darkest arc of the series." },
+      { title: "Barracuda", where: "#31–36", text: "Frank finally meets someone as hard to kill as he is, gold teeth and all." },
+      { title: "Valley Forge, Valley Forge", where: "#55–60", text: "The generals send Delta Force after Frank, knowing he will not kill American soldiers." },
+    ],
+  },
+  "saga": {
+    moments: [
+      { title: "“This is how an idea becomes real”", where: "#1", text: "Hazel is born in the back of a garage, and is already narrating her own story." },
+      { title: "Lying Cat", where: "From #1", text: "The Will hunts the family with a giant cat that calls out every lie, and steals every scene." },
+      { title: "The rocketship tree", where: "Vol. 1", text: "The family finds a living wooden spaceship, with the ghost of a teenage girl as babysitter." },
+      { title: "The lighthouse on Quietus", where: "#12 onwards", text: "Prince Robot IV reaches the home of the novelist D. Oswald Heist, whose romance book started it all." },
+      { title: "Issue 54", where: "#54", text: "The most painful last page of the series, followed by a hiatus of more than three years." },
+    ],
+    panels: [
+      { src: "/panels/saga-1.webp", caption: "A medic on the battlefield, from issue #12.", credit: "Fiona Staples & Brian K. Vaughan · © Image Comics", source: WP("Panel_from_Saga_issue_12.jpg"), kind: "panel" },
+    ],
+  },
+  "the-walking-dead": {
+    moments: [
+      { title: "Days Gone Bye", where: "#1–6", text: "Rick wakes in an empty hospital and finds his family, his best friend and the first hard choices." },
+      { title: "The Governor", where: "#27 onwards", text: "A friendly town called Woodbury hides one of the cruellest villains in comics." },
+      { title: "The prison falls", where: "#48", text: "The Governor's assault destroys the only home the group had, and the losses are unbearable." },
+      { title: "Negan", where: "#100", text: "A baseball bat wrapped in barbed wire, a counting rhyme, and Glenn." },
+      { title: "The end nobody announced", where: "#192–193", text: "Rick is killed, and one issue later Kirkman ends the whole series without warning." },
+    ],
+  },
+  "attack-on-titan": {
+    moments: [
+      { title: "The fall of Shiganshina", where: "Ch. 1–2", text: "The Colossal Titan looks over the wall, and Eren watches his mother die." },
+      { title: "“I'm the Armored Titan”", where: "Ch. 42", text: "Reiner admits who he is in the middle of an ordinary conversation, and the panel barely draws attention to it." },
+      { title: "Midnight sun", where: "Ch. 84", text: "One syringe, two dying friends: Levi has to choose between Armin and Erwin." },
+      { title: "The basement", where: "Ch. 85–86", text: "The truth in Grisha's books turns the whole story inside out." },
+      { title: "The Rumbling", where: "Ch. 122–123", text: "Eren releases the Titans in the walls and marches against the entire world." },
+    ],
+  },
+  "bleach": {
+    moments: [
+      { title: "Death and Strawberry", where: "Ch. 1", text: "Rukia gives Ichigo her power to save his family, and Ichigo takes all of it." },
+      { title: "Ichigo vs. Byakuya", where: "Soul Society arc", text: "Ichigo reveals Bankai on the Sōkyoku Hill to save Rukia from execution." },
+      { title: "Aizen's betrayal", where: "Soul Society arc", text: "The kindest captain takes off his glasses, crushes them and shows that everything was his plan." },
+      { title: "Ulquiorra", where: "Hueco Mundo arc", text: "Above the dome of Las Noches, Ulquiorra finally understands what a heart is, as he turns to ash." },
+      { title: "Thousand-Year Blood War", where: "Vol. 55–74", text: "The Quincy return, Yamamoto draws his Bankai, and Ichigo learns the truth about his swords." },
+    ],
+  },
+  "arkham-asylum-a-serious-house-on-serious-earth": {
+    moments: [
+      { title: "April Fool", where: "Opening", text: "The Joker holds the staff hostage and invites Batman in. The invitation sounds like something Batman was waiting for." },
+      { title: "Amadeus Arkham", where: "Throughout", text: "The founder's journal runs beside Batman's night: a family murdered, a mind lost, a house built on both." },
+      { title: "Two-Face without the coin", where: "The asylum", text: "Doctors replaced Harvey Dent's coin with a die, then tarot cards. Now he cannot decide even the simplest thing." },
+      { title: "The last flip", where: "Ending", text: "Batman gives the coin back and lets Two-Face decide his fate. Harvey says he goes free, whatever the coin really showed." },
+    ],
+  },
+  "dragon-ball-super": {
+    moments: [
+      { title: "The God of Destruction", where: "Vol. 1", text: "Beerus wakes up and comes to Earth looking for a Super Saiyan God, and Goku learns how far the ladder goes." },
+      { title: "Goku Black", where: "Future Trunks arc", text: "Trunks returns from a ruined future hunted by someone wearing Goku's face." },
+      { title: "The Tournament of Power", where: "Universe Survival arc", text: "Eight universes fight for survival, Goku touches Ultra Instinct, and Android 17 makes the wish." },
+      { title: "Moro", where: "Galactic Patrol Prisoner arc", text: "A planet-eating wizard gives the manga its first long story beyond the anime." },
+    ],
+  },
 };
 
 export const getComicExtras = (id: string): ComicExtras | undefined => comicExtras[id];
