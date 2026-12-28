@@ -1,90 +1,206 @@
 ---
-import Layout from "../layouts/Layout.astro"
+import Layout from '../layouts/Layout.astro';
+import { Icon } from 'astro-icon/components';
+import { AZ, HH, R, simulate, timeColour } from '../scripts/hyperk';
+
+// The figure: the simulated muon of the home page, with the tank cut open and laid flat.
+// It is drawn here, at build time, so the page needs no 3D code. Units are metres.
+const BINS = 40;
+const { pmts, hits, tMin, tMax } = simulate();
+const cos = Math.cos(AZ), sin = Math.sin(AZ); // the cut is opposite to where the muon leaves
+const flat = ({ p: [x, y, z], cap }: (typeof pmts)[number]) => {
+  const a = x * cos + y * sin, b = y * cos - x * sin;
+  return cap ? [b, -cap * (HH + R + 1.5 - a)] : [R * Math.atan2(b, a), -z];
+};
+const dots = (list: typeof pmts) =>
+  list.map((p) => `M${flat(p).map((v) => +v.toFixed(1)).join(' ')}h0`).join('');
+const dark = dots(pmts);
+const lit = Array.from({ length: BINS }, (_, bin) => {
+  const now = hits.filter((h) => Math.min(BINS - 1, Math.floor(((h.t - tMin) / (tMax - tMin)) * BINS)) === bin);
+  const colour = `rgb(${timeColour(bin / (BINS - 1)).map(Math.round).join(' ')})`;
+  return [[0, 0.25, 1.1], [0.25, 0.6, 1.6], [0.6, 2, 2.1]]
+    .map(([lo, hi, width]) => ({ bin, colour, width, d: dots(hits.filter((h) => now.includes(h) && h.q >= lo && h.q < hi)) }))
+    .filter((path) => path.d);
+}).flat();
+const legend = Array.from({ length: 9 }, (_, i) => `rgb(${timeColour(i / 8).map(Math.round).join(' ')})`).join(',');
+const W = Math.PI * R + 2, H = HH + 2 * R + 4;
 ---
 
-<Layout title="">
+<Layout
+  title="Research - Abderrazaq EL Abassi"
+  description="Upward-going muons in Hyper-Kamiokande: simulation, reconstruction, machine learning and detector calibration."
+>
+  <div class="mx-auto max-w-6xl px-4 pb-24 pt-12 sm:pt-16">
+    <header class="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+      <div>
+        <h1 class="text-4xl font-semibold text-gray-950 dark:text-white sm:text-5xl lg:text-6xl">Research</h1>
+        <p class="mt-6 text-xl leading-8 text-gray-800 dark:text-gray-100">
+          I study muons that travel upwards through the Hyper-Kamiokande detector, and how to turn the light they leave into a particle with a direction and an energy.
+        </p>
+        <p class="mt-5 leading-7 text-gray-600 dark:text-gray-300">
+          Only a neutrino can cross the whole Earth and make a muon that comes from below. My PhD at Ibn-Tofail University in Kenitra is about simulating and reconstructing these events for neutrino physics.
+        </p>
+        <a href="/#galactic-centre" class="mt-8 inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-emerald-800">
+          Follow a neutrino in 3D <Icon name="tabler:arrow-right" class="h-4 w-4" />
+        </a>
+      </div>
 
+      <figure class="event" data-event data-tmin={tMin} data-tmax={tMax} data-bins={BINS}>
+        <div class="event-panel">
+          <div class="relative">
+          <svg viewBox={`${-W} ${-H} ${2 * W} ${2 * H}`} fill="none" stroke-linecap="round" role="img" aria-label="Unrolled event display of a simulated upward-going muon. The light forms a filled ring on the wall of the tank, coloured from early in blue to late in red.">
+            <path d={dark} stroke="#7db4ff" stroke-opacity="0.2" stroke-width="0.7" />
+            {lit.map((p) => <path d={p.d} stroke={p.colour} stroke-width={p.width} data-bin={p.bin} />)}
+          </svg>
+          <span class="part" style="top:0">top</span>
+          <span class="part" style="bottom:0">bottom</span>
+          </div>
+          <div class="clock" data-clock hidden>
+            <button type="button" data-play>Replay</button>
+            <input type="range" min="0" max={BINS} value={BINS} step="1" aria-label="Time since the muon entered the tank" data-time style={`--ramp:${legend}`} />
+            <output data-now></output>
+          </div>
+        </div>
+        <figcaption class="mt-3 text-sm leading-6 text-gray-600 dark:text-gray-400">
+          A simulated upward-going muon, with the tank cut open and laid flat. Each dot is a light sensor. Its colour is the arrival time of the light, from blue (early) to red (late). Fewer sensors are drawn than the real tank has.
+        </figcaption>
+      </figure>
+    </header>
 
-  <!-- navbar include -->
-  <div id="navbar-include">
+    <section class="mt-24" aria-labelledby="areas">
+      <h2 id="areas" class="text-2xl font-semibold text-gray-950 dark:text-white sm:text-3xl">What I work on</h2>
+      <div class="areas mt-8">
+        <article>
+          <h3>Upward-going muons</h3>
+          <div>
+            <p>Simulation, event reconstruction and neutrino-physics analysis. A muon keeps roughly the direction of its neutrino, so its track points back to the source, and may one day point to dark matter in the Sun or in the Galactic Centre.</p>
+            <a href="/#event">Watch a muon cross the tank <Icon name="tabler:arrow-right" /></a>
+          </div>
+        </article>
+        <article>
+          <h3>Machine learning</h3>
+          <div>
+            <p>Machine-learning and deep-learning methods for particle reconstruction and detector-response studies. Unrolled, an event is an image, and a network can learn what made the pattern.</p>
+            <a href="/#learn">Try a network in your browser <Icon name="tabler:arrow-right" /></a>
+          </div>
+        </article>
+        <article>
+          <h3>Detector calibration</h3>
+          <div>
+            <p>Calibration methods for water-Cherenkov detectors. My poster covers the energy-scale cross-calibration of Hyper-Kamiokande with a deuterium–tritium neutron generator.</p>
+            <a href="/hkposter">See the poster <Icon name="tabler:arrow-right" /></a>
+          </div>
+        </article>
+        <article>
+          <h3>Scientific software</h3>
+          <div>
+            <p>Reproducible software for simulation, data processing and analysis, so that a result can be run again and checked.</p>
+            <a href="/skills">Tools I use <Icon name="tabler:arrow-right" /></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="mt-24 grid gap-x-14 gap-y-6 lg:grid-cols-[1fr_1.6fr]" aria-labelledby="atlas">
+      <h2 id="atlas" class="text-2xl font-semibold text-gray-950 dark:text-white sm:text-3xl">Before: dark matter with ATLAS</h2>
+      <div class="leading-7 text-gray-600 dark:text-gray-300">
+        <p>
+          My MSc thesis at Mohammed V University in Rabat was on the statistical combination of invisible Higgs decays in vector boson fusion with the ATLAS detector at CERN. If a Higgs boson decays into dark matter, the detector sees two jets and missing momentum.
+        </p>
+        <p class="mt-4">I developed validation scripts for all contributing channels and contributed to the full combination analysis.</p>
+        <a href="/#atlas" class="more mt-4">See the ATLAS chapter <Icon name="tabler:arrow-right" /></a>
+      </div>
+    </section>
+
+    <section class="mt-24" aria-labelledby="papers">
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <h2 id="papers" class="text-2xl font-semibold text-gray-950 dark:text-white sm:text-3xl">Paper and poster</h2>
+        <a href="/publications" class="more">All publications <Icon name="tabler:arrow-right" /></a>
+      </div>
+      <div class="mt-8 grid gap-5 md:grid-cols-2">
+        <a href="/hkpaper" class="surface paper">
+          <span>Journal article, 2026</span>
+          <strong>Sensitivity of the Hyper-Kamiokande experiment to neutrino oscillation parameters using accelerator neutrinos</strong>
+          <span>Hyper-Kamiokande Collaboration, The European Physical Journal C 86(2)</span>
+        </a>
+        <a href="/hkposter" class="surface paper">
+          <span>Conference poster</span>
+          <strong>Energy scale cross-calibration of Hyper-Kamiokande detector using Deuterium-Tritium neutron generator</strong>
+          <span>First African Conference of High Energy Physics</span>
+        </a>
+      </div>
+    </section>
   </div>
-
-  <div class="spacer-div-3 hidden-xs hidden-xs"></div>
-
-  <!-- Main content    -->
-  <div id="main-container" class="container">
-
-    <div class="row">
-      <div class="col-sm-12">
-        <h1>Research</h1>
-        <p>My research combines particle-physics simulation, detector-aware reconstruction, and data-driven software analysis.</p>
-
-        <p>My PhD work in the Department of Physics at Ibn-Tofail University focuses on the simulation and reconstruction of upward-going muons for neutrino-physics studies with the Hyper-Kamiokande experiment. I also investigate machine-learning and deep-learning methods for particle reconstruction, detector calibration, and robust software-based analysis workflows.</p>
-
-        <p>Before my PhD, I worked on the ATLAS experiment at CERN. My MSc thesis at Mohammed V University in Rabat was on the statistical combination of invisible Higgs decays in vector boson fusion with the ATLAS detector, a search for dark matter. I developed validation scripts for all contributing channels and contributed to the full combination analysis.</p>
-
-        <p>I focus specifically in these areas:</p>
-
-        <!-- List of Research interests -->
-        <ul class="push-down-1 list-unstyled">
-          <li><strong>Upward-going muons</strong>&mdash;Simulation, event reconstruction, and neutrino-physics analysis</li>
-          <li><strong>Machine learning</strong>&mdash;ML/DL applications to particle reconstruction and detector-response studies</li>
-          <li><strong>Detector calibration</strong>&mdash;Calibration methods for water-Cherenkov detectors</li>
-          <li><strong>Scientific software</strong>&mdash;Reproducible software analysis, simulation, and data-processing pipelines</li>
-        </ul>
-
-        <!-- Publication
-        <h3 class="push-down-4"><span>Select Publications</span></h3>
-
-        <h5>Published Papers</h5>
-
-        <ul class="publications">
-          <li>LastName, P., & Lastname, Q. (1999). <em>Book title goes here</em> (2nd ed.) City, CA: Publishing House.</li>
-          <li>Lastname, X. (1999). Article title. <em>Journal Title, 33</em>(5), 100-110. doi:10.1099/1525.1999.12</li>
-          <li>Lastname, X. (1999). Article title. <em>Journal Title, 33</em>(5), 100-110. doi:10.1099/1525.1999.12</li>
-          <li>Lastname, X. (1999). Article title. <em>Journal Title, 33</em>(5), 100-110. doi:10.1099/1525.1999.12</li>
-        </ul>
-
-        <h5>Submitted for Publication</h5>
-
-        <ul class="publications">
-          <li>LastName, P., & Lastname, Q. (1999). <em>Book title goes here</em> (2nd ed.) City, CA: Publishing House.</li>
-          <li>Lastname, X. (1999). Article title. <em>Journal Title, 33</em>(5), 100-110. doi:10.1099/1525.1999.12</li>
-          <li>Lastname, X. (1999). Article title. <em>Journal Title, 33</em>(5), 100-110. doi:10.1099/1525.1999.12</li>
-          <li>Lastname, X. (1999). Article title. <em>Journal Title, 33</em>(5), 100-110. doi:10.1099/1525.1999.12</li>
-        </ul>
-
-        <h5>Working Papers</h5>
-
-        <ul class="publications">
-          <li>LastName, P., & Lastname, Q. (1999). <em>Book title goes here</em> (2nd ed.) City, CA: Publishing House.</li>
-          <li>Lastname, X. (1999). Article title. <em>Journal Title, 33</em>(5), 100-110. doi:10.1099/1525.1999.12</li>
-          <li>Lastname, X. (1999). Article title. <em>Journal Title, 33</em>(5), 100-110. doi:10.1099/1525.1999.12</li>
-          <li>Lastname, X. (1999). Article title. <em>Journal Title, 33</em>(5), 100-110. doi:10.1099/1525.1999.12</li>
-        </ul> -->
-
-  <!-- Back-to-top button -->
-  <a role="button" id="topper" data-toggle="tooltip" data-placement="top" title="Top" class="btn scroll-link" href="#top"><i class="fa fa-fw fa-2x fa-caret-up" aria-hidden="true"></i></a>
-
-  <!-- footer include -->
-  <div w3-include-html="footer.html"></div>
-
-  <!-- jQuery -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-
-  <!-- Bootstrap JS Library -->
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
-
-  <!-- html file include script | used for navbar and footer -->
-  <script>
-    import '../../lib/utils';
-  </script>
-  <script>
-    import { w3IncludeHTML } from "../../lib/utils";
-    w3IncludeHTML(() => {console.log("called")})
-  </script>
-  </div>
-</div>
-</div>
 </Layout>
 
+<style>
+  @reference "../styles/global.css";
+
+  /* The tank is dark inside, in both themes. */
+  .event { @apply min-w-0; }
+  .event-panel { @apply relative overflow-hidden rounded-2xl p-4 sm:p-6; background: #07090f; box-shadow: inset 0 0 0 1px rgb(125 180 255 / 0.14); }
+  .event svg { @apply block h-auto w-full; }
+  .event path[data-bin] { transition: opacity 0.18s linear; }
+  .event path.is-later { opacity: 0; }
+  .part { @apply absolute left-0 font-mono text-xs; color: #8d94ae; }
+  .clock { @apply mt-4 flex items-center gap-4 text-sm; color: #dce0ec; }
+  .clock[hidden] { display: none; }
+  .clock button { @apply cursor-pointer rounded-lg px-3 py-2 font-medium; background: rgb(125 180 255 / 0.14); }
+  .clock button:hover { background: rgb(125 180 255 / 0.26); }
+  .clock output { @apply w-16 shrink-0 text-right font-mono text-xs tabular-nums; }
+  .clock input { @apply h-6 min-w-0 flex-1 cursor-pointer appearance-none bg-transparent; }
+  .clock input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--ramp)); }
+  .clock input::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--ramp)); }
+  .clock input::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; background: #fff; }
+  .clock input::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: #fff; }
+
+  .areas article { @apply grid gap-x-14 gap-y-3 border-t border-gray-300/80 py-7 dark:border-white/10 lg:grid-cols-[1fr_1.6fr]; }
+  .areas h3 { @apply text-xl font-semibold text-gray-950 dark:text-white; }
+  .areas p { @apply leading-7 text-gray-600 dark:text-gray-300; }
+  .areas a, .more { @apply inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-300; }
+  .areas a { @apply mt-3; }
+  .areas a :global(svg), .more :global(svg) { @apply h-4 w-4; }
+
+  .paper { @apply flex flex-col gap-3 p-6 text-sm text-gray-600 transition-colors hover:border-emerald-500 dark:text-gray-400 dark:hover:border-emerald-400; }
+  .paper strong { @apply text-lg font-semibold leading-snug text-gray-950 dark:text-white; }
+</style>
+
+<script>
+  // Play the event once when it comes into view; after that the reader has the clock.
+  const fig = document.querySelector<HTMLElement>('[data-event]');
+  if (fig) {
+    const slider = fig.querySelector<HTMLInputElement>('[data-time]')!;
+    const now = fig.querySelector<HTMLOutputElement>('[data-now]')!;
+    const paths = [...fig.querySelectorAll<SVGPathElement>('path[data-bin]')];
+    const bins = Number(fig.dataset.bins), t0 = Number(fig.dataset.tmin), t1 = Number(fig.dataset.tmax);
+    let frame = 0;
+
+    const show = (v: number) => {
+      for (const p of paths) p.classList.toggle('is-later', Number(p.dataset.bin) >= v);
+      const text = `${Math.round(t0 + ((t1 - t0) * v) / bins)} ns`;
+      now.textContent = text;
+      slider.setAttribute('aria-valuetext', text);
+    };
+    const play = () => {
+      cancelAnimationFrame(frame);
+      const start = performance.now();
+      const step = (t: number) => {
+        const v = Math.min(bins, Math.max(0, Math.floor(((t - start) / 3200) * bins)));
+        slider.value = String(v);
+        show(v);
+        if (v < bins) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    };
+
+    fig.querySelector<HTMLElement>('[data-clock]')!.hidden = false;
+    show(bins);
+    slider.addEventListener('input', () => { cancelAnimationFrame(frame); show(Number(slider.value)); });
+    fig.querySelector('[data-play]')!.addEventListener('click', play);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      new IntersectionObserver((entries, seen) => {
+        if (entries.some((e) => e.isIntersecting)) { seen.disconnect(); play(); }
+      }, { threshold: 0.4 }).observe(fig);
+    }
+  }
+</script>
