@@ -67,7 +67,8 @@ export const coneDir = (psi: number): V3 => {
   ];
 };
 
-export function simulate() {
+/** The PMTs on the wall: a (φ, z) grid on the barrel, a square grid on each cap. */
+export function layout() {
   const pmts: Pmt[] = [];
   const nPhi = Math.round((2 * Math.PI * R) / SPACING);
   const nZ = Math.round((2 * HH) / SPACING);
@@ -90,6 +91,11 @@ export function simulate() {
       }
     }
   }
+  return { pmts, caps, nPhi, nZ };
+}
+
+export function simulate() {
+  const { pmts, caps, nPhi, nZ } = layout();
   const pmtAt = (x: number, y: number, z: number) => {
     if (Math.abs(z) > HH - 1e-6) return caps.get(`${z > 0 ? 1 : -1}:${Math.round(x / SPACING)}:${Math.round(y / SPACING)}`);
     const phi = (Math.atan2(y, x) + 2 * Math.PI) % (2 * Math.PI);

@@ -9,9 +9,10 @@
 //   5 event            scroll = time: the muon crosses the tank
 //   6 calibration      a light source in the empty tank
 //   7 reconstruction   the tank unrolls into the image a network reads
-//   8 trace back       from the muon to its possible sources
+//   8 learn            a neural network reconstructs new muons, live (TensorFlow.js)
+//   9 trace back       from the muon to its possible sources
 // In the code V is this chapter number plus the progress through it. U is the same without the
-// ATLAS stop: it waits at 3.8 while the camera is at CERN, so event = 4, calibration = 5, ...
+// ATLAS and learn stops: it waits at 3.8 and at 6.95 meanwhile, so event = 4, calibration = 5, ...
 // Sizes and distances between the sets are not to scale. The detector event is the toy
 // simulation in hyperk.ts.
 import {
@@ -33,6 +34,8 @@ const CHORD = 2 * RE * Math.cos(ZENITH); // path of the neutrino inside the Eart
 const S_SUN = -2700;
 const SUN = along(S_SUN);
 const SUN_R = 150;
+/** An event from the network's stop (see muonLab.ts), in detector coordinates. */
+export type LabEvent = { q: Float32Array; t: Float32Array; dir: V3; entry: V3; length: number; netDir: V3; near: V3; error: number; fresh: boolean };
 const polar = (az: number, el: number, r: number): V3 => [r * Math.cos(el) * Math.cos(az), r * Math.cos(el) * Math.sin(az), r * Math.sin(el)];
 const GC = polar(AZ + Math.PI - 0.34, -0.2, 15000);
 const BH_R = 70; // drawn radius of the shadow of Sgr A*
@@ -57,6 +60,7 @@ const STOPS: Stop[] = [
   { target: [-4, 6, -8], az: AZ + 2.28, el: 0.2, w: 108, h: 122, side: 1, hop: true },
   { target: [0, 0, 0], az: AZ + 2.8, el: 0.34, w: 94, h: 108, side: -1 },
   { target: flatCentre, az: AZ + Math.PI, el: 0, w: 232, h: 240, side: 1, phone: [0.34, 0.255] },
+  { target: [0, 0, 0], az: AZ + 2 * Math.PI - 1.5, el: 0.3, w: 98, h: 108, side: -1, phone: [0.36, 0.25] },
   { target: [-140 * DIR[0], -140 * DIR[1], -60], az: AZ + 2 * Math.PI - 0.27, el: 0.34, w: 520, h: 620, side: 1, phone: [0.34, 0.17] },
 ];
 
@@ -572,6 +576,37 @@ export function mountNeutrinoJourney(root: HTMLElement) {
     m.scale.set(1, Math.max(0.01, b - a), 1);
   };
   const muRock = tube(0.2), muWater = tube(0.36), muOut = tube(0.2);
+  // the network's stop: the true track (white) and the network's answer (green)
+  const trueTube = tube(0.32), netTube = tube(0.5);
+  netTube.material.color.set(0x3dffa0);
+  const up = new Vector3(0, 1, 0), heading = new Vector3();
+  const lay = (m: Mesh, from: V3, d: V3, a: number, b: number) => {
+    m.quaternion.setFromUnitVectors(up, heading.set(...d));
+    m.position.set(from[0] + d[0] * a, from[1] + d[1] * a, from[2] + d[2] * a);
+    m.scale.set(1, Math.max(0.01, b - a), 1);
+  };
+  let lab: (LabEvent & { at: number }) | null = null, shownLab: LabEvent | null = null;
+  const own = { t: tubes.getAttribute('iT').array.slice(), q: tubes.getAttribute('iQ').array.slice(), c: tubes.getAttribute('iColor').array.slice() };
+  /** Puts an event from the lab into the tank, or the page's own event back (null). */
+  function showEvent(e: LabEvent | null) {
+    if (e === shownLab) return;
+    shownLab = e;
+    const [T, Q, Col] = ['iT', 'iQ', 'iColor'].map((k) => tubes.getAttribute(k) as InstancedBufferAttribute);
+    if (!e) { T.array.set(own.t); Q.array.set(own.q); Col.array.set(own.c); }
+    else for (let i = 0; i < pmts.length; i++) {
+      T.array[i] = e.q[i] ? e.t[i] : 1e6;
+      Q.array[i] = e.q[i] ? Math.min(1, Math.max(0.05, Math.sqrt(e.q[i] / 60))) : 0;
+      const c = timeColour(e.q[i] ? clamp((e.t[i] + 10) / 370) : 0);
+      Col.setXYZ(i, c[0] / 255, c[1] / 255, c[2] / 255);
+    }
+    for (const a of [T, Q, Col]) a.needsUpdate = true;
+  }
+  root.addEventListener('muonlab', (ev) => {
+    const e = (ev as CustomEvent<LabEvent>).detail;
+    // while it trains, the same event comes back with a new answer: do not replay the light
+    lab = { ...e, at: !e.fresh && lab ? Math.min(lab.at, performance.now() - 2000) : performance.now() };
+    if (!e.fresh && shownLab) shownLab = lab; // the hits are already in the tank
+  });
   const calShell = add(new Mesh(new SphereGeometry(1, 48, 32), new ShaderMaterial({ ...glowing, vertexShader: SPHERE_VERT, fragmentShader: RIM_FRAG, uniforms: { uColor: { value: new Vector3(0.45, 0.85, 1) }, uAlpha: num(0), uPow: num(2.2) } })), 8);
   calShell.position.set(...SRC);
 
@@ -628,7 +663,8 @@ export function mountNeutrinoJourney(root: HTMLElement) {
       v = metres(Math.exp(mix(Math.log(DIST[i]), Math.log(DIST[i + 1]), w)));
     } else if (U < 5.0) { k = 'Event clock · scroll = time'; v = `${tau < 0 ? '−' : '+'}${Math.abs(tau).toFixed(0)} ns`; }
     else if (U < 6.0) { k = 'Calibration pulse'; v = `${Math.max(0, u.uCalT.value).toFixed(0)} ns after the flash`; }
-    else if (U < 7.0) { k = 'Unrolling the tank'; v = `${Math.round(u.uRoll.value * 100)} %`; }
+    else if (V < 8) { k = 'Unrolling the tank'; v = `${Math.round(u.uRoll.value * 100)} %`; }
+    else if (V < 8.95) { k = 'Network against truth'; v = lab ? `${lab.error.toFixed(1)}° apart` : '…'; }
     else { k = 'Muon direction'; v = `${90 - deg}° below the horizon`; }
     if (readKey && readKey.textContent !== k) readKey.textContent = k;
     if (readVal && readVal.textContent !== v) readVal.textContent = v;
@@ -646,7 +682,7 @@ export function mountNeutrinoJourney(root: HTMLElement) {
   };
   /** 0 → 1 while the camera flies from stop i−1 to stop i. */
   const blend = (U: number, i: number) => ramp(U, i - 0.2, i + 0.2);
-  const withoutAtlas = (V: number) => (V < 3.8 ? V : V < 4.8 ? 3.8 : V - 1);
+  const withoutAtlas = (V: number) => (V < 3.8 ? V : V < 4.8 ? 3.8 : V < 7.95 ? V - 1 : V < 8.95 ? 6.95 : V - 2);
 
   let yaw = 0, pitch = 0;
   const target = new Vector3(), v = new Vector3();
@@ -669,7 +705,7 @@ export function mountNeutrinoJourney(root: HTMLElement) {
     // slow drift inside a chapter, so that nothing ever stands still
     const drift = reduced.matches ? 0 : 1;
     const local = V - Math.floor(V) - 0.5;
-    const calm = 1 - window4(U, 5.95, 6.15, 6.85, 7.05); // face the flat image squarely
+    const calm = 1 - window4(U, 5.95, 6.15, 6.75, 6.9); // face the flat image squarely
     const az = mix(a.az, b.az, w) + yaw + drift * calm * (0.05 * Math.sin(t * 0.21) + 0.16 * local * (1 - 4 * local * local));
     const el = clamp(mix(a.el, b.el, w) + pitch + drift * calm * 0.02 * Math.sin(t * 0.17), -1.4, 1.4);
     d *= 1 - 0.12 * drift * clamp(U - 0.5) * (1 - ramp(U, 1.8, 2.2)); // creep towards the black hole
@@ -702,7 +738,7 @@ export function mountNeutrinoJourney(root: HTMLElement) {
     nDots = 0;
 
     // Galaxy
-    const far = 1 - window4(U, 3.0, 3.6, 6.8, 7.2);
+    const far = 1 - window4(U, 3.0, 3.6, 6.95, 7.2);
     galaxy.visible = far > 0.01;
     const gm = galaxy.userData.mat as ShaderMaterial;
     gm.uniforms.uAlpha.value = far;
@@ -714,7 +750,7 @@ export function mountNeutrinoJourney(root: HTMLElement) {
     setAlpha(gcRays, 0.9 * window4(U, 1.1, 1.4, 1.95, 2.3));
 
     // Sun: χ falls in, sinks to the core, annihilates every few seconds
-    const s = 1 - window4(U, 3.7, 4.0, 6.9, 7.1);
+    const s = 1 - window4(U, 3.7, 4.0, 6.95, 7.12);
     const sunNear = window4(U, 1.7, 2.05, 2.95, 3.2);
     sun.visible = corona.visible = s > 0.01 && U > 1.5;
     setAlpha(corona, 0.95 * s);
@@ -768,9 +804,23 @@ export function mountNeutrinoJourney(root: HTMLElement) {
     u.uAlpha.value = det;
     const tau0 = S_VERTEX / C;
     const tau = U < 5 ? mix(tau0, tMax * 1.02, clamp((U - 4.2) / 0.58)) : tMax * 1.02;
-    u.uT.value = tau;
-    u.uHits.value = 1 - window4(U, 4.95, 5.12, 5.9, 6.05);
-    const roll = window4(U, 6.08, 6.42, 6.88, 7.12);
+    // the hits fade out while the simulated event is exchanged for one from the network's lab
+    const learn = window4(V, 7.94, 8.02, 8.9, 8.97);
+    showEvent(V > 7.94 && V < 8.97 ? lab : null);
+    const since = lab ? (reduced.matches ? 9 : (performance.now() - lab.at) / 1000) : 0;
+    u.uT.value = shownLab ? mix(-40, 520, clamp(since / 1.4)) : tau;
+    u.uHits.value = (1 - window4(U, 4.95, 5.12, 5.9, 6.05)) * (shownLab ? learn : 1 - window4(V, 7.86, 7.94, 8.97, 9.05));
+    const answer = shownLab ? learn : 0;
+    trueTube.visible = netTube.visible = answer > 0.01;
+    if (answer > 0.01 && lab) {
+      const grown = clamp(since / 1.1), told = clamp((since - (lab.fresh ? 1.3 : 0)) / 0.4);
+      lay(trueTube, lab.entry, lab.dir, -14, mix(-14, lab.length + 14, grown));
+      const s0 = dot3(lab.entry, lab.dir); // both tracks are drawn over the same stretch
+      lay(netTube, lab.near, lab.netDir, s0 - 14, mix(s0 - 14, s0 + lab.length + 14, told));
+      trueTube.material.opacity = 0.9 * answer;
+      netTube.material.opacity = 0.85 * answer * told;
+    }
+    const roll = window4(U, 6.08, 6.42, 6.76, 6.93);
     u.uRoll.value = roll;
     setAlpha(frame, 0.16 * det * (1 - clamp(roll * 4)));
 
@@ -813,8 +863,8 @@ export function mountNeutrinoJourney(root: HTMLElement) {
     }
 
     // Reconstruction: the network's window, then the fitted edge of the light
-    const flat = window4(U, 6.4, 6.46, 6.84, 6.9);
-    uFit.value = window4(U, 6.55, 6.7, 6.84, 6.9);
+    const flat = window4(U, 6.4, 6.46, 6.7, 6.76);
+    uFit.value = window4(U, 6.5, 6.6, 6.7, 6.76);
     fitMesh.visible = uFit.value > 0.004;
     setAlpha(scan, 0.7 * flat);
     if (scan.visible) {
@@ -893,7 +943,7 @@ export function mountNeutrinoJourney(root: HTMLElement) {
   let dragging: { id: number; x: number; y: number } | null = null;
   root.style.touchAction = 'pan-y';
   root.addEventListener('pointerdown', (ev) => {
-    if (ev.button !== 0 || (ev.target as Element).closest('a, button, p, h1, h2, img, dl')) return;
+    if (ev.button !== 0 || (ev.target as Element).closest('a, button, canvas[data-lab-image], canvas[data-lab-plot], p, h1, h2, img, dl')) return;
     dragging = { id: ev.pointerId, x: ev.clientX, y: ev.clientY };
     if (ev.pointerType === 'mouse') ev.preventDefault();
     root.classList.add('is-dragging');

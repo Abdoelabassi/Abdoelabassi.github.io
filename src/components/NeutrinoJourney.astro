@@ -59,6 +59,13 @@ const chapters = [
     facts: true,
   },
   {
+    id: 'learn', label: 'Deep learning', topic: 'TensorFlow.js · live', title: 'Teach a network to see', right: true, tall: true,
+    text: [
+      'A neural network is reconstructing muons right now, in your browser. Each one is simulated on the spot, so it has never seen it before. White is the true track, green is its answer.',
+    ],
+    lab: true,
+  },
+  {
     id: 'trace-back', label: 'Trace it back', topic: 'The question', title: 'Now point it back',
     text: [
       'A muon remembers where its neutrino came from, to within a few degrees at high energy. So follow the track backwards: out of the tank, through the Earth, to the sky.',
@@ -155,6 +162,21 @@ const pad = (i: number) => String(i).padStart(2, '0');
                 </svg>
                 <figcaption>Why combine? Each channel alone (blue) is vague. <b>Together</b> they give a sharper answer. Schematic, not real data.</figcaption>
               </figure>
+            )}
+            {c.lab && (
+              <div class="lab" data-lab>
+                <div class="lab-views">
+                  <canvas data-lab-image width="48" height="26" role="img" aria-label="The event as the network sees it"></canvas>
+                  <canvas data-lab-plot role="img" aria-label="Typical error while the network trains"></canvas>
+                </div>
+                <p class="lab-caption" data-lab-caption>What the network sees: the unrolled tank, 48 × 26 pixels.</p>
+                <div class="lab-buttons">
+                  <button type="button" data-lab-next disabled>New muon</button>
+                  <button type="button" data-lab-train disabled>Forget everything and train</button>
+                  <button type="button" data-lab-why aria-pressed="false" disabled>Where does it look?</button>
+                </div>
+                <p class="lab-status" data-lab-status aria-live="off">Loading TensorFlow.js…</p>
+              </div>
             )}
             {c.facts && (
               <dl class="facts">
@@ -310,6 +332,19 @@ const pad = (i: number) => String(i).padStart(2, '0');
   .combine .combined { stroke: var(--amber); stroke-width: 3; }
   .combine figcaption { font-size: 0.82rem; line-height: 1.45; color: var(--muted); }
   .combine b { font-weight: 600; color: var(--amber); }
+  .lab { margin-top: 1.2rem; }
+  .lab-views { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .lab canvas { width: 100%; height: 7.4rem; border-radius: 0.5rem; background: rgb(10 14 28 / 0.9); border: 1px solid rgb(255 255 255 / 0.12); }
+  .lab [data-lab-image] { image-rendering: pixelated; }
+  .lab-caption, .lab-status { font-size: 0.82rem; line-height: 1.45; color: var(--muted); }
+  .lab-caption { margin-top: 0.5rem; }
+  .lab-status { margin-top: 0.8rem; min-height: 2.9em; color: #eef1f8; font-variant-numeric: tabular-nums; }
+  .lab-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+  .lab button { padding: 0.5rem 0.9rem; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.28); font-size: 0.85rem; font-weight: 600; color: #fff; cursor: pointer; }
+  .lab button:hover:not(:disabled) { border-color: #fff; }
+  .lab button:disabled { opacity: 0.45; cursor: default; }
+  .lab button[data-lab-train] { background: var(--amber); border-color: var(--amber); color: #171003; }
+  .lab button[aria-pressed='true'] { background: rgb(255 189 87 / 0.2); border-color: var(--amber); }
   .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.8rem; }
   .links a {
     display: inline-flex;
@@ -374,7 +409,11 @@ const pad = (i: number) => String(i).padStart(2, '0');
     .chapter h2 { margin-top: 0.5rem; font-size: clamp(1.4rem, 5.4vh, 2.2rem); }
     .prose-line { margin-top: 0.5rem; font-size: clamp(0.8rem, 2.9vh, 1rem); line-height: 1.45; }
     .note, .facts, .links { margin-top: 0.7rem; }
-    .combine { display: none; }
+    .combine, .lab-caption { display: none; }
+    .lab { margin-top: 0.5rem; }
+    .lab canvas { height: clamp(3.6rem, 19vh, 7rem); }
+    .lab button { padding: 0.3rem 0.65rem; font-size: 0.72rem; }
+    .lab-status { margin-top: 0.4rem; font-size: 0.72rem; }
     .note, .facts p { font-size: 0.78rem; }
     .facts { padding-top: 0.6rem; gap: 0.3rem 1rem; }
     .facts dd { font-size: 1.05rem; }
@@ -392,6 +431,9 @@ const pad = (i: number) => String(i).padStart(2, '0');
     .chapter h2 { margin-top: 0.7rem; font-size: 2rem; }
     .note, .facts, .combine { margin-top: 0.9rem; }
     .combine svg { width: 8rem; }
+    .lab { margin-top: 0.8rem; }
+    .lab canvas { height: 6rem; }
+    .lab button { padding: 0.45rem 0.75rem; font-size: 0.8rem; }
     .facts { padding-top: 0.8rem; gap: 0.5rem 1.2rem; }
     .readout { left: 1.5rem; right: auto; top: 4.8rem; bottom: auto; align-items: flex-start; }
     .readout strong { font-size: 1.15rem; }
@@ -404,7 +446,7 @@ const pad = (i: number) => String(i).padStart(2, '0');
   .journey:not(.is-live) .chapter { height: auto; scroll-margin-top: 4rem; }
   .journey:not(.is-live) .note { display: none; }
   .journey:not(.is-live) .chapter-pin { position: relative; height: auto; min-height: 70vh; }
-  .journey:not(.is-live) .label, .journey:not(.is-live) .chapter-body::before { display: none; }
+  .journey:not(.is-live) .label, .journey:not(.is-live) .chapter-body::before, .journey:not(.is-live) .lab { display: none; }
   @media (prefers-reduced-motion: reduce) { .cue a :global(svg) { animation: none; } .chapter .note { display: none; } }
 </style>
 
@@ -413,7 +455,16 @@ const pad = (i: number) => String(i).padStart(2, '0');
   if (root) {
     // three.js is loaded separately so it never delays the text of the page
     import('../scripts/neutrinoJourney')
-      .then((m) => m.mountNeutrinoJourney(root))
+      .then((m) => {
+        m.mountNeutrinoJourney(root);
+        // TensorFlow.js is only downloaded when the visitor gets near its chapter
+        const near = new IntersectionObserver((seen) => {
+          if (!seen.some((e) => e.isIntersecting)) return;
+          near.disconnect();
+          import('../scripts/muonLab').then((l) => l.mountMuonLab(root));
+        }, { rootMargin: '100% 0px' });
+        near.observe(document.getElementById('learn')!);
+      })
       .catch((err) => console.warn('3D journey unavailable (WebGL needed):', err));
   }
 </script>
