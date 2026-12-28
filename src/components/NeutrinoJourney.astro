@@ -28,6 +28,14 @@ const chapters = [
     ],
   },
   {
+    id: 'atlas', label: 'ATLAS', topic: 'My MSc · ATLAS experiment', title: 'Looking for what is missing', right: true,
+    text: [
+      'The same dark matter might also be made on Earth, in proton collisions at CERN. If a Higgs boson decays into it, the ATLAS detector sees two jets on one side and nothing on the other. The missing momentum is the clue.',
+      'My master’s thesis was on the statistical combination of these searches for invisible Higgs decays. I wrote validation scripts for all the contributing channels and worked on the full combination.',
+    ],
+    combine: true,
+  },
+  {
     id: 'event', label: 'The event', topic: 'Upward-going muons · my PhD', title: 'A muon, going up', tall: true,
     text: [
       'Once in a while a muon neutrino hits the rock under Hyper-Kamiokande and makes a muon that flies up through the water, faster than light travels in it. It leaves a cone of Cherenkov light.',
@@ -59,6 +67,17 @@ const chapters = [
     end: true,
   },
 ];
+// Schematic of a statistical combination: the log-likelihood curves of the channels add up, so
+// the combined curve is their sum and always the narrowest. Not real data.
+const channels = [{ m: 0.42, s: 1 }, { m: -0.5, s: 1.45 }, { m: 0.9, s: 1.8 }];
+const weight = channels.reduce((a, c) => a + 1 / c.s ** 2, 0);
+const combined = { m: channels.reduce((a, c) => a + c.m / c.s ** 2, 0) / weight, s: 1 / Math.sqrt(weight) };
+const curve = ({ m, s }: { m: number; s: number }) =>
+  Array.from({ length: 81 }, (_, i) => -3.2 + i * 0.08)
+    .map((x) => [x, ((x - m) / s) ** 2] as const)
+    .filter(([, y]) => y <= 4.2)
+    .map(([x, y], i) => `${i ? 'L' : 'M'}${(130 + x * 40).toFixed(1)} ${(82 - y * 18).toFixed(1)}`)
+    .join('');
 const rail = [{ id: 'top-of-story', label: 'Start' }, ...chapters];
 const pad = (i: number) => String(i).padStart(2, '0');
 ---
@@ -83,6 +102,9 @@ const pad = (i: number) => String(i).padStart(2, '0');
     <div class="label is-below" data-label="sgr"><span>Sagittarius A*<br /><i>the Galactic Centre</i></span></div>
     <div class="label is-below" data-label="sun"><span>χχ → W⁺W⁻ → ν<sub>μ</sub></span></div>
     <div class="label" data-label="kenitra"><span>Kenitra<br /><i>where I work</i></span></div>
+    <div class="label" data-label="cern"><span>CERN<br /><i>ATLAS</i></span></div>
+    <div class="label is-below" data-label="jets"><span>a jet</span></div>
+    <div class="label" data-label="missing"><span>H → χχ <i>unseen</i></span></div>
     <div class="label" data-label="kamioka"><span>Kamioka<br /><i>Hyper-Kamiokande</i></span></div>
     <div class="label" data-label="osc"><span>ν<sub>μ</sub> ⇄ <b>ν<sub>τ</sub></b></span></div>
     <div class="label is-left" data-label="vertex"><span>ν<sub>μ</sub> N → μ⁻ X <i>in rock</i></span></div>
@@ -124,6 +146,16 @@ const pad = (i: number) => String(i).padStart(2, '0');
             <h2 id={`${c.id}-title`}>{c.title}</h2>
             {c.text.map((t) => <p class="prose-line">{t}</p>)}
             {c.note && <p class="note"><Icon name="tabler:clock-play" class="h-4 w-4 shrink-0" />{c.note}</p>}
+            {c.combine && (
+              <figure class="combine">
+                <svg viewBox="0 0 260 90" aria-hidden="true">
+                  <path d="M4 82H256" class="axis" />
+                  {channels.map((ch) => <path d={curve(ch)} class="channel" />)}
+                  <path d={curve(combined)} class="combined" />
+                </svg>
+                <figcaption>Why combine? Each channel alone (blue) is vague. <b>Together</b> they give a sharper answer. Schematic, not real data.</figcaption>
+              </figure>
+            )}
             {c.facts && (
               <dl class="facts">
                 <div><dt>Particle</dt><dd>muon</dd></div>
@@ -270,6 +302,14 @@ const pad = (i: number) => String(i).padStart(2, '0');
   .facts dt { font-size: 0.8rem; color: var(--muted); }
   .facts dd { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
   .facts p { grid-column: 1 / -1; font-size: 0.82rem; line-height: 1.5; color: var(--muted); }
+  .combine { display: flex; align-items: center; gap: 1.1rem; margin-top: 1.3rem; padding-top: 1rem; border-top: 1px solid rgb(255 255 255 / 0.16); }
+  .combine svg { width: 11rem; flex-shrink: 0; overflow: visible; }
+  .combine path { fill: none; stroke-width: 1.6; stroke-linecap: round; }
+  .combine .axis { stroke: rgb(255 255 255 / 0.25); stroke-width: 1; }
+  .combine .channel { stroke: #6fa5ff; opacity: 0.65; }
+  .combine .combined { stroke: var(--amber); stroke-width: 3; }
+  .combine figcaption { font-size: 0.82rem; line-height: 1.45; color: var(--muted); }
+  .combine b { font-weight: 600; color: var(--amber); }
   .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.8rem; }
   .links a {
     display: inline-flex;
@@ -334,6 +374,7 @@ const pad = (i: number) => String(i).padStart(2, '0');
     .chapter h2 { margin-top: 0.5rem; font-size: clamp(1.4rem, 5.4vh, 2.2rem); }
     .prose-line { margin-top: 0.5rem; font-size: clamp(0.8rem, 2.9vh, 1rem); line-height: 1.45; }
     .note, .facts, .links { margin-top: 0.7rem; }
+    .combine { display: none; }
     .note, .facts p { font-size: 0.78rem; }
     .facts { padding-top: 0.6rem; gap: 0.3rem 1rem; }
     .facts dd { font-size: 1.05rem; }
@@ -349,7 +390,8 @@ const pad = (i: number) => String(i).padStart(2, '0');
     .chapter-body::before { inset: -3.5rem -1.5rem -8rem; background: linear-gradient(transparent, rgb(4 6 12 / 0.85) 28%, rgb(4 6 12 / 0.92)); }
     .prose-line { margin-top: 0.7rem; font-size: 0.97rem; line-height: 1.5; }
     .chapter h2 { margin-top: 0.7rem; font-size: 2rem; }
-    .note, .facts { margin-top: 0.9rem; }
+    .note, .facts, .combine { margin-top: 0.9rem; }
+    .combine svg { width: 8rem; }
     .facts { padding-top: 0.8rem; gap: 0.5rem 1.2rem; }
     .readout { left: 1.5rem; right: auto; top: 4.8rem; bottom: auto; align-items: flex-start; }
     .readout strong { font-size: 1.15rem; }

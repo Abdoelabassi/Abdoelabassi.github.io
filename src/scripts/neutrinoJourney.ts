@@ -5,16 +5,19 @@
 //   1 galactic centre  dark matter halo, annihilation flashes, Sgr A*
 //   2 sun              captured dark matter annihilating in the core
 //   3 earth            the neutrino crosses the planet and changes flavour
-//   4 event            scroll = time: the muon crosses the tank
-//   5 calibration      a light source in the empty tank
-//   6 reconstruction   the tank unrolls into the image a network reads
-//   7 trace back       from the muon to its possible sources
+//   4 ATLAS            a Higgs boson that decays to nothing visible (my MSc)
+//   5 event            scroll = time: the muon crosses the tank
+//   6 calibration      a light source in the empty tank
+//   7 reconstruction   the tank unrolls into the image a network reads
+//   8 trace back       from the muon to its possible sources
+// In the code V is this chapter number plus the progress through it. U is the same without the
+// ATLAS stop: it waits at 3.8 while the camera is at CERN, so event = 4, calibration = 5, ...
 // Sizes and distances between the sets are not to scale. The detector event is the toy
 // simulation in hyperk.ts.
 import {
-  AdditiveBlending, BufferAttribute, BufferGeometry, CircleGeometry, ConeGeometry, CylinderGeometry, DoubleSide,
+  AdditiveBlending, BufferAttribute, BufferGeometry, CatmullRomCurve3, CircleGeometry, ConeGeometry, CylinderGeometry, DoubleSide,
   DynamicDrawUsage, Group, InstancedBufferAttribute, InstancedBufferGeometry, LineBasicMaterial, LineSegments,
-  Mesh, MeshBasicMaterial, Object3D, PerspectiveCamera, PlaneGeometry, Points, Scene, ShaderMaterial, SphereGeometry,
+  Mesh, MeshBasicMaterial, Object3D, PerspectiveCamera, PlaneGeometry, Points, Scene, ShaderMaterial, SphereGeometry, TubeGeometry,
   Vector3, WebGLRenderer,
 } from 'three';
 import {
@@ -43,14 +46,15 @@ const gauss = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI 
 // ---- camera stops: what to frame, and from where ----
 // phone: [share of the height for the picture, how far it is moved up, and right] in portrait
 // w, h: size that has to fit (world units); side: where the text is, so the subject moves away from it
-type Stop = { target: V3; az: number; el: number; w: number; h: number; side: 1 | -1; phone?: [number, number, number?] };
+type Stop = { target: V3; az: number; el: number; w: number; h: number; side: 1 | -1; phone?: [number, number, number?]; dive?: boolean; hop?: boolean };
 const flatCentre: V3 = [R * Math.cos(AZ), R * Math.sin(AZ), 0];
 const STOPS: Stop[] = [
   { target: GC, az: AZ + 0.55, el: 0.5, w: 960, h: 960, side: 1, phone: [0.52, 0.3, 0.27] },
   { target: GC, az: AZ + 0.1, el: 0.32, w: 600, h: 600, side: 1 },
   { target: SUN, az: AZ + 2.5, el: -0.2, w: 480, h: 480, side: -1 },
   { target: [EARTH[0], EARTH[1], EARTH[2] + 30], az: AZ + 1.7, el: 0.12, w: 2050, h: 2250, side: 1 },
-  { target: [-4, 6, -8], az: AZ + 2.28, el: 0.2, w: 108, h: 122, side: 1 },
+  { target: [0, 0, 0], az: AZ + 1.75, el: 0.24, w: 66, h: 40, side: -1, phone: [0.36, 0.235], dive: true }, // ATLAS, placed below
+  { target: [-4, 6, -8], az: AZ + 2.28, el: 0.2, w: 108, h: 122, side: 1, hop: true },
   { target: [0, 0, 0], az: AZ + 2.8, el: 0.34, w: 94, h: 108, side: -1 },
   { target: flatCentre, az: AZ + Math.PI, el: 0, w: 232, h: 240, side: 1, phone: [0.34, 0.255] },
   { target: [-140 * DIR[0], -140 * DIR[1], -60], az: AZ + 2 * Math.PI - 0.27, el: 0.34, w: 520, h: 620, side: 1, phone: [0.34, 0.17] },
@@ -152,6 +156,17 @@ const RAY_VERT = /* glsl */ `
     vec4 mv = modelViewMatrix * vec4(position * mix(uIn, uOut, f), 1.);
     vC = vec4(1., .74, .34, uAlpha * smoothstep(0., .08, f) * (1. - f));
     gl_PointSize = px(uOut * .012, -mv.z, 2., 26., vC.a);
+    gl_Position = projectionMatrix * mv;
+  }`;
+// The collision in ATLAS: everything appears as the particles reach it
+const HIT_VERT = /* glsl */ `
+  attribute vec4 aColor; attribute float aSize, aS; uniform float uAlpha, uHead; varying vec4 vC; ${SIZE}
+  void main() {
+    vC = aColor; vec4 mv = modelViewMatrix * vec4(position, 1.);
+    float age = uHead - aS;
+    vC.a *= uAlpha * smoothstep(0., .6, age);
+    vC.rgb = mix(vC.rgb, vec3(1.), .6 * exp(-max(age, 0.) / 3.));
+    gl_PointSize = px(aSize * (1. + .8 * exp(-max(age, 0.) / 3.)), -mv.z, 1.6, 60., vC.a);
     gl_Position = projectionMatrix * mv;
   }`;
 // The neutrino's path; inside the Earth its colour follows the muon/tau flavour content
@@ -393,6 +408,77 @@ export function mountNeutrinoJourney(root: HTMLElement) {
   const KENITRA = place(kenitra).map((x, i) => x + EARTH[i]) as V3;
   const KAMIOKA: V3 = [0, 0, HH + 25];
 
+  // ---- ATLAS at CERN, in metres (44 m long, 25 m high) ----
+  // local axes: x along the beam, z up
+  const CERN = place(geoVec(46.24, 6.05)).map((x, i) => x + EARTH[i]) as V3;
+  const BEAM_AZ = STOPS[4].az + 1.05;
+  STOPS[4].target = CERN;
+  const atlas = new Group();
+  atlas.position.set(...CERN);
+  atlas.rotation.z = BEAM_AZ;
+  scene.add(atlas);
+  const inAtlas = ([x, y, z]: V3): V3 => [CERN[0] + x * Math.cos(BEAM_AZ) - y * Math.sin(BEAM_AZ), CERN[1] + x * Math.sin(BEAM_AZ) + y * Math.cos(BEAM_AZ), CERN[2] + z];
+  const glass = (g: BufferGeometry, rgb: V3, a: number, pow: number) => {
+    const m = add(new Mesh(g, new ShaderMaterial({ ...glowing, side: DoubleSide, vertexShader: SPHERE_VERT, fragmentShader: RIM_FRAG, uniforms: { uColor: { value: new Vector3(...rgb) }, uAlpha: num(a), uPow: num(pow) } })), 6, atlas);
+    m.userData.a = a;
+    return m;
+  };
+  const coil = (x0: number, x1: number, r0: number, r1: number, radius: number) => {
+    const c = 1.1, p = [[x0 + c, r0], [x1 - c, r0], [x1, r0 + c], [x1, r1 - c], [x1 - c, r1], [x0 + c, r1], [x0, r1 - c], [x0, r0 + c]];
+    return new TubeGeometry(new CatmullRomCurve3(p.map(([x, r]) => new Vector3(x, 0, r)), true, 'catmullrom', 0.12), 120, radius, 10, true);
+  };
+  const barrelCoil = coil(-12.6, 12.6, 4.9, 10, 0.5), endCoil = coil(13.4, 18, 1.2, 5.2, 0.28);
+  const atlasParts: Mesh[] = [];
+  for (let k = 0; k < 8; k++) {
+    const m = glass(barrelCoil, [1, 0.62, 0.3], 0.62, 1.3);
+    m.rotation.x = ((k + 0.5) * Math.PI) / 4;
+    atlasParts.push(m);
+    for (const s of [0, Math.PI]) {
+      const e = glass(endCoil, [1, 0.62, 0.3], 0.4, 1.3);
+      e.rotation.set((k * Math.PI) / 4, 0, s, 'ZXY');
+      atlasParts.push(e);
+    }
+  }
+  for (const [r, half, a, rgb] of [[1.15, 3, 0.7, [0.6, 0.9, 1]], [2.2, 6.4, 0.5, [0.35, 0.65, 1]], [4.25, 6.1, 0.5, [0.3, 0.5, 1]]] as [number, number, number, V3][]) {
+    atlasParts.push(glass(new CylinderGeometry(r, r, 2 * half, 64, 1, true).rotateZ(Math.PI / 2), rgb, a, 1.7));
+  }
+  const wheel: number[] = [];
+  const ringAt = (x: number, r: number, n = 16) => {
+    for (let i = 0; i < n; i++) for (const j of [i, i + 1]) wheel.push(x, r * Math.cos((2 * Math.PI * j) / n), r * Math.sin((2 * Math.PI * j) / n));
+  };
+  for (const s of [-1, 1]) {
+    for (const r of [1.6, 5, 8.5, 12]) ringAt(s * 21.5, r);
+    for (let i = 0; i < 16; i++) for (const r of [1.6, 12]) wheel.push(s * 21.5, r * Math.cos((Math.PI * i) / 8), r * Math.sin((Math.PI * i) / 8));
+    for (const [x, r] of [[3, 1.15], [6.4, 2.2], [6.1, 4.25]]) ringAt(s * x, r, 64);
+  }
+  const wheels = add(new LineSegments(geo({ position: [wheel, 3] }), new LineBasicMaterial({ ...glowing, color: 0x7fa8ff })), 6, atlas);
+
+  // Vector boson fusion: two forward jets (|Δη| = 4) on one side, and a Higgs boson recoiling
+  // on the other that decays to dark matter. Nothing is recorded there.
+  const jetDir = (eta: number, phi: number): V3 => { const th = 2 * Math.atan(Math.exp(-eta)); return [Math.cos(th), Math.sin(th) * Math.cos(phi), Math.sin(th) * Math.sin(phi)]; };
+  const JETS = [jetDir(2.1, -2.2), jetDir(-1.9, -1.3)], CHIS = [jetDir(0.45, 1.05), jetDir(-0.35, 1.75)];
+  const atlasHits = (() => {
+    const pos: number[] = [], col: number[] = [], size: number[] = [], s: number[] = [];
+    const put = (d: V3, at: number, rgb: V3, a: number, sz: number, j = 0) => {
+      pos.push(d[0] * at + j * gauss(), d[1] * at + j * gauss(), d[2] * at + j * gauss()); col.push(...rgb, a); size.push(sz); s.push(at);
+    };
+    for (const jet of JETS) for (let i = 0; i < 16; i++) {
+      const d = unit([jet[0] + 0.05 * gauss(), jet[1] + 0.05 * gauss(), jet[2] + 0.05 * gauss()]);
+      for (let at = 0.2; at < 7; at += 0.13) put(d, at, [1, 0.78, 0.36], 0.75, 0.2);
+      const e = 3 + 7 * rand() ** 2; // energy left in the calorimeter
+      for (let k = 0; k < 14; k++) put(d, 7 + (e * k) / 14, k < 6 ? [0.35, 1, 0.75] : [1, 0.5, 0.3], 0.7 * (1 - k / 16), 0.75, 0.1);
+    }
+    for (let i = 0; i < 26; i++) { // soft particles from the rest of the protons
+      const d = jetDir(4 * rand() - 2, 2 * Math.PI * rand()), end = 0.8 + 1.6 * rand();
+      for (let at = 0.1; at < end; at += 0.12) put(d, at, [0.5, 0.75, 1], 0.4, 0.12);
+    }
+    for (const d of CHIS) for (let at = 1; at < 34; at += 0.9) put(d, at, [0.66, 0.36, 1], 1, 0.75);
+    return add(new Points(geo({ position: [pos, 3], aColor: [col, 4], aSize: [size, 1], aS: [s, 1] }), new ShaderMaterial({
+      ...glowing, vertexShader: HIT_VERT, fragmentShader: DOT_FRAG, uniforms: { uPx, uAlpha: num(0), uHead: num(-1) },
+    })), 9, atlas);
+  })();
+  const reach = (d: V3, r: number): V3 => inAtlas([d[0] * r, d[1] * r, d[2] * r]);
+
   // ---- the neutrino's path from the Sun, and the direction of the Galactic Centre ----
   const path = (from: V3, len: number, n: number, osc: number, pulse: number) => {
     const pos: number[] = [], s: number[] = [], d = unit([from[0] - ENTRY[0], from[1] - ENTRY[1], from[2] - ENTRY[2]]);
@@ -503,7 +589,11 @@ export function mountNeutrinoJourney(root: HTMLElement) {
 
   // ---- labels that follow points of the scene ----
   const mid = along(-CHORD * 0.5);
-  const LABELS: Record<string, { at: V3; from: number; to: number }> = {
+  const LABELS: Record<string, { at: V3; from: number; to: number; atlas?: true }> = {
+    // these two follow V instead of U
+    jets: { at: reach(JETS[0], 14), from: 4.25, to: 4.8, atlas: true },
+    missing: { at: reach(CHIS[0], 15), from: 4.25, to: 4.8, atlas: true },
+    cern: { at: CERN, from: 3.2, to: 3.8 },
     sgr: { at: [GC[0], GC[1], GC[2] - BH_R * 1.6], from: 1.15, to: 1.8 },
     sun: { at: [SUN[0], SUN[1], SUN[2] - SUN_R * 1.12], from: 2.2, to: 2.8 },
     kenitra: { at: KENITRA, from: 3.2, to: 3.8 },
@@ -530,9 +620,10 @@ export function mountNeutrinoJourney(root: HTMLElement) {
     return `${f(m)} m`;
   };
   const deg = Math.round((ZENITH * 180) / Math.PI);
-  function readout(U: number, tau: number) {
+  function readout(V: number, U: number, tau: number) {
     let k = 'Distance to the detector', v = '';
-    if (U < 4.12) {
+    if (V > 3.95 && V < 4.9) { k = 'LHC collision energy'; v = '13 TeV'; }
+    else if (U < 4.12) {
       const i = Math.min(3, Math.max(0, Math.round(U) - 1)), w = blend(U, i + 1);
       v = metres(Math.exp(mix(Math.log(DIST[i]), Math.log(DIST[i + 1]), w)));
     } else if (U < 5.0) { k = 'Event clock · scroll = time'; v = `${tau < 0 ? '−' : '+'}${Math.abs(tau).toFixed(0)} ns`; }
@@ -555,6 +646,7 @@ export function mountNeutrinoJourney(root: HTMLElement) {
   };
   /** 0 → 1 while the camera flies from stop i−1 to stop i. */
   const blend = (U: number, i: number) => ramp(U, i - 0.2, i + 0.2);
+  const withoutAtlas = (V: number) => (V < 3.8 ? V : V < 4.8 ? 3.8 : V - 1);
 
   let yaw = 0, pitch = 0;
   const target = new Vector3(), v = new Vector3();
@@ -563,19 +655,23 @@ export function mountNeutrinoJourney(root: HTMLElement) {
     const fw = wide() ? 0.58 : 0.96, fh = wide() ? 0.9 : s.phone?.[0] ?? 0.52;
     return Math.max(s.h / (K * fh), s.w / (K * (W / H) * fw));
   };
-  function placeCamera(U: number, t: number) {
-    const i = clamp(Math.round(U), 1, STOPS.length - 1);
-    let w = U < i - 0.2 ? 0 : blend(U, i);
+  function placeCamera(V: number, U: number, t: number) {
+    const i = clamp(Math.round(V), 1, STOPS.length - 1);
+    let w = V < i - 0.2 ? 0 : blend(V, i);
     if (reduced.matches) w = w < 0.5 ? 0 : 1;
     const a = STOPS[i - 1], b = STOPS[i];
-    target.set(mix(a.target[0], b.target[0], w), mix(a.target[1], b.target[1], w), mix(a.target[2], b.target[2], w));
+    const da = distFor(a), db = distFor(b);
+    let d = Math.exp(mix(Math.log(da), Math.log(db), w));
+    let k = w;
+    if (b.dive) k = 1 - (d - db) / (da - db); // keep the place we dive to in the picture
+    if (b.hop) { k = ramp(w, 0.25, 0.75); d *= Math.exp(3 * Math.sin(Math.PI * w) ** 2); } // up, over and down again
+    target.set(mix(a.target[0], b.target[0], k), mix(a.target[1], b.target[1], k), mix(a.target[2], b.target[2], k));
     // slow drift inside a chapter, so that nothing ever stands still
     const drift = reduced.matches ? 0 : 1;
-    const local = U - Math.floor(U) - 0.5;
+    const local = V - Math.floor(V) - 0.5;
     const calm = 1 - window4(U, 5.95, 6.15, 6.85, 7.05); // face the flat image squarely
     const az = mix(a.az, b.az, w) + yaw + drift * calm * (0.05 * Math.sin(t * 0.21) + 0.16 * local * (1 - 4 * local * local));
     const el = clamp(mix(a.el, b.el, w) + pitch + drift * calm * 0.02 * Math.sin(t * 0.17), -1.4, 1.4);
-    let d = Math.exp(mix(Math.log(distFor(a)), Math.log(distFor(b)), w));
     d *= 1 - 0.12 * drift * clamp(U - 0.5) * (1 - ramp(U, 1.8, 2.2)); // creep towards the black hole
     camera.position.set(target.x + d * Math.cos(el) * Math.cos(az), target.y + d * Math.cos(el) * Math.sin(az), target.z + d * Math.sin(el));
     camera.near = d * 0.02;
@@ -595,12 +691,13 @@ export function mountNeutrinoJourney(root: HTMLElement) {
     if (mat.uniforms?.uAlpha) mat.uniforms.uAlpha.value = a; else mat.opacity = a;
   };
 
-  function draw(U: number, t: number) {
+  function draw(V: number, t: number) {
     if (!W || !H) return;
     if (reduced.matches) t = 12; // a still picture per chapter
-    if (reduced.matches) U = Math.floor(U) + (Math.floor(U) === 0 ? 0.5 : 0.7);
+    if (reduced.matches) V = Math.floor(V) + (Math.floor(V) === 0 ? 0.5 : 0.7);
+    const U = withoutAtlas(V), away = 1 - ramp(V, 3.8, 3.95), back = ramp(V, 4.85, 5);
     uTime.value = t;
-    placeCamera(U, t);
+    placeCamera(V, U, t);
     stars.position.copy(camera.position);
     nDots = 0;
 
@@ -638,21 +735,35 @@ export function mountNeutrinoJourney(root: HTMLElement) {
     }
 
     // Earth
-    const e = window4(U, 2.6, 3.0, 3.75, 4.0) + ramp(U, 6.95, 7.25) * 0.75;
+    const e = window4(V, 2.6, 3.0, 3.9, 4.1) + 0.8 * window4(V, 4.84, 4.94, 5.02, 5.14) + ramp(U, 6.95, 7.25) * 0.75;
     earth.visible = e > 0.004;
     uEarth.value = e;
     shells.forEach((m) => setAlpha(m, m.userData.a * e));
-    const pin = window4(U, 3.05, 3.2, 3.75, 3.95), throb = 1 + 0.25 * Math.sin(t * 3);
+    const pin = window4(V, 3.05, 3.2, 3.8, 3.95), throb = 1 + 0.25 * Math.sin(t * 3);
     dot(KENITRA, 60 * throb, [1, 0.35, 0.3], pin);
+    dot(CERN, 60 * throb, [0.4, 0.7, 1], pin);
     dot(KAMIOKA, 60 * throb, AMBER, pin);
-    setAlpha(nuPath, window4(U, 2.5, 2.9, 5.0, 5.15) + ramp(U, 7.0, 7.3));
+    setAlpha(nuPath, window4(U, 2.5, 2.9, 5.0, 5.15) * (away + back) + ramp(U, 7.0, 7.3));
     (nuPath.material as ShaderMaterial).uniforms.uPulse.value = 1 - window4(U, 3.9, 4.0, 5, 5.2);
     (nuPath.material as ShaderMaterial).uniforms.uGrow.value = U < 4 ? ramp(U, 2.7, 3.35) : 1;
     setAlpha(gcPath, 0.6 * ramp(U, 7.15, 7.4));
     setAlpha(memory, 0.1 * ramp(U, 7.1, 7.4));
 
+    // ATLAS: protons meet every five seconds
+    const at = window4(V, 3.9, 4.12, 4.84, 4.93);
+    atlas.visible = at > 0.004;
+    if (atlas.visible) {
+      const c = t % 5, seen = 1 - ramp(c, 4.3, 5), head = (c - 1) * 16;
+      atlasParts.forEach((m) => setAlpha(m, m.userData.a * at));
+      setAlpha(wheels, 0.3 * at);
+      setAlpha(atlasHits, at * seen);
+      (atlasHits.material as ShaderMaterial).uniforms.uHead.value = head;
+      if (c < 1) for (const s of [-1, 1]) for (let j = 0; j < 8; j++) dot(inAtlas([s * ((1 - c) * 45 + j * 0.7), 0, 0]), 1.1 - 0.1 * j, WHITE, at * (1 - j / 8));
+      else dot(CERN, 1.2 + 9 * Math.exp(-(c - 1) * 6), WHITE, at * seen);
+    }
+
     // Detector
-    const det = ramp(U, 3.75, 4.05);
+    const det = ramp(U, 3.8, 4.05);
     tank.forEach((m) => { m.visible = det > 0.004; });
     u.uAlpha.value = det;
     const tau0 = S_VERTEX / C;
@@ -720,13 +831,13 @@ export function mountNeutrinoJourney(root: HTMLElement) {
     renderer.render(scene, camera);
 
     for (const l of labels) {
-      const a = window4(U, l.from, l.from + 0.08, l.to, l.to + 0.08);
+      const a = window4(l.atlas ? V : U, l.from, l.from + 0.08, l.to, l.to + 0.08) * (l.atlas || l.from > 3.8 ? 1 : away);
       l.el.style.opacity = a.toFixed(3);
       if (a < 0.01) continue;
       v.set(...l.at).project(camera);
       l.el.style.transform = `translate(${(((v.x + 1) / 2) * W).toFixed(1)}px, ${(((1 - v.y) / 2) * H).toFixed(1)}px)`;
     }
-    readout(U, tau);
+    readout(V, U, tau);
   }
 
   // ---- page: chapter text, rail, header ----
