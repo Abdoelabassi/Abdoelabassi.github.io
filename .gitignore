@@ -28,3 +28,5 @@ pnpm-debug.log*
 # private
 src/assets/cv-latex/
 
+# kept on this computer only
+book/
