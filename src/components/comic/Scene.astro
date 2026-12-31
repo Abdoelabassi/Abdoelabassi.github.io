@@ -1,0 +1,209 @@
+---
+// The panels that are drawn rather than made from photos.
+interface Props { name: string }
+const { name } = Astro.props;
+// repeatable scatter, so every build draws the same stars
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+const stars = (n: number, w: number, h: number) => Array.from({ length: n }, () => { const r = rnd(); return { x: +(rnd() * w).toFixed(1), y: +(rnd() * h).toFixed(1), r: +(0.8 + r * r * r * 3.2).toFixed(2) }; });
+const burst = (cx: number, cy: number, n: number, r0: number, r1: number) =>
+  Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2, d = Math.PI / n / 2; return `M${cx + Math.cos(a) * r0} ${cy + Math.sin(a) * r0}L${cx + Math.cos(a - d) * r1} ${cy + Math.sin(a - d) * r1}L${cx + Math.cos(a + d) * r1} ${cy + Math.sin(a + d) * r1}Z`; }).join('');
+const bursts: Record<string, [string, string, string]> = {
+  'burst-blue': ['#2f7fe0', '#8fd6ff', '#1a4fae'], 'burst-amber': ['#ffb52e', '#ffe58a', '#e8720c'], 'burst-night': ['#2a1a5e', '#6a3fc0', '#120a2e'],
+};
+const ink = '#14101c';
+const wave = (x0: number, y0: number, x1: number, y1: number, n: number, amp: number) => {
+  const dx = (x1 - x0) / n, dy = (y1 - y0) / n, L = Math.hypot(dx, dy), nx = (-dy / L) * amp, ny = (dx / L) * amp;
+  let d = `M${x0} ${y0}`;
+  for (let i = 0; i < n; i++) { const s = i % 2 ? -1 : 1; d += `Q${(x0 + dx * (i + .5) + nx * s).toFixed(1)} ${(y0 + dy * (i + .5) + ny * s).toFixed(1)} ${(x0 + dx * (i + 1)).toFixed(1)} ${(y0 + dy * (i + 1)).toFixed(1)}`; }
+  return d;
+};
+// photosensors on the far wall of the tank
+const tank = Array.from({ length: 13 }, (_, r) => Array.from({ length: 31 }, (_, c) => {
+  const x = 20 + c * 32, y = 20 + r * 42; const e = Math.hypot((x - 590) / 150, (y - 210) / 130); const on = Math.abs(e - 1) < .17;
+  return { x, y, on, hot: on && Math.abs(e - 1) < .09 };
+})).flat();
+---
+{bursts[name] && (
+  <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><pattern id={`p-${name}`} width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="6.5" cy="6.5" r="3.4" fill={bursts[name][2]} /></pattern></defs>
+    <rect width="600" height="400" fill={bursts[name][0]} />
+    <path d={burst(300, 220, 26, 70, 620)} fill={bursts[name][1]} />
+    <rect width="600" height="400" fill={`url(#p-${name})`} opacity=".32" />
+    <circle cx="300" cy="220" r="120" fill={bursts[name][1]} opacity=".55" />
+  </svg>
+)}
+
+{name === 'route' && (
+  <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="r-sea" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="6" cy="6" r="2.2" fill="#2f86c9" /></pattern>
+      <pattern id="r-land" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="6" cy="6" r="2.6" fill="#c9862b" /></pattern>
+    </defs>
+    <rect width="600" height="420" fill="#8fd0f0" /><rect width="600" height="420" fill="url(#r-sea)" opacity=".6" />
+    <g stroke={ink} stroke-width="4" stroke-linejoin="round">
+      {['#f3d27a', 'url(#r-land)'].map((f) => (<>
+        <path fill={f} d="M-10 430L40 398Q92 372 118 322Q142 292 190 306Q262 322 320 300Q390 286 430 300L470 440Z" />
+        <path fill={f} d="M118 268Q104 214 128 180Q176 164 232 178L262 176Q258 128 214 104Q240 84 286 92Q318 60 360 44L430 -10L640 -10L640 300Q590 236 548 214Q500 182 470 196Q420 212 382 196Q352 206 330 236Q300 282 236 284Q190 300 160 290Q134 290 118 268Z" />
+      </>))}
+    </g>
+    <g fill="none" stroke={ink} stroke-width="9" stroke-linecap="round"><path d="M136 336Q160 170 330 88" /><path d="M330 88Q420 84 462 150" /></g>
+    <g fill="none" stroke="#e5322d" stroke-width="5" stroke-dasharray="14 9" stroke-linecap="round"><path d="M136 336Q160 170 330 88" /><path d="M330 88Q420 84 462 150" /></g>
+    <g transform="translate(186 196) rotate(-58) scale(1.5)" stroke={ink} stroke-width="2.4" stroke-linejoin="round" fill="#fff"><path d="M-26 -3L14 -4Q26 -3 28 0Q26 3 14 4L-26 3Z" /><path d="M6 -3L-8 -24L-15 -24L-7 -3Z" /><path d="M6 3L-8 24L-15 24L-7 3Z" /><path d="M-20 -3L-28 -11L-32 -11L-27 0L-32 11L-28 11L-20 3Z" fill="#e5322d" /></g>
+    {[[136, 336, 'RABAT', 20, 26], [330, 88, 'PARIS', -40, -22], [462, 150, 'GENEVA', 16, 34]].map(([x, y, t, dx, dy]) => (
+      <g><circle cx={x} cy={y} r="11" fill="#ffe14d" stroke={ink} stroke-width="4" />
+        <text x={+x + +dx} y={+y + +dy} font-family="'Comic Bangers', Bangers, cursive" font-size="34" letter-spacing="1.5" fill="#fff" stroke={ink} stroke-width="7" paint-order="stroke" stroke-linejoin="round">{t}</text></g>
+    ))}
+  </svg>
+)}
+
+{name === 'arrive' && (
+  <svg viewBox="0 0 960 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="a-d" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="6.5" cy="6.5" r="3" fill="#4a35a0" /></pattern>
+      <pattern id="a-g" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="5.5" cy="5.5" r="3" fill="#0d1a12" /></pattern>
+      <radialGradient id="a-glow"><stop offset="0" stop-color="#eafcff" /><stop offset=".35" stop-color="#7fd4ff" /><stop offset="1" stop-color="#7fd4ff" stop-opacity="0" /></radialGradient>
+    </defs>
+    <rect width="960" height="620" fill="#19124a" /><rect width="960" height="620" fill="url(#a-d)" opacity=".7" />
+    {stars(70, 960, 330).map((s) => <circle cx={s.x} cy={s.y} r={s.r} fill="#fff7d8" />)}
+    <path d="M0 400L90 340L170 372L280 300L390 360L520 318L640 372L760 306L860 356L960 322V460H0Z" fill="#0c0824" />
+    <circle cx="490" cy="250" r="330" fill="url(#a-glow)" opacity=".85" />
+    <path d={burst(490, 440, 30, 90, 700)} fill="#bfeaff" opacity=".28" />
+    <!-- the magnet -->
+    <g stroke={ink} stroke-width="6" stroke-linejoin="round">
+      <rect x="652" y="356" width="60" height="70" fill="#cfd3da" /><rect x="856" y="356" width="60" height="70" fill="#cfd3da" />
+      <rect x="610" y="270" width="400" height="96" rx="12" fill="#2a8fd8" /><rect x="598" y="258" width="38" height="120" rx="8" fill="#1a5fa6" />
+      <path d="M640 290H960" stroke="#a5dcff" stroke-width="9" />
+    </g>
+    <text x="660" y="338" font-family="Space Grotesk, sans-serif" font-size="35" font-weight="600" fill="#fff">Accelerating Science</text>
+    <path d="M0 432Q240 408 480 426T960 420V620H0Z" fill="#2f6b3a" stroke={ink} stroke-width="6" />
+    <path d="M0 432Q240 408 480 426T960 420V620H0Z" fill="url(#a-g)" opacity=".55" />
+    <!-- the way up -->
+    <path d="M446 432Q490 414 534 432L560 620H420Z" fill="#dff7ff" stroke={ink} stroke-width="5" /><path d="M468 436Q490 428 512 436L526 620H454Z" fill="#7fd4ff" />
+    {[[380, 392, 20, 24], [330, 440, 14, -12], [590, 384, 18, -28], [560, 330, 11, 12], [400, 320, 10, 40], [642, 440, 13, 30]].map(([x, y, r, a]) => <path transform={`translate(${x} ${y}) rotate(${a}) scale(${r / 20})`} d="M-22 6L-10 -18L14 -16L24 4L6 20Z" fill="#7a5a34" stroke={ink} stroke-width="6" />)}
+  </svg>
+)}
+
+{name === 'through' && (
+  <svg viewBox="0 0 960 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="t-d" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="6.5" cy="6.5" r="3" fill="#33206e" /></pattern>
+      <pattern id="t-s" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="6" cy="6" r="3.2" fill="#ef6a10" /></pattern>
+      <pattern id="t-n" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="5" cy="5" r="3.3" fill="#071434" /></pattern>
+      <clipPath id="t-e"><circle cx="690" cy="300" r="190" /></clipPath>
+    </defs>
+    <rect width="960" height="460" fill="#150d3a" /><rect width="960" height="460" fill="url(#t-d)" />
+    {stars(60, 960, 460).map((s) => <circle cx={s.x} cy={s.y} r={s.r} fill="#fff7d8" />)}
+    <g stroke={ink} stroke-width="6"><path d={burst(40, 330, 22, 150, 250)} fill="#ffb52e" stroke-width="4" /><circle cx="40" cy="330" r="160" fill="#ffd83d" /></g>
+    <circle cx="40" cy="330" r="158" fill="url(#t-s)" opacity=".5" /><circle cx="10" cy="300" r="90" fill="#fff3b0" opacity=".7" />
+    <circle cx="690" cy="300" r="190" fill="#2f8fdc" stroke={ink} stroke-width="7" />
+    <g clip-path="url(#t-e)"><path d="M560 160Q640 110 720 150Q790 130 850 190L820 250Q760 230 730 262Q660 250 640 300Q590 280 600 240Q540 230 560 160ZM640 330Q720 300 780 350Q800 420 740 500L680 500Q640 420 640 330Z" fill="#5bb35a" stroke={ink} stroke-width="4" /><path d="M700 60Q640 300 720 520H980V60Z" fill="url(#t-n)" opacity=".75" /></g>
+    <path d={wave(205, 318, 806, 148, 26, 13)} fill="none" stroke={ink} stroke-width="11" stroke-linecap="round" />
+    <path d={wave(205, 318, 806, 148, 26, 13)} fill="none" stroke="#9ff0ff" stroke-width="5" stroke-linecap="round" />
+    <circle cx="808" cy="150" r="10" fill="#ff5a4d" stroke={ink} stroke-width="4" />
+    <text x="838" y="196" font-family="'Comic Bangers', Bangers, cursive" font-size="30" letter-spacing="1.5" fill="#fff" stroke={ink} stroke-width="7" paint-order="stroke">CERN</text>
+    <text x="20" y="342" font-family="'Comic Bangers', Bangers, cursive" font-size="38" letter-spacing="1.5" fill="#fff" stroke={ink} stroke-width="8" paint-order="stroke">THE SUN</text>
+  </svg>
+)}
+
+{name === 'flavours' && (
+  <svg viewBox="0 0 960 460" preserveAspectRatio="none" aria-hidden="true">
+    <defs><pattern id="f-d" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="6.5" cy="6.5" r="3" fill="#14101c" /></pattern>
+      <linearGradient id="f-l"><stop offset="0" stop-color="#2f7fe0" /><stop offset=".3" stop-color="#2f7fe0" /><stop offset=".42" stop-color="#ff9d1c" /><stop offset=".6" stop-color="#ff9d1c" /><stop offset=".74" stop-color="#e83e9c" /><stop offset="1" stop-color="#e83e9c" /></linearGradient></defs>
+    <rect width="960" height="460" fill="url(#f-l)" /><rect width="960" height="460" fill="url(#f-d)" opacity=".16" />
+    <path d={wave(-20, 268, 980, 268, 14, 90)} fill="none" stroke={ink} stroke-width="20" />
+    <path d={wave(-20, 268, 980, 268, 14, 90)} fill="none" stroke="#fff6d8" stroke-width="10" />
+  </svg>
+)}
+
+{name === 'leave' && (
+  <svg viewBox="0 0 960 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="l-d" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="7" cy="7" r="3.2" fill="#0b0726" /></pattern>
+      <linearGradient id="l-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120a3c" /><stop offset=".7" stop-color="#3a2390" /><stop offset="1" stop-color="#a24a9c" /></linearGradient>
+      <linearGradient id="l-t" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1cf" /><stop offset="1" stop-color="#ff8a1c" stop-opacity=".25" /></linearGradient>
+      <clipPath id="l-g"><path d="M230 800A200 200 0 1 1 570 800Z" /></clipPath>
+    </defs>
+    <rect width="960" height="840" fill="url(#l-s)" /><rect width="960" height="840" fill="url(#l-d)" opacity=".35" />
+    {stars(170, 960, 620).map((s) => <circle cx={s.x} cy={s.y} r={s.r} fill="#fff7d8" />)}
+    <path d="M664 190L700 204Q560 420 424 520L398 506Q560 370 664 190Z" fill="url(#l-t)" stroke={ink} stroke-width="5" stroke-linejoin="round" />
+    <path d="M0 700L120 660L260 690L420 650L640 690L800 652L960 688V840H0Z" fill="#0d0826" />
+    <g stroke={ink} stroke-width="6"><path d="M230 800A200 200 0 1 1 570 800Z" fill="#c9661c" /></g>
+    <g clip-path="url(#l-g)" fill="none">
+      {Array.from({ length: 24 }, (_, i) => <path d={`M190 ${512 + i * 14}Q400 ${496 + i * 14} 610 ${512 + i * 14}`} stroke={i % 2 ? '#ffd07a' : '#7c3208'} stroke-width="5" />)}
+      {[-150, -90, -30, 30, 90, 150].map((x) => <path d={`M${400 + x * .3} 490Q${400 + x * 1.35} 640 ${400 + x} 810`} stroke={ink} stroke-width="6" />)}
+    </g>
+    <path d="M0 790Q300 768 960 792V840H0Z" fill="#0a1c14" stroke={ink} stroke-width="6" />
+    <!-- a small figure, waving up -->
+    <g transform="translate(384 706)" stroke={ink} stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-7 78L-8 46M7 78L8 46" stroke="#20283c" stroke-width="13" /><path d="M-14 50L-12 12Q0 4 12 12L14 50Z" fill="#7d8a4a" /><path d="M12 16L26 -14" stroke="#33251f" stroke-width="9" /><path d="M-13 18L-19 42" stroke="#33251f" stroke-width="9" /><circle cx="0" cy="-6" r="11" fill="#c98d63" /><path d="M-11 -8Q-10 -20 1 -19Q12 -18 11 -8Q2 -13 -11 -8Z" fill={ink} /></g>
+  </svg>
+)}
+
+{name === 'question' && (
+  <svg viewBox="0 0 960 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><pattern id="q-d" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="7" cy="7" r="3.4" fill="#0b2a5e" /></pattern></defs>
+    <rect width="960" height="420" fill="#17489c" /><path d={burst(780, 180, 28, 60, 1000)} fill="#2a6fd0" /><rect width="960" height="420" fill="url(#q-d)" opacity=".5" />
+    <g transform="translate(790 160)" fill="none" stroke={ink} stroke-width="16"><ellipse rx="120" ry="42" transform="rotate(24)" /><ellipse rx="120" ry="42" transform="rotate(-38)" /></g>
+    <g transform="translate(790 160)" fill="none" stroke="#bfeaff" stroke-width="7"><ellipse rx="120" ry="42" transform="rotate(24)" /><ellipse rx="120" ry="42" transform="rotate(-38)" /></g>
+    <g stroke={ink} stroke-width="6"><circle cx="790" cy="160" r="33" fill="#ff5a4d" /><circle cx="898" cy="208" r="17" fill="#ffe14d" /></g>
+    <path d="M776 160H804" stroke="#fff" stroke-width="8" /><path d="M890 208H906M898 200V216" stroke={ink} stroke-width="5" />
+    <path d="M790 262V352M760 322L790 356L820 322" fill="none" stroke={ink} stroke-width="20" stroke-linecap="round" stroke-linejoin="round" /><path d="M790 262V352M760 322L790 356L820 322" fill="none" stroke="#ffe14d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="22 14" />
+  </svg>
+)}
+
+{name === 'trap' && (
+  <svg viewBox="0 0 520 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><pattern id="k-d" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="7" cy="7" r="3.2" fill="#1d5a49" /></pattern></defs>
+    <rect width="520" height="620" fill="#7fd6b8" /><rect width="520" height="620" fill="url(#k-d)" opacity=".35" />
+    <g stroke={ink} stroke-width="6"><rect x="206" y="60" width="44" height="500" fill="#2c7f58" /><rect x="346" y="60" width="44" height="500" fill="#2c7f58" /><rect x="250" y="60" width="96" height="500" fill="#e9fbff" />
+      {[210, 380].map((y) => <><rect x="192" y={y} width="72" height="34" rx="6" fill="#ff9d2e" /><rect x="332" y={y} width="72" height="34" rx="6" fill="#ff9d2e" /></>)}</g>
+    <path d="M298 210V110M282 130L298 108L314 130" fill="none" stroke="#2a8fd8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M298 400V520M274 492L298 524L322 492" fill="none" stroke="#e5322d" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+    {[[280, 290], [316, 270], [298, 330], [272, 350], [324, 345], [300, 240], [286, 440], [318, 470], [272, 480], [306, 150]].map(([x, y]) => <g stroke={ink} stroke-width="3.5"><circle cx={x} cy={y} r="11" fill="#ff7ac6" /><path d={`M${x - 5} ${y}H${x + 5}`} /></g>)}
+    {[[250, 96, 24], [346, 126, 20], [250, 500, 34], [346, 470, 30], [346, 536, 34], [250, 440, 22]].map(([x, y, r]) => <path d={burst(x, y, 9, r * .3, r)} fill="#ffe14d" stroke={ink} stroke-width="3" stroke-linejoin="round" />)}
+  </svg>
+)}
+
+{name === 'apple' && (
+  <svg viewBox="0 0 960 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><pattern id="ap-d" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="7" cy="7" r="3.2" fill="#d98a1c" /></pattern></defs>
+    <rect width="960" height="460" fill="#ffd45a" /><rect width="960" height="460" fill="url(#ap-d)" opacity=".5" />
+    <g stroke={ink} stroke-width="5" stroke-linecap="round" opacity=".85">{[-46, -16, 16, 46].map((d) => <><path d={`M${478 + d} ${40 + Math.abs(d)}V${150 + Math.abs(d) / 2}`} /><path d={`M${668 + d} ${40 + Math.abs(d)}V${150 + Math.abs(d) / 2}`} /></>)}</g>
+    {[['#e5322d', '#ff8f7a', 478], ['#1fc9c0', '#b5fff2', 668]].map(([c, l, x]) => (
+      <g transform={`translate(${x} 250)`} stroke={ink} stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M0 -44Q-34 -72 -66 -42Q-92 -6 -62 50Q-34 88 0 68Q34 88 62 50Q92 -6 66 -42Q34 -72 0 -44Z" fill={c} /><path d="M0 -46Q-4 -72 10 -92" fill="none" /><path d="M8 -74Q34 -100 58 -80Q36 -56 8 -74Z" fill="#5bb35a" /><path d="M-52 -14Q-52 -34 -36 -38" stroke={l} stroke-width="11" fill="none" /></g>
+    ))}
+    <text x="478" y="284" text-anchor="middle" font-family="'Comic Bangers', Bangers, cursive" font-size="44" fill="#fff" stroke={ink} stroke-width="8" paint-order="stroke">apple</text>
+    <text x="668" y="284" text-anchor="middle" font-family="'Comic Bangers', Bangers, cursive" font-size="38" fill="#fff" stroke={ink} stroke-width="8" paint-order="stroke">anti-apple</text>
+    <path d="M-10 420Q480 392 970 420V480H-10Z" fill="#5bb35a" stroke={ink} stroke-width="6" />
+  </svg>
+)}
+
+{name === 'rain' && (
+  <svg viewBox="0 0 960 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><pattern id="n-d" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="7" cy="7" r="3.2" fill="#e0700f" /></pattern><pattern id="n-m" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="6" cy="6" r="3" fill="#14203f" /></pattern></defs>
+    <rect width="960" height="500" fill="#ffb13d" /><rect width="960" height="500" fill="url(#n-d)" opacity=".4" />
+    <path d={burst(900, 30, 26, 80, 1300)} fill="#ffe58a" opacity=".6" /><circle cx="900" cy="30" r="92" fill="#fff3b0" stroke={ink} stroke-width="6" />
+    <path d="M0 440L120 330L230 380L390 190L470 260L560 210L720 380L820 330L960 420V500H0Z" fill="#3a5796" stroke={ink} stroke-width="6" stroke-linejoin="round" />
+    <path d="M390 190L470 260L500 238L470 330L430 290L400 340L372 280L330 300L340 250Z" fill="#fff" stroke={ink} stroke-width="4" stroke-linejoin="round" />
+    <path d="M0 440L120 330L230 380L390 190L470 260L560 210L720 380L820 330L960 420V500H0Z" fill="url(#n-m)" opacity=".4" />
+    <path d="M0 462Q400 420 960 470V500H0Z" fill="#f4fbff" stroke={ink} stroke-width="5" />
+    <g transform="translate(610 392) scale(1.25)" stroke={ink} stroke-width="4" stroke-linejoin="round"><path d="M-8 62L-10 32M8 62L10 30" stroke="#20283c" stroke-width="12" /><path d="M-14 34L-12 0Q0 -8 12 0L14 34Z" fill="#39406a" /><path d="M-13 2Q-28 4 -27 24L-14 28Z" fill="#e5322d" /><circle cx="0" cy="-17" r="10.5" fill="#c98d63" /><path d="M-11 -18Q-10 -32 1 -31Q12 -30 11 -18Z" fill="#14101c" /></g>
+    {Array.from({ length: 46 }, () => { const x = rnd() * 1050 - 60, y = rnd() * 400 + 40; const dx = x - 900, dy = y - 30, L = Math.hypot(dx, dy); if (L < 150) return null; const ux = dx / L, uy = dy / L; const c = ['#7fd4ff', '#ff7ac6', '#fff'][Math.floor(rnd() * 3)];
+      return <><path d={`M${x} ${y}L${x - ux * 52} ${y - uy * 52}`} stroke={ink} stroke-width="8" stroke-linecap="round" /><path d={`M${x} ${y}L${x - ux * 52} ${y - uy * 52}`} stroke={c} stroke-width="4" stroke-linecap="round" /><circle cx={x} cy={y} r="6.5" fill={c} stroke={ink} stroke-width="3" /></>; })}
+  </svg>
+)}
+
+{name === 'cherenkov' && (
+  <svg viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="c-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2c66" /><stop offset="1" stop-color="#040a20" /></linearGradient>
+      <radialGradient id="c-h"><stop offset="0" stop-color="#e7fbff" stop-opacity=".9" /><stop offset="1" stop-color="#5fd0ff" stop-opacity="0" /></radialGradient></defs>
+    <rect width="960" height="600" fill="url(#c-b)" />
+    {tank.map((p) => <circle cx={p.x} cy={p.y} r="13" fill={p.hot ? '#fff3b0' : p.on ? '#5fd0ff' : '#1a3f7c'} stroke="#040a20" stroke-width="4" />)}
+    <path d="M360 640L440 210A150 130 0 0 0 740 210Z" fill="#5fd0ff" opacity=".2" />
+    <g fill="none"><ellipse cx="590" cy="210" rx="150" ry="130" stroke={ink} stroke-width="20" /><ellipse cx="590" cy="210" rx="150" ry="130" stroke="#9ff0ff" stroke-width="9" /></g>
+    <path d="M330 640L520 365" stroke={ink} stroke-width="20" stroke-linecap="round" /><path d="M330 640L520 365" stroke="#ffb02e" stroke-width="9" stroke-linecap="round" />
+    <circle cx="522" cy="362" r="60" fill="url(#c-h)" /><circle cx="522" cy="362" r="17" fill="#ffb02e" stroke={ink} stroke-width="6" />
+    <text x="560" y="392" font-family="'Comic Bangers', Bangers, cursive" font-size="34" letter-spacing="1" fill="#ffe14d" stroke={ink} stroke-width="8" paint-order="stroke">MUON</text>
+  </svg>
+)}
+<style>svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }</style>

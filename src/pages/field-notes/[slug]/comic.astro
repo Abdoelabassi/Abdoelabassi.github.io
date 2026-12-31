@@ -1,0 +1,338 @@
+---
+import MainLayout from '../../../layouts/Layout.astro';
+import { Icon } from 'astro-icon/components';
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Nu from '../../../components/comic/Nu.astro';
+import Scene from '../../../components/comic/Scene.astro';
+import { comics } from '../../../data/field-notes-comics';
+import { layout, tail, starField } from '../../../lib/comic-layout';
+
+export function getStaticPaths() {
+  return comics.map((c) => ({ params: { slug: c.slug } }));
+}
+
+const comic = comics.find((c) => c.slug === Astro.params.slug)!;
+const arts = import.meta.glob<{ default: ImageMetadata }>('../../../assets/field-notes-comic/*/*.webp', { eager: true });
+const art = (name: string) => {
+  const hit = Object.entries(arts).find(([p]) => p.endsWith(`/${comic.slug}/${name}.webp`));
+  if (!hit) throw new Error(`comic: no picture "${name}" for ${comic.slug}`);
+  return hit[1].default;
+};
+
+let n = 1;
+const pages = comic.pages.map((p) => { const panels = layout(p, n); n += panels.length; return { night: p.night, panels }; });
+const cover = art('cover');
+const og = (await getImage({ src: cover, width: 1200, format: 'jpg' })).src;
+const other = comics.find((c) => c.slug !== comic.slug);
+const otherArt = other && Object.entries(arts).find(([p]) => p.endsWith(`/${other.slug}/cover.webp`))![1].default;
+const pct = (v: number) => `${+v.toFixed(3)}%`;
+---
+
+<MainLayout
+  title={`${comic.title}: the comic · Field Notes - Abderrazaq EL Abassi`}
+  description={`Field Notes Comics No. ${comic.no}: ${comic.title}. ${comic.tagline}`}
+  ogImage={og}
+  backdrop={false}
+>
+  <link rel="preload" href="/fonts/comic/bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/comic/bangers.woff2" as="font" type="font/woff2" crossorigin />
+  <script is:inline>
+    document.documentElement.classList.add('cb-js');
+    document.querySelectorAll('body > header').forEach(function (el) { el.classList.add('dark', 'fn-chrome'); });
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('body > header, body > footer').forEach(function (el) { el.classList.add('dark', 'fn-chrome'); });
+    });
+  </script>
+
+  <article class="cb" id="cb" style={`--accent:${comic.accent}`}>
+    <!-- ───────────── Cover ───────────── -->
+    <header class="cb-sheet cb-cover">
+      <Image src={cover} alt="" widths={[600, 1000, 1300]} sizes="(min-width: 960px) 900px, 100vw" loading="eager" fetchpriority="high" class="cb-cover-art" />
+      {comic.slug === 'aussois' && <svg class="cb-stars" viewBox="0 0 100 150" aria-hidden="true">{starField(230, 100, true).map((s) => <circle cx={s.x} cy={s.y} r={s.r} />)}</svg>}
+      <div class="cb-cover-shade" aria-hidden="true"></div>
+      <div class="cb-mast">
+        <p class="cb-price"><b>No. {comic.no}</b><span>{comic.date}</span><span>Free!</span></p>
+        <p class="cb-logo" aria-label="Field Notes Comics"><span>Field Notes</span><small>Comics</small></p>
+      </div>
+      <div class="cb-cover-nu"><Nu {...comic.coverNu} /></div>
+      <p class="cb-burst"><svg viewBox="0 0 200 200" aria-hidden="true"><path d={Array.from({ length: 32 }, (_, i) => { const a = (i / 32) * Math.PI * 2, r = i % 2 ? 78 : 97; return `${i ? 'L' : 'M'}${(100 + Math.cos(a) * r).toFixed(1)} ${(100 + Math.sin(a) * r).toFixed(1)}`; }).join('') + 'Z'} /></svg><span>{comic.burst}</span></p>
+      <div class="cb-cover-foot">
+        <h1>{comic.title}</h1>
+        <p>{comic.tagline}</p>
+      </div>
+    </header>
+
+    <div class="cb-bar">
+      <button type="button" id="cb-guided"><Icon name="tabler:player-play-filled" class="h-4 w-4" /> Read panel by panel</button>
+      <a href={`/field-notes/${comic.slug}/`}><Icon name="tabler:photo" class="h-4 w-4" /> The real photos</a>
+    </div>
+
+    <!-- ───────────── Pages ───────────── -->
+    {pages.map((pg, pi) => (
+      <section class:list={['cb-sheet', 'cb-page', pg.night && 'is-night']} aria-label={`Page ${pi + 1}`}>
+        {pg.panels.map((p) => (
+          <figure
+            class="cb-panel"
+            data-panel={p.n}
+            aria-label={`Panel ${p.n}. ${p.alt}`}
+            style={`left:${pct(p.box.x)};top:${pct((p.box.y / 150) * 100)};width:${pct(p.box.w)};height:${pct((p.box.h / 150) * 100)};--ar:${(p.box.w / p.box.h).toFixed(3)};--arm:${Math.max(0.82, Math.min((p.items ?? []).filter((i) => i.k === 'cap' || i.k === 'say').length > 1 ? 1.25 : 1.55, p.box.w / p.box.h)).toFixed(3)}`}
+          >
+            <div class="cb-art" style={`clip-path:polygon(${p.poly.map(([x, y]) => `${x}% ${y}%`).join(',')})`}>
+              {p.art && <Image src={art(p.art)} alt={p.alt} widths={[500, 900, 1300]} sizes={`(min-width: 960px) ${Math.round(p.box.w * 9)}px, 100vw`} loading={pi === 0 ? 'eager' : 'lazy'} style={`object-position:${p.focus ?? '50% 50%'}`} />}
+              {p.scene && <Scene name={p.scene} />}
+              {p.items?.map((i) => i.k === 'stars' && (
+                <svg class="cb-stars" viewBox={`0 0 100 ${((100 * p.box.h) / p.box.w).toFixed(1)}`} preserveAspectRatio="none" aria-hidden="true">
+                  {starField(i.n, (i.to * p.box.h) / p.box.w, i.band).map((s) => <circle cx={s.x} cy={s.y} r={s.r * 100 / p.box.w} />)}
+                </svg>
+              ))}
+            </div>
+            <svg class="cb-edge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points={p.poly.map((q) => q.join(',')).join(' ')} /></svg>
+            {p.items?.map((i, k) => {
+              const d = `--d:${(0.25 + k * 0.28).toFixed(2)}s`;
+              if (i.k === 'cap') return <figcaption class:list={['cb-cap', 'cb-pop', i.tone && `is-${i.tone}`]} style={`left:${i.x}%;top:${i.y}%;width:${i.w}%;${d}`} data-low={i.y >= 72 ? '' : undefined}><span set:html={i.t} /></figcaption>;
+              if (i.k === 'nu') return <div class="cb-nu cb-pop" style={`left:${i.x}%;top:${i.y}%;width:${i.w}%;${d}`}><div style={`transform:rotate(${i.rot ?? 0}deg) scaleX(${i.flip ? -1 : 1})`}><Nu mood={i.mood} as={i.as} hat={i.hat} /></div></div>;
+              if (i.k === 'sfx') return <span class="cb-sfx cb-pop" aria-hidden="true" style={`left:${i.x}%;top:${i.y}%;font-size:${i.size * 0.92}em;--rot:${i.rot ?? 0}deg;color:${i.c ?? '#ffe14d'};${d}`}>{i.t}</span>;
+              if (i.k === 'say') { const t = tail(i, p.box); const vb = `0 0 ${p.box.w.toFixed(2)} ${p.box.h.toFixed(2)}`; return (
+                <>
+                  <svg class="cb-tail cb-pop is-under" style={d} viewBox={vb} preserveAspectRatio="none" aria-hidden="true"><path d={t} /></svg>
+                  <p class:list={['cb-say', 'cb-pop', i.nu && 'is-nu']} style={`left:${i.x}%;top:${i.y}%;width:${i.w}%;${d}`}><span class="sr-only">{i.nu ? 'Nu: ' : 'Me: '}</span><span set:html={i.t} /></p>
+                  <svg class:list={['cb-tail', 'cb-pop', 'is-over', i.nu && 'is-nu']} style={d} viewBox={vb} preserveAspectRatio="none" aria-hidden="true"><path d={t} /></svg>
+                </>); }
+              return null;
+            })}
+          </figure>
+        ))}
+        <span class="cb-folio" aria-hidden="true">{pi + 1}</span>
+      </section>
+    ))}
+
+    <!-- ───────────── Back page ───────────── -->
+    <footer class="cb-back">
+      <p class="cb-end">{comic.next ? 'To be continued…' : 'The end'}</p>
+      <p class="cb-note">The places, the dates and the physics are real, and most panels are inked from my own photos. Nu is made up, and so is our conversation. As far as I know.</p>
+      {other && otherArt && (
+        <a class="cb-next" href={`/field-notes/${other.slug}/comic/`}>
+          <Image src={otherArt} alt="" widths={[300, 600]} sizes="220px" />
+          <span><small>{comic.next ? 'Next issue' : 'Read the first issue'}</small><strong>{other.title}</strong><em>{comic.next?.tease ?? other.burst}</em></span>
+        </a>
+      )}
+      <p class="cb-links"><a href={`/field-notes/${comic.slug}/`}>See the real photos</a><a href="/field-notes/">All Field Notes</a></p>
+    </footer>
+  </article>
+
+  <dialog id="cb-view" class="cb-view" style={`--accent:${comic.accent}`} aria-label="Panel by panel">
+    <div class="cb-stage" id="cb-stage"></div>
+    <button type="button" class="cb-vbtn" data-v="close" aria-label="Close"><Icon name="tabler:x" class="h-5 w-5" /></button>
+    <button type="button" class="cb-vbtn" data-v="prev" aria-label="Previous panel"><Icon name="tabler:chevron-left" class="h-6 w-6" /></button>
+    <button type="button" class="cb-vbtn" data-v="next" aria-label="Next panel"><Icon name="tabler:chevron-right" class="h-6 w-6" /></button>
+    <p class="cb-count" id="cb-count" aria-live="polite"></p>
+  </dialog>
+</MainLayout>
+
+<style>
+  @font-face { font-family: 'Comic Neue'; font-weight: 700; font-display: swap; src: url('/fonts/comic/bold.woff2') format('woff2'); }
+  @font-face { font-family: 'Comic Neue'; font-weight: 700; font-style: italic; font-display: swap; src: url('/fonts/comic/bold-italic.woff2') format('woff2'); }
+  @font-face { font-family: 'Comic Bangers'; font-display: swap; src: url('/fonts/comic/bangers.woff2') format('woff2'); }
+  .cb {
+    --ink: #14101c;
+    --paper: #f7f0dd;
+    position: relative;
+    padding: 2.5rem 1rem 0;
+    background: #171326;
+    background-image: radial-gradient(#241d3d 22%, transparent 24%);
+    background-size: 18px 18px;
+    color: var(--ink);
+    font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+    font-weight: 700;
+    overflow-x: clip;
+  }
+  .cb-sheet {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 2.5rem;
+    aspect-ratio: 2 / 3;
+    container-type: inline-size;
+    background: var(--paper);
+    box-shadow: 0 30px 80px -30px #000, 0 0 0 1px rgb(0 0 0 / 0.5);
+  }
+  .cb-page.is-night { background: var(--ink); }
+
+  /* ── Panels ── */
+  .cb-panel { position: absolute; margin: 0; color: var(--ink); font-size: 1.88cqw; line-height: 1.22; isolation: isolate; }
+  .cb-art { position: absolute; inset: 0; background: #2a2440; }
+  .cb-art :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cb-edge { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .cb-edge polygon { fill: none; stroke: var(--ink); stroke-width: 0.26em; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
+  .is-night .cb-edge polygon { stroke: #f7f0dd; stroke-width: 0.16em; }
+  .cb-stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cb-stars circle { fill: #fff8e0; }
+
+  /* ── Lettering ── */
+  .cb-cap {
+    position: absolute; z-index: 5; margin: 0; padding: 0.42em 0.65em 0.36em;
+    background: #ffe9a0; border: 0.13em solid var(--ink); box-shadow: 0.18em 0.18em 0 var(--ink);
+    text-transform: uppercase; letter-spacing: 0.005em; box-sizing: border-box;
+  }
+  .cb-cap.is-time { background: var(--accent); width: fit-content !important; }
+  .cb-cap.is-dark { background: #1d1636; color: #fdf3d6; border-color: #fdf3d6; box-shadow: none; }
+  .cb-say { position: absolute; margin: 0; padding: 0.8em 1.15em 0.75em; box-sizing: border-box; text-align: center; text-transform: uppercase; }
+  .cb-say::before { content: ''; position: absolute; inset: 0; z-index: 2; background: #fff; border: 0.13em solid var(--ink); border-radius: 50% / 48%; border-radius: 2.6em / 2.2em; }
+  .cb-say.is-nu::before { background: #e6f9ff; }
+  .cb-say > span { position: relative; z-index: 4; text-wrap: balance; display: block; }
+  .cb-say > .sr-only { position: absolute; }
+  .cb-say :global(b), .cb-cap :global(b) { font-style: italic; font-weight: 700; }
+  .cb-tail { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .cb-tail.is-under { z-index: 1; }
+  .cb-tail.is-under path { fill: var(--ink); stroke: var(--ink); stroke-width: 0.26em; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .cb-tail.is-over { z-index: 3; }
+  .cb-tail.is-over path { fill: #fff; }
+  .cb-tail.is-over.is-nu path { fill: #e6f9ff; }
+  .cb-nu { position: absolute; z-index: 1; }
+  .cb-nu :global(svg.nu) { display: block; width: 100%; overflow: visible; animation: nu-bob 3.4s ease-in-out infinite; }
+  .cb-nu :global(.nu-glow) { animation: nu-glow 2.6s ease-in-out infinite; transform-origin: 50% 46%; }
+  @keyframes nu-bob { 50% { transform: translateY(-4%); } }
+  @keyframes nu-glow { 50% { transform: scale(1.1); opacity: 0.75; } }
+  .cb-sfx {
+    position: absolute; z-index: 1; font-family: 'Comic Bangers', Bangers, Impact, sans-serif; font-weight: 400; line-height: 1; letter-spacing: 0.03em; white-space: nowrap;
+    -webkit-text-stroke: 0.14em var(--ink); paint-order: stroke fill; filter: drop-shadow(0.05em 0.05em 0 var(--ink)); transform: rotate(var(--rot));
+  }
+  .cb-folio { position: absolute; right: 3.4%; bottom: 0.4%; font-size: 1.4cqw; }
+  .is-night .cb-folio { color: var(--paper); }
+
+  /* ── Cover ── */
+  .cb-cover { overflow: hidden; border: 6px solid var(--ink); background: var(--ink); color: #fff; }
+  .cb-cover-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .cb-cover-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(20 16 28 / 0.75) 0%, transparent 26%, transparent 60%, rgb(20 16 28 / 0.92) 92%); }
+  .cb-mast { position: absolute; inset: 0 0 auto 0; display: flex; gap: 2cqw; padding: 2.6cqw 3cqw; align-items: flex-start; font-size: 1.8cqw; }
+  .cb-price { margin: 0; flex: none; display: grid; text-align: center; background: var(--paper); color: var(--ink); border: 0.4cqw solid var(--ink); padding: 0.6em 0.9em; text-transform: uppercase; line-height: 1.25; }
+  .cb-price b { font-family: 'Comic Bangers', Bangers, sans-serif; font-weight: 400; font-size: 1.9em; line-height: 1; }
+  .cb-logo { margin: 0; flex: 1; font-family: 'Comic Bangers', Bangers, Impact, sans-serif; font-weight: 400; line-height: 0.82; text-transform: uppercase; text-align: center; transform: rotate(-2deg); }
+  .cb-logo span { display: block; font-size: 17.4cqw; color: #ffe14d; -webkit-text-stroke: 1.6cqw var(--ink); paint-order: stroke fill; filter: drop-shadow(0.7cqw 0.7cqw 0 var(--accent)); white-space: nowrap; }
+  .cb-logo small { display: inline-block; margin-top: 1.4cqw; font-size: 4.6cqw; letter-spacing: 0.3em; padding: 0.12em 0.4em 0.06em 0.7em; background: var(--accent); color: var(--ink); border: 0.4cqw solid var(--ink); }
+  .cb-cover-nu { position: absolute; left: 4%; bottom: 21%; width: 34%; transform: rotate(-8deg); }
+  .cb-cover-nu :global(svg.nu) { overflow: visible; animation: nu-bob 3.4s ease-in-out infinite; }
+  .cb-burst { position: absolute; right: 3%; top: 26%; width: 25%; aspect-ratio: 1; margin: 0; display: grid; place-items: center; transform: rotate(9deg); }
+  .cb-burst svg { position: absolute; inset: 0; }
+  .cb-burst path { fill: #e5322d; stroke: var(--ink); stroke-width: 5; }
+  .cb-burst span { position: relative; width: 68%; text-align: center; font-family: 'Comic Bangers', Bangers, sans-serif; font-weight: 400; font-size: 3.7cqw; line-height: 1; letter-spacing: 0.02em; }
+  .cb-cover-foot { position: absolute; inset: auto 0 0 0; padding: 0 5cqw 4.4cqw; text-align: center; }
+  .cb-cover-foot h1 { margin: 0; font-family: 'Comic Bangers', Bangers, Impact, sans-serif; font-weight: 400; font-size: 9.6cqw; line-height: 0.95; letter-spacing: 0.01em; text-wrap: balance; -webkit-text-stroke: 1cqw var(--ink); paint-order: stroke fill; }
+  .cb-cover-foot p { margin: 1.4cqw auto 0; font-size: 2.7cqw; line-height: 1.25; max-width: 34em; text-wrap: balance; }
+
+  .cb-bar { max-width: 900px; margin: 0 auto 2.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+  .cb-bar button, .cb-bar a, .cb-links a {
+    display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.2rem; font: 700 1rem 'Comic Neue', cursive; cursor: pointer;
+    background: var(--paper); color: var(--ink); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--accent); transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .cb-bar button { background: #ffe14d; }
+  .cb-bar button:hover, .cb-bar a:hover, .cb-links a:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--accent); }
+  .cb :focus-visible, .cb-view :focus-visible { outline: 3px solid #5fd0ff; outline-offset: 3px; }
+
+  .cb-back { max-width: 640px; margin: 1rem auto 0; padding: 1rem 0 5rem; text-align: center; color: var(--paper); }
+  .cb-end { font-family: 'Comic Bangers', Bangers, sans-serif; font-weight: 400; font-size: clamp(3rem, 9vw, 5.5rem); line-height: 1; color: #ffe14d; }
+  .cb-note { margin: 1rem auto 2rem; max-width: 34rem; line-height: 1.5; text-wrap: balance; }
+  .cb-next { display: flex; align-items: center; gap: 1.25rem; text-align: left; background: var(--paper); color: var(--ink); border: 4px solid var(--ink); box-shadow: 7px 7px 0 var(--accent); padding: 0.9rem; }
+  .cb-next :global(img) { width: 7rem; aspect-ratio: 2 / 3; object-fit: cover; border: 3px solid var(--ink); flex: none; }
+  .cb-next span { display: grid; gap: 0.35rem; }
+  .cb-next strong { font-family: 'Comic Bangers', Bangers, sans-serif; font-weight: 400; font-size: 2rem; line-height: 1; }
+  .cb-links { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+
+  /* ── Panels pop in as they are read ── */
+  :global(.cb-js) .cb-page .cb-pop { opacity: 0; transition: opacity 0.2s linear var(--d); }
+  :global(.cb-js) .cb-page .cb-panel.is-in .cb-pop { opacity: 1; }
+  :global(.cb-js) .cb-page .cb-panel.is-in .cb-sfx { animation: sfx 0.4s cubic-bezier(0.2, 1.8, 0.4, 1) var(--d) backwards; }
+  :global(.cb-js) .cb-page .cb-panel.is-in .cb-nu > div { animation: none; }
+  @keyframes sfx { from { transform: rotate(calc(var(--rot) * 3)) scale(0.3); } }
+
+  /* ── Phones: one panel under the other ── */
+  @media (max-width: 719px) {
+    .cb { padding: 1rem 0.6rem 0; }
+    .cb-page { aspect-ratio: auto; display: grid; gap: 0.6rem; padding: 0.6rem; margin-bottom: 0.9rem; }
+    .cb-page .cb-panel { position: relative; left: 0 !important; top: 0 !important; width: 100% !important; height: auto !important; aspect-ratio: var(--arm); font-size: clamp(11.5px, 3.25cqw, 20px); line-height: 1.16; }
+    .cb-page .cb-cap[data-low] { top: auto !important; bottom: 3%; }
+    .cb-page .cb-cap.is-time { max-width: 36%; }
+    .cb-page .cb-sfx { zoom: 0.72; }
+    .cb-folio { display: none; }
+  }
+
+  /* ── Panel by panel ── */
+  .cb-view { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(12 9 22 / 0.97); color: #f7f0dd; font-family: 'Comic Neue', 'Comic Sans MS', cursive; font-weight: 700; overflow: hidden; --ink: #14101c; --paper: #f7f0dd; }
+  .cb-stage { position: absolute; inset: 3.75rem 1rem 4.25rem; display: grid; place-items: center; }
+  .cb-stage :global(.cb-panel) { position: relative !important; left: auto !important; top: auto !important; animation: zoom 0.35s cubic-bezier(0.2, 0.9, 0.3, 1); }
+  @keyframes zoom { from { transform: scale(0.94); opacity: 0; } }
+  .cb-vbtn { position: absolute; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; background: #ffe14d; color: #14101c; border: 3px solid #14101c; cursor: pointer; z-index: 9; }
+  .cb-vbtn[data-v='close'] { right: 0.7rem; top: 0.5rem; }
+  .cb-vbtn[data-v='prev'] { left: calc(50% - 7rem); bottom: 0.7rem; }
+  .cb-vbtn[data-v='next'] { right: calc(50% - 7rem); bottom: 0.7rem; }
+  .cb-vbtn:disabled { opacity: 0.35; cursor: default; }
+  .cb-count { position: absolute; inset: auto 0 1.35rem 0; margin: 0; text-align: center; pointer-events: none; }
+
+  :global(.fn-chrome) { color: #e3e7f2; }
+  :global(html:has(#cb)) { background: #171326; }
+  :global(body > header.fn-chrome) { background: rgb(18 14 32 / 0.85); }
+  :global(body > footer.fn-chrome) { margin-top: 0; background: #120e20; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cb :global(*), .cb-view :global(*) { animation: none !important; }
+    :global(.cb-js) .cb-page .cb-pop { opacity: 1; transition: none; }
+  }
+  @media print { :global(.cb-js) .cb-page .cb-pop { opacity: 1; } .cb-bar { display: none; } .cb-sheet { break-after: page; } }
+</style>
+
+<script>
+  const panels = [...document.querySelectorAll<HTMLElement>('.cb-page .cb-panel')];
+  const io = new IntersectionObserver(
+    (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }),
+    { threshold: 0.3 },
+  );
+  panels.forEach((p) => io.observe(p));
+
+  // Panel by panel: a copy of the panel, enlarged to fill the screen
+  const view = document.getElementById('cb-view') as HTMLDialogElement;
+  const stage = document.getElementById('cb-stage')!;
+  const count = document.getElementById('cb-count')!;
+  const btn = (v: string) => view.querySelector<HTMLButtonElement>(`[data-v="${v}"]`)!;
+  let at = 0;
+  const show = (i: number) => {
+    at = Math.max(0, Math.min(panels.length - 1, i));
+    const src = panels[at];
+    const c = src.cloneNode(true) as HTMLElement;
+    c.classList.add('is-in');
+    if (src.closest('.is-night')) c.classList.add('from-night');
+    const cs = getComputedStyle(stage);
+    const sw = stage.clientWidth - parseFloat(cs.paddingLeft) * 2, sh = stage.clientHeight;
+    const r = src.getBoundingClientRect();
+    const ar = r.width / r.height;
+    const w = Math.min(sw, sh * ar);
+    const scale = w / r.width;
+    // the lettering grows with the picture
+    c.style.cssText += `;width:${w}px;height:${w / ar}px;aspect-ratio:auto;font-size:${parseFloat(getComputedStyle(src).fontSize) * scale}px`;
+    c.querySelectorAll('img').forEach((im) => { im.sizes = `${Math.round(Math.max(w, 600))}px`; im.loading = 'eager'; });
+    stage.replaceChildren(c);
+    count.textContent = `${at + 1} / ${panels.length}`;
+    btn('prev').disabled = at === 0;
+    btn('next').disabled = at === panels.length - 1;
+  };
+  const nearest = () => {
+    // start from whichever panel is being read
+    const mid = innerHeight / 2;
+    if (panels[0].getBoundingClientRect().top > mid) return 0;
+    let best = 0, d = Infinity;
+    panels.forEach((p, i) => { const r = p.getBoundingClientRect(); const e = Math.abs((r.top + r.bottom) / 2 - mid); if (e < d) { d = e; best = i; } });
+    return best;
+  };
+  document.getElementById('cb-guided')!.addEventListener('click', () => { view.showModal(); show(nearest()); });
+  panels.forEach((p, i) => p.addEventListener('dblclick', () => { view.showModal(); show(i); }));
+  btn('close').addEventListener('click', () => view.close());
+  btn('prev').addEventListener('click', () => show(at - 1));
+  btn('next').addEventListener('click', () => show(at + 1));
+  stage.addEventListener('click', (e) => show(at + (e.clientX < innerWidth * 0.3 ? -1 : 1)));
+  view.addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'ArrowDown', ' '].includes(e.key) && !(e.key === ' ' && e.target instanceof HTMLButtonElement)) { e.preventDefault(); show(at + 1); }
+    if (['ArrowLeft', 'ArrowUp'].includes(e.key)) { e.preventDefault(); show(at - 1); }
+  });
+  view.addEventListener('close', () => { stage.replaceChildren(); panels[at].scrollIntoView({ block: 'center' }); });
+  addEventListener('resize', () => { if (view.open) show(at); });
+</script>

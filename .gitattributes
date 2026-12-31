@@ -4,3 +4,4 @@ src/assets/field-notes/**/*.png filter=lfs diff=lfs merge=lfs -text
 src/assets/field-notes/**/*.webp filter=lfs diff=lfs merge=lfs -text
 public/field-notes/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
 public/field-notes/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+src/assets/field-notes-comic/**/*.webp filter=lfs diff=lfs merge=lfs -text

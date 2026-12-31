@@ -1,0 +1,51 @@
+---
+// Nu, a neutrino. The colour is the flavour: electron blue, muon orange, tau pink.
+import type { Flavour, Mood } from '../../data/field-notes-comics';
+interface Props { mood?: Mood; as?: Flavour; hat?: boolean }
+const { mood = 'happy', as = 'e', hat = false } = Astro.props;
+const [light, mid, deep] = { e: ['#e3f7ff', '#5fc8ff', '#1b6fd6'], mu: ['#fff1cf', '#ffb02e', '#d9620c'], tau: ['#ffe3f3', '#ff7ac6', '#c0247f'] }[as];
+const id = `nu-${as}`;
+const eye = (x: number) => ({ x, big: mood === 'wow' });
+---
+<svg class="nu" viewBox="0 0 120 130" aria-hidden="true">
+  <defs>
+    <radialGradient id={`${id}-g`}><stop offset=".45" stop-color={mid} stop-opacity=".75" /><stop offset="1" stop-color={mid} stop-opacity="0" /></radialGradient>
+    <pattern id={`${id}-d`} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="2.5" cy="2.5" r="1.7" fill={deep} /></pattern>
+    <clipPath id={`${id}-c`}><path d="M60 18C84 18 98 36 98 58C98 82 82 96 66 98C60 99 57 104 62 110C66 115 60 121 52 118C41 114 44 101 40 95C28 90 22 74 22 58C22 36 36 18 60 18Z" /></clipPath>
+  </defs>
+  <circle class="nu-glow" cx="60" cy="60" r="60" fill={`url(#${id}-g)`} />
+  <g stroke="#14101c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    {mood === 'wow' || mood === 'laugh'
+      ? <><path d="M25 62Q10 54 8 40" /><path d="M95 62Q110 54 112 40" /></>
+      : mood === 'wink' || mood === 'happy'
+        ? <><path d="M25 66Q14 74 10 84" /><path d="M95 62Q108 52 110 38" /></>
+        : <><path d="M25 66Q15 76 14 88" /><path d="M95 66Q105 76 106 88" /></>}
+    <path fill={mid} d="M60 18C84 18 98 36 98 58C98 82 82 96 66 98C60 99 57 104 62 110C66 115 60 121 52 118C41 114 44 101 40 95C28 90 22 74 22 58C22 36 36 18 60 18Z" />
+  </g>
+  <g clip-path={`url(#${id}-c)`}>
+    <path d="M104 40Q100 88 48 98L60 130L110 110Z" fill={`url(#${id}-d)`} opacity=".85" />
+    <ellipse cx="46" cy="32" rx="15" ry="8" fill={light} transform="rotate(-28 46 32)" />
+  </g>
+  <g stroke="#14101c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    {[eye(46), eye(74)].map(({ x, big }, i) => (
+      mood === 'laugh' ? <path fill="none" stroke-width="4" d={`M${x - 8} 56Q${x} 44 ${x + 8} 56`} />
+      : mood === 'wink' && i === 1 ? <path fill="none" stroke-width="4" d={`M${x - 8} 53Q${x} 58 ${x + 8} 53`} />
+      : <><ellipse cx={x} cy="52" rx={big ? 11.5 : 9.5} ry={big ? 14 : 12} fill="#fff" />
+          <circle cx={x + (big ? 0 : 1.5)} cy={mood === 'sad' ? 56 : 53} r={big ? 4 : 5.2} fill="#14101c" stroke="none" />
+          <circle cx={x + 3.2} cy={mood === 'sad' ? 53.5 : 50.5} r="1.7" fill="#fff" stroke="none" />
+          {mood === 'calm' && <path fill={mid} d={`M${x - 10} 50Q${x} 38 ${x + 10} 50Z`} />}
+          {mood === 'sad' && <path fill="none" d={i ? `M${x - 6} 34L${x + 8} 39` : `M${x + 6} 34L${x - 8} 39`} />}</>
+    ))}
+    {mood === 'wow' && <ellipse cx="60" cy="77" rx="6" ry="8" fill="#5a1030" />}
+    {mood === 'laugh' && <path d="M45 67Q60 71 75 67Q73 87 60 87Q47 87 45 67Z" fill="#5a1030" />}
+    {mood === 'happy' && <path d="M49 71Q60 74 71 71Q68 83 60 83Q52 83 49 71Z" fill="#5a1030" />}
+    {mood === 'wink' && <path d="M50 73Q62 82 72 70" fill="none" />}
+    {mood === 'calm' && <path d="M53 76Q60 80 67 76" fill="none" />}
+    {mood === 'sad' && <path d="M52 80Q60 73 68 80" fill="none" />}
+    {hat && <g>
+      <path d="M27 38Q30 10 60 9Q90 10 93 38Z" fill="#e23b36" />
+      <path d="M23 34Q60 22 97 34L96 44Q60 32 24 44Z" fill="#fff6e2" />
+      <circle cx="60" cy="7" r="7" fill="#fff6e2" />
+    </g>}
+  </g>
+</svg>

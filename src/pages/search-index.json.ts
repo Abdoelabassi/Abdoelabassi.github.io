@@ -1,6 +1,7 @@
 // Build-time search index for the header search (served as /search-index.json).
 // Books come from the content collection; page text is pulled from the page
 // sources themselves, so the index stays in sync with the site's content.
+import { comics } from '../data/field-notes-comics';
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { comicExtras } from '../data/comicMoments';
@@ -106,6 +107,16 @@ export const GET: APIRoute = async () => {
       url: p.url,
       subtitle: p.subtitle,
       text: `${pageText(p.file)} ${p.extra ? strings(src(p.extra)) : ''}`.slice(0, 6000),
+    });
+  }
+
+  for (const c of comics) {
+    entries.push({
+      type: 'page',
+      title: `${c.title}: the comic`,
+      url: `/field-notes/${c.slug}/comic/`,
+      subtitle: `Field Notes Comics No. ${c.no}. ${c.tagline}`,
+      text: [c.title, 'comic book story Nu neutrino', c.burst, ...c.pages.flatMap((p) => p.rows.flatMap((w) => w.panels.flatMap((x) => (x.items ?? []).flatMap((i) => ('t' in i ? [i.t.replace(/<[^>]+>/g, '')] : [])))))].join(' ').slice(0, 6000),
     });
   }
 

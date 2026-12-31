@@ -4,6 +4,7 @@ import { Icon } from 'astro-icon/components';
 import { Image, getImage } from 'astro:assets';
 import { journeysNewestFirst } from '../../lib/field-notes';
 import { loadStory } from '../../lib/field-notes';
+import { comics } from '../../data/field-notes-comics';
 
 const stories = await Promise.all(journeysNewestFirst.map((j) => loadStory(j)));
 const first = stories.find((s) => s.cover);
@@ -70,6 +71,9 @@ const totalChapters = stories.reduce((n, s) => n + s.chapters.length, 0);
             </span>
           </a>
           <ol class="fx-chapters" data-reveal style="--d:.15s" aria-label={`Chapters of ${s.title}`}>
+            {comics.some((c) => c.slug === s.slug) && (
+              <li><a class="fx-comic" href={`/field-notes/${s.slug}/comic/`}><Icon name="tabler:message-circle-bolt" class="h-4 w-4" />Read the comic</a></li>
+            )}
             {s.chapters.map((c, ci) => (
               <li>
                 <a href={`/field-notes/${s.slug}/#${c.id}`}>
@@ -213,6 +217,8 @@ const totalChapters = stories.reduce((n, s) => n + s.chapters.length, 0);
     transition: border-color 0.2s, background-color 0.2s;
   }
   .fx-chapters a:hover { border-color: var(--amber); background: rgb(255 255 255 / 0.04); }
+  .fx-chapters .fx-comic { align-items: center; border-color: #14101c; background: #ffe14d; color: #14101c; font-weight: 700; }
+  .fx-chapters .fx-comic:hover { background: #fff; }
   .fx-ch-num { font-family: var(--font-mono); font-size: 10px; color: var(--amber); }
   .fx-ch-date { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: var(--faint); }
 

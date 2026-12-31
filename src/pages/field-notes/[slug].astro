@@ -4,6 +4,7 @@ import { Icon } from 'astro-icon/components';
 import { Image, getImage } from 'astro:assets';
 import { journeys } from '../../data/field-notes';
 import { loadStory } from '../../lib/field-notes';
+import { comics } from '../../data/field-notes-comics';
 
 export function getStaticPaths() {
   return journeys.map((j) => ({ params: { slug: j.slug } }));
@@ -69,6 +70,11 @@ const others = await Promise.all(
               <div><dt>Where</dt><dd>{s.place}, {s.country}</dd></div>
               <div><dt>In this story</dt><dd>{s.chapters.length} chapters · {s.photoCount} photos{s.videoCount > 0 && ` · ${s.videoCount} ${s.videoCount === 1 ? 'film' : 'films'}`}</dd></div>
             </dl>
+            {comics.some((c) => c.slug === s.slug) && (
+              <a href={`/field-notes/${s.slug}/comic/`} class="fn-comic fn-in" style="--d:.85s">
+                <Icon name="tabler:message-circle-bolt" class="h-5 w-5" /> Read it as a comic
+              </a>
+            )}
           </div>
           <a href={`#${s.chapters[0]?.id}`} class="fn-scrollcue" aria-label="Start reading">
             <span>Begin</span>
@@ -279,6 +285,7 @@ const others = await Promise.all(
             </div>
           )}
           <p class="fn-coda-links" data-reveal style="--d:.3s">
+            {comics.some((c) => c.slug === s.slug) && <a href={`/field-notes/${s.slug}/comic/`} class="fn-totop"><Icon name="tabler:message-circle-bolt" class="h-4 w-4" /> The comic</a>}
             <a href="/field-notes/" class="fn-totop"><Icon name="tabler:layout-grid" class="h-4 w-4" /> All Field Notes</a>
           <a href="#top" class="fn-totop" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
             <Icon name="tabler:arrow-up" class="h-4 w-4" /> Back to the beginning
@@ -302,6 +309,14 @@ const others = await Promise.all(
 </MainLayout>
 
 <style>
+  .fn-comic {
+    display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 1.75rem; padding: 0.55rem 1.15rem 0.45rem;
+    font-family: Bangers, Impact, sans-serif; font-size: 1.35rem; letter-spacing: 0.04em; line-height: 1.2;
+    color: #14101c; background: #ffe14d; border: 3px solid #14101c; box-shadow: 4px 4px 0 #e5322d;
+    transition: translate 0.12s, box-shadow 0.12s;
+  }
+  .fn-comic:hover { translate: 2px 2px; box-shadow: 2px 2px 0 #e5322d; }
+
   /* ── Canvas: the story is always told at night ─────────────────────── */
   .fn {
     --ink: #06080d;
