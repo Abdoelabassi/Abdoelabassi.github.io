@@ -1085,6 +1085,354 @@ export const comicExtras: Record<string, ComicExtras> = {
       { src: "/panels/dragon-ball-super-3.webp", caption: "SUPER HERO arc: the fight against Cell Max.", credit: "Akira Toriyama & Toyotarou · © Bird Studio / Shueisha", source: "https://en.dragon-ball-official.com/news/01_2330.html", kind: "panel" },
     ],
   },
+  "batman-the-black-mirror": {
+    moments: [
+      { title: "Mirror House", where: "#871–873", text: "Dick infiltrates a secret auction where Gotham's rich bid on the relics of its murderers, and barely gets out." },
+      { title: "The son returns", where: "#874 onwards", text: "James Gordon Jr. comes back, says he is on medication and wants to be better. His father wants to believe him." },
+      { title: "The whale in the bank", where: "#876", text: "A dead orca turns up in the lobby of a bank, with a body inside. The bank is run by the daughter of the man who killed Dick's parents." },
+      { title: "The Face in the Glass", where: "#881", text: "James shows who he really is. Dick and the Commissioner stop him, but not before he has given Gotham something to worry about." },
+    ],
+    panels: [
+      { src: "/panels/batman-the-black-mirror-p1.webp", caption: "Dick remembers the map his parents kept: blue pins for small towns, red for big cities, and one black pin for Gotham.", credit: "Scott Snyder & Jock · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/detective-comics-1937-871/cf5299f6-0f06-4ecb-a9ca-c8b98e62bc95", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/batman-the-black-mirror-p2.webp", caption: "“Some places just have a hunger about them, son.”", credit: "Scott Snyder & Jock · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/detective-comics-1937-871/cf5299f6-0f06-4ecb-a9ca-c8b98e62bc95", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/batman-the-black-mirror-p3.webp", caption: "The title page of part one: a school pool, and something like Killer Croc.", credit: "Scott Snyder & Jock · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/detective-comics-1937-871/cf5299f6-0f06-4ecb-a9ca-c8b98e62bc95", kind: "page", w: 1000, h: 1538 },
+    ],
+  },
+  "batman-ego": {
+    moments: [
+      { title: "Buster Snibbs", where: "Opening", text: "Batman catches one of the Joker's men, who is so afraid of his boss that he has killed his own family, and then kills himself." },
+      { title: "The other voice", where: "Middle", text: "Back in the cave, the Bat steps out of the dark as a separate creature and tells Bruce what he really thinks of him." },
+      { title: "The argument", where: "Middle", text: "The Bat wants the Joker dead. Bruce does not. Neither can do without the other." },
+      { title: "The deal", where: "Ending", text: "They reach an understanding, and Batman goes back to work." },
+    ],
+    panels: [
+      { src: "/panels/batman-ego-1.webp", caption: "The title page of Ego and Other Tails, designed by Cooke.", credit: "Darwyn Cooke · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/batman-ego-and-other-tails/c02af2cb-b30e-4b58-a345-e7d9f6b9d16d", kind: "artwork", w: 1000, h: 1538 },
+    ],
+  },
+  "identity-crisis": {
+    moments: [
+      { title: "Sue Dibny", where: "#1", text: "The Elongated Man's wife is killed on the night she was preparing a surprise for him. Everyone's family is suddenly a target." },
+      { title: "What the League did", where: "#2", text: "Years ago some of the League used Zatanna's magic to change Doctor Light's mind. They voted on it, and kept it quiet." },
+      { title: "Robin's father", where: "#5", text: "Jack Drake gets a warning and a gun. Batman and Robin race across the city and arrive too late." },
+      { title: "Who benefits?", where: "#7", text: "The killer turns out to be someone who loved one of them. And Batman, it seems, was once made to forget something too." },
+    ],
+    panels: [
+      { src: "/panels/identity-crisis-p1.webp", caption: "The cover of #1, by Michael Turner: a family portrait, broken.", credit: "Michael Turner · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/identity-crisis-2004-1/8fe531e6-d40f-42f1-a89f-8459c7c4ce25", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/identity-crisis-p2.webp", caption: "Opal City, thirty minutes till now. Ralph Dibny and Firehawk are on a stakeout.", credit: "Brad Meltzer & Rags Morales · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/identity-crisis-2004-1/8fe531e6-d40f-42f1-a89f-8459c7c4ce25", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/identity-crisis-p3.webp", caption: "“It's different in real life. In real life, anyone can get hurt.”", credit: "Brad Meltzer & Rags Morales · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/identity-crisis-2004-1/8fe531e6-d40f-42f1-a89f-8459c7c4ce25", kind: "page", w: 1000, h: 1538 },
+    ],
+  },
+  "exquisite-corpses": {
+    moments: [
+      { title: "The game begins", where: "#1", text: "A triple-sized opening sets out the rules and lets twelve killers loose on Oak Valley, Maine." },
+      { title: "Twelve weapons", where: "The premise", text: "Each family picks a killer and each killer a weapon. The Lone Gunman gets the gun, Leopold Strong the hammer, Recluse the rope." },
+      { title: "The other players", where: "Throughout", text: "For the citizens of Oak Valley there is nothing to win. They only have to survive the night." },
+      { title: "Passing the baton", where: "13 issues", text: "Tynion and Walsh built the story in a writers' room, with creators taking over from one another. The issues even carry a tournament bracket." },
+    ],
+  },
+  "something-is-killing-the-children": {
+    moments: [
+      { title: "Truth or dare", where: "#1", text: "James tells a scary story at a sleepover. Hours later his friends are dead, and nobody believes what he saw." },
+      { title: "The stranger", where: "#1", text: "A young woman with a bandana and a pair of blades arrives in town. She hunts what only children can see." },
+      { title: "The Order of St. George", where: "#6 onwards", text: "Erica's own organisation comes to clean up, and its idea of clean has little to do with saving anyone." },
+      { title: "How Erica began", where: "#16–20", text: "The girl who lost everything to a monster is taken into the House of Slaughter." },
+    ],
+    panels: [
+      { src: "/panels/something-is-killing-the-children-p1.webp", caption: "The first page: four boys, one sleepover, and a game of truth or dare.", credit: "James Tynion IV & Werther Dell'Edera · © James Tynion IV & Werther Dell'Edera", source: "https://comicbookclublive.com/2024/09/08/boom-studios-preview-something-is-killing-the-children-archive-edition-1", kind: "page", w: 994, h: 1529 },
+      { src: "/panels/something-is-killing-the-children-p2.webp", caption: "James tries to explain to the police what happened.", credit: "James Tynion IV & Werther Dell'Edera · © James Tynion IV & Werther Dell'Edera", source: "https://comicbookclublive.com/2024/09/08/boom-studios-preview-something-is-killing-the-children-archive-edition-1", kind: "page", w: 994, h: 1529 },
+      { src: "/panels/something-is-killing-the-children-p3.webp", caption: "Two weeks later, someone comes out of the woods.", credit: "James Tynion IV & Werther Dell'Edera · © James Tynion IV & Werther Dell'Edera", source: "https://comicbookclublive.com/2024/09/08/boom-studios-preview-something-is-killing-the-children-archive-edition-1", kind: "page", w: 994, h: 1529 },
+    ],
+  },
+  "green-arrow-the-longbow-hunters": {
+    moments: [
+      { title: "Turning forty", where: "Book One: The Hunters", text: "Oliver looks at his age, his past and his gimmicks, and goes back to a plain bow and broadhead arrows." },
+      { title: "Another archer", where: "Book One", text: "Someone else is killing men in Seattle with a bow. She is Shado, raised to restore her family's honour with the yakuza." },
+      { title: "Finding Dinah", where: "Book Two", text: "Dinah goes undercover against a drug ring and is caught. When Oliver finds her, he shoots to kill." },
+      { title: "What it cost", where: "Book Three", text: "Oliver and Shado hunt the same man, and nothing at home is the way it was." },
+    ],
+    panels: [
+      { src: "/panels/green-arrow-the-longbow-hunters-1.webp", caption: "The full wraparound cover of Book One, with the Seattle skyline.", credit: "Mike Grell · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/green-arrow-the-longbow-hunters-1987-1/a2de7b3f-93b5-425d-bbaf-cf6508a55736", kind: "artwork", w: 1000, h: 768 },
+    ],
+  },
+  "green-lantern-green-arrow-hard-traveling-heroes": {
+    moments: [
+      { title: "“No Evil Shall Escape My Sight!”", where: "Green Lantern #76", text: "An old man asks Hal Jordan why he has done so much for aliens of every colour and nothing for Black people. Hal has no answer." },
+      { title: "On the road", where: "#77 onwards", text: "Hal, Oliver and a Guardian in human form set off to find America, one troubled town at a time." },
+      { title: "Snowbirds Don't Fly", where: "#85–86", text: "Oliver discovers that Speedy, the boy he raised, is addicted to heroin." },
+      { title: "John Stewart", where: "#87", text: "An architect who will not be talked down to becomes Green Lantern's new substitute, and one of the great Lanterns." },
+    ],
+    panels: [
+      { src: "/panels/green-lantern-green-arrow-hard-traveling-heroes-p1.webp", caption: "The opening of #76. “He has been fooling himself…”", credit: "Dennis O'Neil & Neal Adams · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/green-lantern-1960-76/f3189762-0dae-40f3-81bf-f833016df617", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/green-lantern-green-arrow-hard-traveling-heroes-p2.webp", caption: "Hal sees a young man attack a stranger and steps in, without asking who the stranger is.", credit: "Dennis O'Neil & Neal Adams · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/green-lantern-1960-76/f3189762-0dae-40f3-81bf-f833016df617", kind: "page", w: 1000, h: 1538 },
+    ],
+  },
+  "amazing-spider-man-lee-ditko": {
+    moments: [
+      { title: "With great power", where: "Amazing Fantasy #15", text: "Peter lets a thief run past him. The same man kills Uncle Ben." },
+      { title: "The Sinister Six", where: "Annual #1", text: "Doctor Octopus gathers five other enemies, and Spider-Man has to beat them one after another." },
+      { title: "If This Be My Destiny…!", where: "#31–33", text: "Pinned under tons of machinery, with Aunt May's cure out of reach, Peter lifts. The best sequence in the run, and maybe in Spider-Man." },
+      { title: "The last Ditko issue", where: "#38", text: "Ditko leaves the book, and an era ends with it." },
+    ],
+  },
+  "untold-tales-of-spider-man": {
+    moments: [
+      { title: "Between the panels", where: "#1", text: "A one-page reminder of the origin, then straight into a story the old comics never told." },
+      { title: "Batwing", where: "#2", text: "A frightened boy turned into something winged needs help more than a fight." },
+      { title: "Classmates", where: "Throughout", text: "Flash, Liz, Sally Avril and the others finally get lives of their own." },
+      { title: "Bluebird", where: "#13", text: "Sally tries to be a hero like Spider-Man, and it ends badly. Peter has to live with that too." },
+    ],
+  },
+  "fantastic-four-jonathan-hickman": {
+    moments: [
+      { title: "The Council of Reeds", where: "#570–572", text: "Reed joins a club made entirely of himself, and leaves when he understands the price of membership." },
+      { title: "The Last Stand", where: "#587", text: "Johnny Storm holds the gate to the Negative Zone alone so that Ben and the children can live." },
+      { title: "The Future Foundation", where: "FF #1", text: "White uniforms, a school of brilliant children, and Spider-Man in Johnny's empty chair." },
+      { title: "Everyone comes back", where: "#600–604", text: "Johnny returns, the Celestials attack, and a grown-up Franklin and Valeria come to help their parents." },
+    ],
+  },
+  "moon-knight-jeff-lemire": {
+    moments: [
+      { title: "The asylum", where: "#1–5", text: "Marc escapes through a New York buried in sand, unsure which parts are real, and which friends." },
+      { title: "Three other lives", where: "#6–9", text: "Steven Grant is a film producer, Jake Lockley drives a taxi, and another Marc is a pilot fighting wolves on the Moon. Each life has its own artist." },
+      { title: "Talking to himself", where: "#9", text: "Marc meets the others and, instead of fighting them, accepts them." },
+      { title: "Death and Birth", where: "#10–14", text: "The childhood that made Marc, set against his last confrontation with Khonshu, who has been waiting for him since then." },
+    ],
+    panels: [
+      { src: "/panels/moon-knight-jeff-lemire-1.webp", caption: "The cover of #1, by Greg Smallwood: the mask, and a straitjacket.", credit: "Greg Smallwood · © Marvel", source: "https://www.marvel.com/comics/issue/55575/moon_knight_2016_1", kind: "artwork", w: 975, h: 1500 },
+    ],
+  },
+  "batman-war-games": {
+    moments: [
+      { title: "Spoiler's mistake", where: "Act One", text: "Stephanie Brown, fired as Robin, runs one of Batman's plans to prove herself. She does not know that its key figure, Matches Malone, is Batman." },
+      { title: "Gotham burns", where: "Act Two", text: "With the gang bosses dead, the war spreads through the whole city, and even into a school." },
+      { title: "Black Mask", where: "Act Three", text: "He tortures Stephanie for what she knows and uses it to take over all of the gangs." },
+      { title: "The price", where: "Epilogue", text: "Stephanie seems to die of her injuries, and the police turn against Batman. Later stories undo the first part." },
+    ],
+    panels: [
+      { src: "/panels/batman-war-games-1.webp", caption: "The cover of Book Two.", credit: "Various Artists · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/batman-war-games-vol-2/72c452b5-7932-45e0-9592-6ecb9d807a15", kind: "artwork", w: 1000, h: 1538 },
+    ],
+  },
+  "batman-under-the-red-hood": {
+    moments: [
+      { title: "A new player", where: "#635 onwards", text: "The Red Hood takes on Black Mask's empire and shows that he can keep up with Batman and Nightwing." },
+      { title: "The unmasking", where: "#638", text: "The man under the helmet is Jason Todd, the Robin that Batman buried." },
+      { title: "How he came back", where: "Annual #25", text: "A coffin, a long walk, Talia and a Lazarus Pit: the missing years are explained." },
+      { title: "“Why is he still alive?”", where: "#650", text: "Jason holds the Joker and a gun. He never asked why Batman failed to save him, only why the Joker is still breathing." },
+    ],
+    panels: [
+      { src: "/panels/batman-under-the-red-hood-1.webp", caption: "The title page of the collection.", credit: "Various Artists · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/batman-under-the-red-hood/b478fbee-6231-40d6-a3d6-0fb864cc3eb2", kind: "artwork", w: 1000, h: 1538 },
+    ],
+  },
+  "kingdom-come": {
+    moments: [
+      { title: "The pastor", where: "#1", text: "Norman McCay inherits a dying man's visions of the end, and the Spectre takes him along as a witness." },
+      { title: "The return", where: "#1", text: "After a disaster in Kansas, Superman comes back, and the old League with him." },
+      { title: "The Gulag", where: "#2–3", text: "A prison for heroes who will not change fills up faster than anyone hoped." },
+      { title: "Captain Marvel's choice", where: "#4", text: "With the world about to end, Superman leaves the decision to the one person who is both man and god." },
+    ],
+    panels: [
+      { src: "/panels/kingdom-come-p1.webp", caption: "“There were voices… and thunderings, and lightnings… and an earthquake.”", credit: "Mark Waid & Alex Ross · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/kingdom-come-2010-1/65dc39a0-7027-4d95-9952-ceaa53dd1160", kind: "page", w: 1000, h: 1508 },
+      { src: "/panels/kingdom-come-p2.webp", caption: "The vision goes on: hail and fire, and a falling star.", credit: "Mark Waid & Alex Ross · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/kingdom-come-2010-1/65dc39a0-7027-4d95-9952-ceaa53dd1160", kind: "page", w: 1000, h: 753 },
+      { src: "/panels/kingdom-come-p3.webp", caption: "The visions belong to Wesley Dodds, once the Sandman, dying in hospital with Norman at his side.", credit: "Mark Waid & Alex Ross · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/kingdom-come-2010-1/65dc39a0-7027-4d95-9952-ceaa53dd1160", kind: "page", w: 1000, h: 1508 },
+    ],
+  },
+  "superman-birthright": {
+    moments: [
+      { title: "West Africa", where: "#1–2", text: "Clark covers the story of Kobe Asuru, an activist in danger, and learns how much one voice can matter." },
+      { title: "Making the suit", where: "#3 onwards", text: "Clark and his mother design Superman together, and also the clumsy Clark who hides him." },
+      { title: "Lex in Smallville", where: "Flashbacks", text: "Clark once had a friend as lonely as he was: a brilliant boy named Lex Luthor." },
+      { title: "Across the years", where: "#12", text: "Luthor's fake invasion fails, and for one moment, across space and time, Clark's parents learn that their son is alive." },
+    ],
+    panels: [
+      { src: "/panels/superman-birthright-p1.webp", caption: "A small ship leaves Krypton, too close to its sun.", credit: "Mark Waid & Leinil Francis Yu · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/superman-birthright-2003-1/5289b2d1-cd98-477a-8b45-ce73615dc37b", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/superman-birthright-p2.webp", caption: "The flight is only a simulation, and it has failed again. Jor-El and Lara are running out of time.", credit: "Mark Waid & Leinil Francis Yu · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/superman-birthright-2003-1/5289b2d1-cd98-477a-8b45-ce73615dc37b", kind: "page", w: 1000, h: 1538 },
+    ],
+  },
+  "fantastic-four-lee-kirby": {
+    moments: [
+      { title: "Four against the Mole Man", where: "#1", text: "A family with no secret identities and plenty of tempers fights monsters from under the Earth." },
+      { title: "Doctor Doom", where: "#5", text: "Reed's old classmate arrives in armour, and Marvel gets its greatest villain." },
+      { title: "The Galactus trilogy", where: "#48–50", text: "A silver herald, a hungry god, and four people who cannot win by force." },
+      { title: "This Man… This Monster!", where: "#51", text: "Someone steals the Thing's body, and Ben Grimm stands in the rain, sure that no one will know him." },
+    ],
+  },
+  "thor-god-of-thunder-jason-aaron": {
+    moments: [
+      { title: "The God Butcher", where: "#1–5", text: "Thor finds a heaven full of dead gods, and remembers meeting their killer more than a thousand years ago." },
+      { title: "Why Gorr hates", where: "#6", text: "Gorr prayed while his family died, and no god answered. Then he met two of them." },
+      { title: "Godbomb", where: "#7–11", text: "Three Thors against a bomb meant to kill every god who has ever lived." },
+      { title: "The last days of Midgard", where: "#19–24", text: "In the present Thor fights a company that is eating the Earth. In the far future King Thor fights Galactus for what is left of it." },
+    ],
+  },
+  "dark-days-the-road-to-metal": {
+    moments: [
+      { title: "The Forge", where: "One-shot", text: "Batman's secret investigation reaches from the Batcave to the Fortress of Solitude." },
+      { title: "The prisoner in the cave", where: "The Forge", text: "Green Lantern and Duke Thomas find a hidden room in the Batcave, and the Joker inside it." },
+      { title: "Carter Hall's journal", where: "Both issues", text: "Hawkman spent lifetimes studying Nth metal. His notes run under the whole story." },
+      { title: "The Casting", where: "One-shot", text: "The first appearance of the Batman Who Laughs, who is about to matter a great deal." },
+    ],
+    panels: [
+      { src: "/panels/dark-days-the-road-to-metal-1.webp", caption: "“What is the Dark Multiverse?” A promotional version of the cover of The Forge.", credit: "Jim Lee · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/dark-days-the-forge-2017-1/ee865433-9dfa-4bef-9363-30785188f785", kind: "artwork", w: 1000, h: 1538 },
+      { src: "/panels/dark-days-the-road-to-metal-2.webp", caption: "The cover art without the lettering.", credit: "Jim Lee · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/dark-days-the-road-to-metal/b6630f25-f4b1-4b45-9271-a9ee2d0c934a", kind: "artwork", w: 1000, h: 1538 },
+    ],
+  },
+  "dark-nights-metal": {
+    moments: [
+      { title: "Something under Gotham", where: "#1", text: "A mountain appears in the middle of the city, and the League learns about the Dark Multiverse." },
+      { title: "The Dark Knights", where: "#2–3", text: "Seven evil Batmen arrive for Barbatos. Six are what Bruce would be with a League member's powers. The seventh laughs." },
+      { title: "The library of Dream", where: "#4", text: "Superman and Batman meet Dream of the Endless, a visitor from The Sandman." },
+      { title: "The encore", where: "#6", text: "Batman gets help from the last person anyone expected, and the victory leaves a hole in the edge of the universe." },
+    ],
+    panels: [
+      { src: "/panels/dark-nights-metal-1.webp", caption: "A variant cover of #1, with Wonder Woman.", credit: "Various Artists · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/dark-nights-metal-2017-1/d53edddf-986b-4557-a52a-0105013e9ddd", kind: "artwork", w: 1000, h: 1538 },
+      { src: "/panels/dark-nights-metal-2.webp", caption: "The title pages of the deluxe edition.", credit: "Greg Capullo · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/dark-nights-metal-deluxe-edition/02c68563-5e93-4588-861c-0063cac9bc78", kind: "artwork", w: 1000, h: 1541 },
+    ],
+  },
+  "the-batman-who-laughs": {
+    moments: [
+      { title: "The other Bruce", where: "#1", text: "Batman finds a dead man who turns out to be himself, from another world." },
+      { title: "The Joker's gift", where: "#1", text: "The Joker breaks into the cave and shoots himself, so that his toxin gets into Batman." },
+      { title: "The Grim Knight", where: "One-shot and #2 onwards", text: "A Batman who uses guns, from a Gotham he rules by force, joins the attack." },
+      { title: "Happiest memory", where: "#7", text: "Batman wins, only just. His enemy ends up in a cell under the Hall of Justice, exactly where he may want to be." },
+    ],
+    panels: [
+      { src: "/panels/the-batman-who-laughs-p1.webp", caption: "“What is your happiest memory?” Bruce remembers a game with his parents and Alfred.", credit: "Scott Snyder & Jock · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/the-batman-who-laughs-2018-1/fe4a9fc8-e807-43e5-ab47-6aefb0541b9f", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/the-batman-who-laughs-2.webp", caption: "A variant cover of #1.", credit: "Various Artists · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/the-batman-who-laughs-2018-1/fe4a9fc8-e807-43e5-ab47-6aefb0541b9f", kind: "artwork", w: 1000, h: 1538 },
+    ],
+  },
+  "justice-league-scott-snyder": {
+    moments: [
+      { title: "The Totality", where: "#1–7", text: "The League goes inside a piece of the oldest energy there is, with the Legion of Doom close behind." },
+      { title: "Drowned Earth", where: "#10–12", text: "Ocean gods from space flood the world, and Aquaman pays for saving it." },
+      { title: "The Sixth Dimension", where: "#19–25", text: "The League visits a perfect future and learns what it was built on." },
+      { title: "Justice/Doom War", where: "#30–39", text: "A war across past, present and future against Perpetua, the mother of the Multiverse. The heroes do not win." },
+    ],
+    panels: [
+      { src: "/panels/justice-league-scott-snyder-1.webp", caption: "The title page of The Totality, with Hawkgirl and Lex Luthor.", credit: "Various Artists · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/justice-league-vol-1-the-totality/178a399f-b414-4f65-8e8d-0efb0c3d9799", kind: "artwork", w: 1000, h: 1538 },
+      { src: "/panels/justice-league-scott-snyder-2.webp", caption: "A Batman variant cover of #1.", credit: "Various Artists · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/justice-league-2018-1/320a6214-b1f1-4f22-bad2-ed2067b6ff5a", kind: "artwork", w: 1000, h: 1538 },
+    ],
+  },
+  "dark-nights-death-metal": {
+    moments: [
+      { title: "The Chainsaw of Truth", where: "#1", text: "Wonder Woman cuts down the Batman Who Laughs. He had planned for that." },
+      { title: "The Darkest Knight", where: "#1–2", text: "His brain is put into a Batman with the powers of Doctor Manhattan." },
+      { title: "Everything happened", where: "Throughout", text: "The heroes find their power in memory: every Crisis and every lost story counts again." },
+      { title: "The last fight", where: "#7", text: "Wonder Woman fights him through all of time and pushes him into a dying sun." },
+    ],
+    panels: [
+      { src: "/panels/dark-nights-death-metal-p1.webp", caption: "Sgt. Rock sets the tone.", credit: "Scott Snyder & Greg Capullo · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/dark-nights-death-metal-2020-1/2e69f15a-5919-4d34-bd0f-b4e20bf5bbe9", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/dark-nights-death-metal-p2.webp", caption: "The credits page: the DC Universe as an old map.", credit: "Scott Snyder & Greg Capullo · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/dark-nights-death-metal-2020-1/2e69f15a-5919-4d34-bd0f-b4e20bf5bbe9", kind: "page", w: 1000, h: 1538 },
+    ],
+  },
+  "dark-crisis-on-infinite-earths": {
+    moments: [
+      { title: "The news", where: "#1", text: "Black Adam comes back alone and says that the League is gone. Jon Kent tries to build a new one." },
+      { title: "Deathstroke's army", where: "#1–2", text: "An army of villains attacks the Titans, and Beast Boy is badly hurt." },
+      { title: "The perfect worlds", where: "Middle issues", text: "The League is alive, each hero trapped in a dream world that feeds Pariah's machine." },
+      { title: "Back into the light", where: "#7", text: "The heroes return and the Great Darkness is laid to rest. Then Batman says there will be no League, for now." },
+    ],
+    panels: [
+      { src: "/panels/dark-crisis-on-infinite-earths-p1.webp", caption: "It starts with a candle: young Dick Grayson takes his oath with Batman.", credit: "Joshua Williamson & Daniel Sampere · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/dark-crisis-2022-1/02b173ed-19f2-4888-91cd-ffb4dc93d2fb", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/dark-crisis-on-infinite-earths-p2.webp", caption: "The whole history of the DC Universe in one spread.", credit: "Joshua Williamson & Daniel Sampere · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/dark-crisis-2022-1/02b173ed-19f2-4888-91cd-ffb4dc93d2fb", kind: "page", w: 1000, h: 769 },
+    ],
+  },
+  "batman-chip-zdarsky": {
+    moments: [
+      { title: "Failsafe", where: "#125–130", text: "Framed for killing the Penguin, Batman is hunted by a machine that his own backup personality designed." },
+      { title: "The Bat-Man of Gotham", where: "#131–135", text: "Bruce wakes up in a Gotham that never had a Batman, and has to start again." },
+      { title: "Zur-En-Arrh", where: "#139 onwards", text: "The backup personality wants the body for itself, and believes it would make the better Batman." },
+      { title: "The Dying City", where: "#153–157", text: "Jim Gordon is arrested for murder, and the last arc digs into the secrets of the Wayne family." },
+    ],
+    panels: [
+      { src: "/panels/batman-chip-zdarsky-p1.webp", caption: "Alfred in the Batcave, in another time.", credit: "Chip Zdarsky & Jorge Jiménez · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/batman-2016-125/a08c7bb7-11d5-436e-915b-85f73f37cbf0", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/batman-chip-zdarsky-p2.webp", caption: "“Wake up, Bruuuuce.” A nightmare with three Jokers.", credit: "Chip Zdarsky & Jorge Jiménez · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/batman-2016-125/a08c7bb7-11d5-436e-915b-85f73f37cbf0", kind: "page", w: 1000, h: 1538 },
+    ],
+  },
+  "batman-james-tynion-iv": {
+    moments: [
+      { title: "Their Dark Designs", where: "#86–94", text: "An old secret shared by Gotham's villains comes back, and with it a plan that the Joker has been waiting to use." },
+      { title: "Joker War", where: "#95–100", text: "The Joker owns everything that Bruce had. Batman and Gotham fight back without money." },
+      { title: "Ghost-Maker", where: "#102–105", text: "A rival from Bruce's training years arrives and tells him he has been doing it wrong." },
+      { title: "Fear State", where: "#112–117", text: "The Scarecrow sets a frightened city against itself, with help from its own new police force." },
+    ],
+    panels: [
+      { src: "/panels/batman-james-tynion-iv-p1.webp", caption: "Bruce remembers sketching a better Gotham. “A city that didn't need a Batman.”", credit: "James Tynion IV & Tony S. Daniel · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/batman-2016-86/b1ee332d-e797-4853-8ec8-55a1d46479d7", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/batman-james-tynion-iv-p2.webp", caption: "The opening of Their Dark Designs.", credit: "James Tynion IV & Tony S. Daniel · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/batman-2016-86/b1ee332d-e797-4853-8ec8-55a1d46479d7", kind: "page", w: 1000, h: 768 },
+      { src: "/panels/batman-james-tynion-iv-p3.webp", caption: "Joker War begins years ago, with the first bodies.", credit: "James Tynion IV & Jorge Jiménez · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/batman-2016-95/1f9f9ab7-2ec9-44b2-b552-0755958f2fb1", kind: "page", w: 1000, h: 1538 },
+    ],
+  },
+  "hawkeye-matt-fraction": {
+    moments: [
+      { title: "Lucky", where: "#1", text: "Clint takes on the landlord's tracksuit gang and ends up with their dog." },
+      { title: "The car chase", where: "#3", text: "One bag of unlabelled trick arrows, one old car, and Kate Bishop at the wheel. Even the boomerang arrow gets its moment." },
+      { title: "Pizza Is My Business", where: "#11", text: "A murder mystery told entirely by the dog, in smells and symbols." },
+      { title: "The quiet issue", where: "#19", text: "Clint loses his hearing, and much of the issue is told in sign language, with no translation." },
+    ],
+  },
+  "the-riddler-year-one": {
+    moments: [
+      { title: "The accountant", where: "#1", text: "Edward grew up in an orphanage and lives for numbers. In the accounts he finds someone's dirty money." },
+      { title: "People lie, numbers don't", where: "#2–3", text: "The trail leads to Renewal, the charity fund meant to save children like him, and to Carmine Falcone." },
+      { title: "Blinded by the Light", where: "#5", text: "The fifth of six chapters, as Edward leaves his old life behind." },
+      { title: "Judgment Day", where: "#6", text: "Edward Nashton disappears, and the Riddler prepares his first murder." },
+    ],
+    panels: [
+      { src: "/panels/the-riddler-year-one-p1.webp", caption: "“Breathe. Just breathe. Focus on the numbers.”", credit: "Paul Dano & Stevan Subic · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/the-riddler-year-one-2022-1/0b4fc2af-fcfd-49ea-8c4d-810c02826458", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/the-riddler-year-one-2.webp", caption: "The title page of the collection.", credit: "Stevan Subic · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/the-riddler-year-one/a39958f0-16fc-4991-a9ce-10e2d83bac6e", kind: "artwork", w: 1000, h: 1538 },
+    ],
+  },
+  "forever-evil": {
+    moments: [
+      { title: "“This world is ours”", where: "#1", text: "The Crime Syndicate frees the villains, takes the planet, and unmasks Nightwing on live television." },
+      { title: "The Injustice League", where: "#2–4", text: "Luthor wakes his unfinished clone of Superman, and gathers Black Manta, Captain Cold and Black Adam." },
+      { title: "Batman needs help", where: "#5–6", text: "Batman and Lex Luthor have to work together, and neither enjoys it." },
+      { title: "Lex the hero", where: "#7", text: "Luthor saves the day and likes how it feels. He also works out who Batman is." },
+    ],
+    panels: [
+      { src: "/panels/forever-evil-p1.webp", caption: "“I once saved a cat from a tree.” Luthor's idea of a childhood memory.", credit: "Geoff Johns & David Finch · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/forever-evil-2013-1/17b00ae5-a9d7-4b4d-b3b3-12368b8a0bab", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/forever-evil-p2.webp", caption: "Lex Luthor takes Thomas Kord for a helicopter ride over Metropolis.", credit: "Geoff Johns & David Finch · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/forever-evil-2013-1/17b00ae5-a9d7-4b4d-b3b3-12368b8a0bab", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/forever-evil-p3.webp", caption: "The business proposal becomes a threat, and then the lights go out.", credit: "Geoff Johns & David Finch · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/forever-evil-2013-1/17b00ae5-a9d7-4b4d-b3b3-12368b8a0bab", kind: "page", w: 1000, h: 1538 },
+    ],
+  },
+  "convergence": {
+    moments: [
+      { title: "The God Machine", where: "#0", text: "Superman, lost outside time, meets the Brainiac behind all the Brainiacs." },
+      { title: "Telos speaks", where: "#1", text: "The planet itself tells the captured cities that only one of them will survive." },
+      { title: "Old friends", where: "Tie-in issues", text: "Heroes from before Flashpoint, before Zero Hour and before the first Crisis get two more issues each." },
+      { title: "One more Crisis", where: "#8", text: "A few heroes go back to change the end of the first Crisis, and the Multiverse is saved." },
+    ],
+    panels: [
+      { src: "/panels/convergence-p1.webp", caption: "Superman tries to remember how he got here.", credit: "Dan Jurgens, Jeff King & Ethan Van Sciver · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/convergence-2015-0/8beb9331-0d22-4c82-882f-a21fbc135a66", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/convergence-p2.webp", caption: "The God Machine: Superman and the real Brainiac.", credit: "Dan Jurgens, Jeff King & Ethan Van Sciver · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/convergence-2015-0/8beb9331-0d22-4c82-882f-a21fbc135a66", kind: "page", w: 1000, h: 768 },
+      { src: "/panels/convergence-p3.webp", caption: "A destroyed Gotham, from #1.", credit: "Jeff King, Scott Lobdell & Carlo Pagulayan · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/convergence-2015-1/09ad569c-e8d6-4959-836e-eccdb7a68efc", kind: "page", w: 1000, h: 768 },
+    ],
+  },
+  "the-multiversity": {
+    moments: [
+      { title: "The House of Heroes", where: "#1", text: "Nix Uotan, the last Monitor, is taken by the Gentry, and heroes from many Earths gather to find him." },
+      { title: "Pax Americana", where: "One-shot", text: "Morrison and Quitely answer Watchmen with a murder told backwards. Read it twice, at least." },
+      { title: "Thunderworld", where: "One-shot", text: "A perfect, sunny Captain Marvel story, with Doctor Sivana discovering the other Sivanas." },
+      { title: "Ultra Comics", where: "One-shot", text: "The haunted comic itself. It talks to you, and asks you to stop reading." },
+    ],
+    panels: [
+      { src: "/panels/the-multiversity-p1.webp", caption: "The first page of #1: life gets in wherever it can.", credit: "Grant Morrison & Ivan Reis · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/the-multiversity-2014-1/bf89e9b5-fa4b-4842-bdaa-caeec57f308c", kind: "page", w: 1000, h: 1518 },
+      { src: "/panels/the-multiversity-p2.webp", caption: "Nix Uotan reviews a comic that is supposed to be haunted.", credit: "Grant Morrison & Ivan Reis · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/the-multiversity-2014-1/bf89e9b5-fa4b-4842-bdaa-caeec57f308c", kind: "page", w: 1000, h: 1518 },
+      { src: "/panels/the-multiversity-p3.webp", caption: "Uotan and Stubbs, multiversal investigators.", credit: "Grant Morrison & Ivan Reis · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/the-multiversity-2014-1/bf89e9b5-fa4b-4842-bdaa-caeec57f308c", kind: "page", w: 1000, h: 1518 },
+    ],
+  },
+  "justice-league-darkseid-war": {
+    moments: [
+      { title: "Grail", where: "#41", text: "Darkseid's daughter, raised by an Amazon, starts the war with the League in her way." },
+      { title: "The Mobius Chair", where: "#42", text: "Batman sits in Metron's chair, knows everything, and asks it who the Joker really is. The answer surprises him." },
+      { title: "Death of a god", where: "#44", text: "The Anti-Monitor binds the Flash to the Black Racer, and Darkseid dies." },
+      { title: "The new gods", where: "#45–50", text: "Superman, Shazam, Batman, the Flash and Lex Luthor carry powers that no one should have, and Jessica Cruz finds her courage." },
+    ],
+    panels: [
+      { src: "/panels/justice-league-darkseid-war-p1.webp", caption: "The prologue, #40: worlds live, worlds die, and it keeps happening.", credit: "Geoff Johns & Kevin Maguire · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/justice-league-2011-40/7bf9ae3c-2f5a-479f-8f2a-dfa42f86456c", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/justice-league-darkseid-war-p2.webp", caption: "Metron, in the Mobius Chair, sees the war coming.", credit: "Geoff Johns & Kevin Maguire · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/justice-league-2011-40/7bf9ae3c-2f5a-479f-8f2a-dfa42f86456c", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/justice-league-darkseid-war-p3.webp", caption: "#41 opens with a glass of Barolo.", credit: "Geoff Johns & Jason Fabok · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/justice-league-2011-41/33f83a8c-b973-42b7-ac99-4c23b8196d47", kind: "page", w: 1000, h: 1538 },
+    ],
+  },
 };
 
 export const getComicExtras = (id: string): ComicExtras | undefined => comicExtras[id];
