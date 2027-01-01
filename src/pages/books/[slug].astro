@@ -5,6 +5,7 @@ import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import { getComicExtras } from '../../data/comicMoments';
 import { getVariants } from '../../data/comicVariants';
+import { comicIssues } from '../../data/comicIssues';
 
 export async function getStaticPaths() {
   const books = await getCollection('books');
@@ -87,6 +88,9 @@ const nerdReview = (() => {
       return "One of those books that hijacks your brain’s idle cycles. You’ll catch yourself replaying scenes and arguments days later like background threads you forgot you spawned.";
   }
 })();
+
+const issues = comicIssues[book.id];
+const issuesLabel = !issues ? '' : /^(Original|One-shot)/.test(issues.items[0]) ? 'Format' : /^Vol\. \d+(–| onwards)/.test(issues.items[0]) ? 'Volumes' : 'Issues';
 ---
 
 <MainLayout title={`${book.data.title} – Book Review`} description={book.data.description}>
@@ -164,6 +168,19 @@ const nerdReview = (() => {
                   Publisher
                 </div>
                 <p class="mt-1 line-clamp-2 text-sm font-medium text-slate-100">{book.data.publisher}</p>
+              </div>
+            )}
+
+            {issues && (
+              <div class="rounded-2xl border border-white/5 bg-slate-900/70 px-3 py-2 backdrop-blur col-span-2">
+                <div class="flex items-center gap-1.5 text-[11px] uppercase tracking-wide text-slate-500">
+                  <Icon name="tabler:books" class="h-3 w-3" />
+                  {issuesLabel}
+                </div>
+                <ul class="comic-issues mt-1 space-y-0.5 text-sm font-medium text-slate-100">
+                  {issues.items.map((i) => <li>{i}</li>)}
+                </ul>
+                {issues.status && <p class="mt-0.5 text-xs text-slate-400">{issues.status[0].toUpperCase() + issues.status.slice(1)}</p>}
               </div>
             )}
 
