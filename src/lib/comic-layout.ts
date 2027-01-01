@@ -53,15 +53,3 @@ export function tail(i: Extract<Item, { k: 'say' }>, box: { w: number; h: number
   const f = (v: number) => v.toFixed(2);
   return `M${f(fx + nx * b)} ${f(fy + ny * b)}Q${f(mx + nx * b * 0.6)} ${f(my + ny * b * 0.6)} ${f(tx)} ${f(ty)}Q${f(mx - nx * b * 0.6)} ${f(my - ny * b * 0.6)} ${f(fx - nx * b)} ${f(fy - ny * b)}Z`;
 }
-
-/** Repeatable star field for the photographed night skies. */
-export function starField(n: number, to: number, band = false) {
-  let s = 11;
-  const r = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
-  return Array.from({ length: n }, (_, i) => {
-    const y = r() * to, big = r() ** 5;
-    // two stars in three crowd along the Milky Way
-    const x = band && i % 3 ? 46 + (to - y) * 0.22 + (r() + r() + r() - 1.5) * 20 : r() * 100;
-    return { x: +x.toFixed(2), y: +y.toFixed(2), r: +(0.09 + big * 0.42).toFixed(2) };
-  });
-}

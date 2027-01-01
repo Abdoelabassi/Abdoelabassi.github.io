@@ -2,7 +2,7 @@
 //
 // An issue is a cover plus pages; a page is rows of panels; a panel is a picture
 // (`art` = src/assets/field-notes-comic/<slug>/<art>.webp, made from the photos
-// by scripts/ink-comic-panels.py, or `scene` = a drawing in ComicScene.astro)
+// by scripts/crop-comic-panels.py, or `scene` = a drawing in ComicScene.astro)
 // with lettering on top. x, y and w are percentages of the panel.
 //
 // The places, dates and physics come from the Field Notes themselves. Nu, the
@@ -17,8 +17,6 @@ export type Item =
   /** Speech balloon; `to` is where the tail points, `from` where it leaves the balloon. */
   | { k: 'say'; t: string; x: number; y: number; w: number; to: [number, number]; from?: [number, number]; nu?: boolean }
   | { k: 'nu'; x: number; y: number; w: number; mood?: Mood; as?: Flavour; flip?: boolean; rot?: number; hat?: boolean; behind?: boolean }
-  /** A sky full of stars, down to `to` percent of the panel. */
-  | { k: 'stars'; to: number; n: number; band?: boolean }
   | { k: 'sfx'; t: string; x: number; y: number; size: number; rot?: number; c?: string };
 
 export type Panel = {
@@ -441,14 +439,12 @@ export const comics: Comic[] = [
         rows: [
           { h: 62, tilt: -3, panels: [
             { art: 'stars', alt: 'The night sky over the empty ski slopes', focus: '50% 60%', items: [
-              { k: 'stars', to: 56, n: 260, band: true },
               { k: 'cap', tone: 'dark', t: '4 December. Far from city lights, the sky opened up.', x: 3, y: 4, w: 42 },
               { k: 'cap', tone: 'dark', t: 'We walked out onto the empty ski slopes, and watched the Milky Way rise.', x: 55, y: 81, w: 42 },
             ] },
           ] },
           { h: 80, panels: [
             { art: 'me-stars', w: 52, cut: 3, alt: 'Me under the night sky, smiling', focus: '45% 50%', items: [
-              { k: 'stars', to: 24, n: 70 },
               { k: 'say', t: 'There’s something holding that whole galaxy together, and nobody has ever seen it.', x: 40, y: 4, w: 56, to: [50, 35], from: [62, 11] },
               { k: 'say', t: 'If it gathers inside the Sun, and destroys itself there, only one thing we know of could get out and tell us.', x: 46, y: 60, w: 52, to: [55, 42], from: [70, 70] },
               { k: 'say', nu: true, t: 'Dark matter.', x: 3, y: 38, w: 30, to: [-4, 60], from: [16, 42] },

@@ -6,7 +6,7 @@ import type { ImageMetadata } from 'astro';
 import Nu from '../../../components/comic/Nu.astro';
 import Scene from '../../../components/comic/Scene.astro';
 import { comics } from '../../../data/field-notes-comics';
-import { layout, tail, starField } from '../../../lib/comic-layout';
+import { layout, tail } from '../../../lib/comic-layout';
 
 export function getStaticPaths() {
   return comics.map((c) => ({ params: { slug: c.slug } }));
@@ -49,7 +49,6 @@ const pct = (v: number) => `${+v.toFixed(3)}%`;
     <!-- ───────────── Cover ───────────── -->
     <header class="cb-sheet cb-cover">
       <Image src={cover} alt="" widths={[600, 1000, 1300]} sizes="(min-width: 960px) 900px, 100vw" loading="eager" fetchpriority="high" class="cb-cover-art" />
-      {comic.slug === 'aussois' && <svg class="cb-stars" viewBox="0 0 100 150" aria-hidden="true">{starField(230, 100, true).map((s) => <circle cx={s.x} cy={s.y} r={s.r} />)}</svg>}
       <div class="cb-cover-shade" aria-hidden="true"></div>
       <div class="cb-mast">
         <p class="cb-price"><b>No. {comic.no}</b><span>{comic.date}</span><span>Free!</span></p>
@@ -65,7 +64,7 @@ const pct = (v: number) => `${+v.toFixed(3)}%`;
 
     <div class="cb-bar">
       <button type="button" id="cb-guided"><Icon name="tabler:player-play-filled" class="h-4 w-4" /> Read panel by panel</button>
-      <a href={`/field-notes/${comic.slug}/`}><Icon name="tabler:photo" class="h-4 w-4" /> The real photos</a>
+      <a href={`/field-notes/${comic.slug}/`}><Icon name="tabler:photo" class="h-4 w-4" /> The photo story</a>
     </div>
 
     <!-- ───────────── Pages ───────────── -->
@@ -81,11 +80,6 @@ const pct = (v: number) => `${+v.toFixed(3)}%`;
             <div class="cb-art" style={`clip-path:polygon(${p.poly.map(([x, y]) => `${x}% ${y}%`).join(',')})`}>
               {p.art && <Image src={art(p.art)} alt={p.alt} widths={[500, 900, 1300]} sizes={`(min-width: 960px) ${Math.round(p.box.w * 9)}px, 100vw`} loading={pi === 0 ? 'eager' : 'lazy'} style={`object-position:${p.focus ?? '50% 50%'}`} />}
               {p.scene && <Scene name={p.scene} />}
-              {p.items?.map((i) => i.k === 'stars' && (
-                <svg class="cb-stars" viewBox={`0 0 100 ${((100 * p.box.h) / p.box.w).toFixed(1)}`} preserveAspectRatio="none" aria-hidden="true">
-                  {starField(i.n, (i.to * p.box.h) / p.box.w, i.band).map((s) => <circle cx={s.x} cy={s.y} r={s.r * 100 / p.box.w} />)}
-                </svg>
-              ))}
             </div>
             <svg class="cb-edge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points={p.poly.map((q) => q.join(',')).join(' ')} /></svg>
             {p.items?.map((i, k) => {
@@ -110,14 +104,14 @@ const pct = (v: number) => `${+v.toFixed(3)}%`;
     <!-- ───────────── Back page ───────────── -->
     <footer class="cb-back">
       <p class="cb-end">{comic.next ? 'To be continued…' : 'The end'}</p>
-      <p class="cb-note">The places, the dates and the physics are real, and most panels are inked from my own photos. Nu is made up, and so is our conversation. As far as I know.</p>
+      <p class="cb-note">The places, the dates and the physics are real, and most panels are my own photos. Nu is made up, and so is our conversation. As far as I know.</p>
       {other && otherArt && (
         <a class="cb-next" href={`/field-notes/${other.slug}/comic/`}>
           <Image src={otherArt} alt="" widths={[300, 600]} sizes="220px" />
           <span><small>{comic.next ? 'Next issue' : 'Read the first issue'}</small><strong>{other.title}</strong><em>{comic.next?.tease ?? other.burst}</em></span>
         </a>
       )}
-      <p class="cb-links"><a href={`/field-notes/${comic.slug}/`}>See the real photos</a><a href="/field-notes/">All Field Notes</a></p>
+      <p class="cb-links"><a href={`/field-notes/${comic.slug}/`}>See all the photos</a><a href="/field-notes/">All Field Notes</a></p>
     </footer>
   </article>
 
@@ -166,8 +160,6 @@ const pct = (v: number) => `${+v.toFixed(3)}%`;
   .cb-edge { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
   .cb-edge polygon { fill: none; stroke: var(--ink); stroke-width: 0.26em; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
   .is-night .cb-edge polygon { stroke: #f7f0dd; stroke-width: 0.16em; }
-  .cb-stars { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .cb-stars circle { fill: #fff8e0; }
 
   /* ── Lettering ── */
   .cb-cap {
