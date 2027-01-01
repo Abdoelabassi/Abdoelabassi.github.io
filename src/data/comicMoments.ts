@@ -206,18 +206,18 @@ export const comicExtras: Record<string, ComicExtras> = {
       { title: "Hush unmasked", where: "#619", text: "Tommy Elliot is behind the bandages, and the Riddler is pulling the strings." },
     ],
   },
-  "batman-the-long-halloween-the-last-halloween": {
+  "batman-the-long-halloween": {
     moments: [
-      { title: "Holiday", where: "The Long Halloween", text: "A killer strikes Falcone's empire once a month on a holiday, and Batman, Gordon and Dent swear to bring him down together." },
-      { title: "Two-Face is born", where: "The Long Halloween", text: "Acid is thrown in Harvey Dent's face in court, and Gotham's best hope becomes its tragedy." },
-      { title: "The Last Halloween", where: "2024–2025", text: "Jeph Loeb's coda is drawn by an all-star line-up of artists in tribute to Tim Sale." },
+      { title: "The rooftop pact", where: "#1", text: "Batman, Gordon and Dent agree to bring down Carmine \"The Roman\" Falcone. They may bend the rules, but never break them." },
+      { title: "Holiday", where: "#1–13", text: "Johnny Viti is shot in his bath on Halloween. From then on someone close to the mob dies on every holiday, and the killer leaves a small token of the day." },
+      { title: "Two-Face is born", where: "#11", text: "Sal Maroni throws acid in Harvey Dent's face in court, and Gotham's best hope becomes its tragedy." },
+      { title: "\"I believe in Harvey Dent\"", where: "#13", text: "Holiday is caught and the case is closed. Then Gilda Dent, alone at home, tells the reader a different story." },
     ],
     panels: [
-      { src: "/panels/batman-the-long-halloween-the-last-halloween-p1.webp", caption: "Title page: \"Law\".", credit: "Jeph Loeb & Eduardo Risso · © DC Comics", source: "https://graphicpolicy.com/2024/09/20/preview-batman-the-long-halloween-the-last-halloween-1-of-10/", kind: "page", w: 999, h: 1536 },
-      { src: "/panels/batman-the-long-halloween-the-last-halloween-p2.webp", caption: "Halloween in Gotham, a flipped coin, and the Falcone family.", credit: "Jeph Loeb & Eduardo Risso · © DC Comics", source: "https://graphicpolicy.com/2024/09/20/preview-batman-the-long-halloween-the-last-halloween-1-of-10/", kind: "page", w: 999, h: 1536 },
-      { src: "/panels/batman-the-long-halloween-the-last-halloween-p3.webp", caption: "Two-Face, alone with a glass of wine.", credit: "Jeph Loeb & Eduardo Risso · © DC Comics", source: "https://graphicpolicy.com/2024/09/20/preview-batman-the-long-halloween-the-last-halloween-1-of-10/", kind: "page", w: 1800, h: 1384 },
-      { src: "/panels/batman-the-long-halloween-the-last-halloween-p4.webp", caption: "Jim Gordon takes the kids trick-or-treating.", credit: "Jeph Loeb & Eduardo Risso · © DC Comics", source: "https://graphicpolicy.com/2024/09/20/preview-batman-the-long-halloween-the-last-halloween-1-of-10/", kind: "page", w: 999, h: 1536 },
-      { src: "/panels/batman-the-long-halloween-the-last-halloween-p5.webp", caption: "\"James, where are you?\" Gordon's son goes missing on Halloween night.", credit: "Jeph Loeb & Eduardo Risso · © DC Comics", source: "https://graphicpolicy.com/2024/09/20/preview-batman-the-long-halloween-the-last-halloween-1-of-10/", kind: "page", w: 999, h: 1536 },
+      { src: "/panels/batman-the-long-halloween-p1.webp", caption: "“I believe in Gotham City.” The first page of the story.", credit: "Jeph Loeb & Tim Sale · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/batman-the-long-halloween-1996-1/1c0ef214-0d00-49f3-bd0a-cdb01cedf716", kind: "page", w: 1000, h: 1508 },
+      { src: "/panels/batman-the-long-halloween-p2.webp", caption: "A Falcone wedding, seen through the blinds of the Roman's study, where he is talking to Bruce Wayne.", credit: "Jeph Loeb & Tim Sale · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/batman-the-long-halloween-1996-1/1c0ef214-0d00-49f3-bd0a-cdb01cedf716", kind: "page", w: 1800, h: 1356 },
+      { src: "/panels/batman-the-long-halloween-p3.webp", caption: "The credits page, with a gun still smoking.", credit: "Jeph Loeb & Tim Sale · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/batman-the-long-halloween-1996-1/1c0ef214-0d00-49f3-bd0a-cdb01cedf716", kind: "page", w: 1000, h: 1538 },
+      { src: "/panels/batman-the-long-halloween-p4.webp", caption: "Tim Sale's cover for #1: “Crime”, in thirteen parts.", credit: "Jeph Loeb & Tim Sale · © DC Comics", source: "https://www.dcuniverseinfinite.com/comics/book/batman-the-long-halloween-1996-1/1c0ef214-0d00-49f3-bd0a-cdb01cedf716", kind: "page", w: 1000, h: 1535 },
     ],
   },
   "batman-three-jokers": {

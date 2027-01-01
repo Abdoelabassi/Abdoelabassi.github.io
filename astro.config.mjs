@@ -45,5 +45,6 @@ export default defineConfig({
   redirects: {
     "/blog": "https://Abdoelabassi.github.io/blog", // for now
     "/travels": "/field-notes/",
+    "/books/batman-the-long-halloween-the-last-halloween": "/books/batman-the-long-halloween/",
   },
 });

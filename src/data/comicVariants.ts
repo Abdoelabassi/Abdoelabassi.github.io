@@ -110,17 +110,6 @@ export const variantSets: VariantSet[] = [
     ],
   },
   {
-    id: "batman-the-long-halloween-the-last-halloween",
-    issue: "Batman: The Long Halloween – The Last Halloween #1 (2024)",
-    credit: "Main cover by Tim Sale. Variants by various artists, including Jim Lee.",
-    source: "https://bleedingcool.com/comics/batman-the-long-halloween-the-last-halloween-1-preview/",
-    covers: [
-      { src: "/variants/batman-the-long-halloween-the-last-halloween-1.webp", w: 760, h: 1168, main: true },
-      { src: "/variants/batman-the-long-halloween-the-last-halloween-2.webp", w: 760, h: 1168 },
-      { src: "/variants/batman-the-long-halloween-the-last-halloween-3.webp", w: 760, h: 1168 },
-    ],
-  },
-  {
     id: "batman-dark-patterns",
     issue: "Batman: Dark Patterns #1 (2024)",
     credit: "Main cover by Hayden Sherman. Variant by Stevan Subic.",
